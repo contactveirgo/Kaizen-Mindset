@@ -1,0 +1,129 @@
+#badge{position:absolute;left:50%;top:120px;transform:translateX(-50%);padding:14px 34px 10px;border-radius:999px;background:var(--red);color:var(--paper);font-size:46px;letter-spacing:.05em;white-space:nowrap;opacity:0;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+#badge b{font-weight:400;color:var(--gold)}
+.plat{border-top-color:var(--red);box-shadow:0 -24px 60px rgba(255,59,48,.28)}
+.stamp{position:absolute;opacity:0;padding:10px 34px 4px;border:12px solid var(--red);border-radius:20px;color:var(--red);font-size:110px;letter-spacing:.06em;white-space:nowrap;background:rgba(14,16,22,.55)}
+.pp{position:absolute;opacity:0}
+.lbl{position:absolute;opacity:0;font-size:56px;color:var(--paper);white-space:nowrap}
+.big{position:absolute;opacity:0;text-align:center;white-space:nowrap;line-height:1}
+.mw{position:absolute;opacity:0;width:110px;height:100px;border-radius:30px;background:linear-gradient(#FFFFFF,#E9E4DA);box-shadow:inset 0 -12px 0 rgba(0,0,0,.08),0 8px 0 rgba(0,0,0,.3)}
+.kd{position:absolute;opacity:0;width:36px;height:68px}
+.bar{position:absolute;opacity:0;width:200px;bottom:auto;transform-origin:50% 100%;border-radius:16px 16px 0 0}
+.fr{position:absolute;opacity:0;width:300px;height:380px;border:18px solid #C98B4B;background:#22304A;box-sizing:border-box;text-align:center;color:#F6F1E7}
+.fr span{display:block;font-size:56px;margin-top:40px}.fr b{display:block;font-weight:400;font-size:150px;color:#FFC23D;line-height:1.3}
+.ev{position:absolute;opacity:0;width:240px;height:100px;border-radius:20px;background:#F6F1E7;color:#14161E;font-size:56px;line-height:108px;text-align:center}
+.blk{position:absolute;opacity:0;width:150px;height:100px;border-radius:10px;background:#FFC23D;box-shadow:inset 0 -12px 0 rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+<svg id="filters" style="position:fixed;width:0;height:0"><defs></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="xx" viewBox="0 0 200 200"><path d="M20 20 L180 180 M180 20 L20 180" stroke="#FF3B30" stroke-width="30" stroke-linecap="round"/></symbol>
+  <symbol id="mini" viewBox="0 0 40 76"><circle cx="20" cy="12" r="11" fill="currentColor"/><path d="M20 24 V50 M20 30 L6 42 M20 30 L34 42 M20 50 L10 74 M20 50 L30 74" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></symbol>
+  <symbol id="kid" viewBox="0 0 90 140"><circle cx="45" cy="26" r="22" fill="currentColor"/><path d="M45 50 V95 M45 62 L18 86 M45 62 L72 80 M45 95 L26 135 M45 95 L66 135" stroke="currentColor" stroke-width="13" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<div id="stage">
+  <div id="world">
+    <div id="bgfx"><div class="grid"></div></div>
+
+    <!-- S1 hook: term is 61 -->
+    <div class="blob" data-s="1" data-x="140" data-y="170" style="width:800px;height:800px;background:radial-gradient(circle,#FF5A4E 0,#B71E16 72%)"></div>
+    <div class="obj" id="car1" data-s="1" data-x="190" data-y="470" style="width:700px;height:280px"><svg viewBox="0 0 700 280"><path d="M40 200 L70 130 Q90 110 160 105 L260 60 Q300 45 400 50 L500 100 Q620 110 660 150 L670 200Z" fill="#FFC23D"/><path d="M280 70 L380 66 L440 105 L250 108Z" fill="#9FD3F0"/><circle cx="170" cy="210" r="52" fill="#14161E"/><circle cx="170" cy="210" r="22" fill="#C9D1DD"/><circle cx="540" cy="210" r="52" fill="#14161E"/><circle cx="540" cy="210" r="22" fill="#C9D1DD"/></svg></div>
+    <div class="big" id="age1" data-s="1" data-x="140" data-y="240" style="width:800px;font-size:200px;color:var(--paper)">61</div>
+    <div class="stamp" id="yr1" data-s="1" data-x="300" data-y="760" style="transform:rotate(-6deg);border-color:var(--gold);color:var(--gold);font-size:90px">SINCE 1965</div>
+
+    <!-- S2 Jaques 1965 -->
+    <div class="blob" data-s="2" data-x="90" data-y="150" style="width:900px;height:900px;background:#2A2235"></div>
+    <div class="obj" id="jr2" data-s="2" data-x="320" data-y="250" style="width:440px;height:560px"><svg viewBox="0 0 440 560"><rect width="440" height="560" rx="10" fill="#F1E5C8"/><rect x="0" y="0" width="440" height="110" fill="#22304A"/><text x="220" y="75" text-anchor="middle" font-family="Anton" font-size="52" fill="#F6F1E7">PSYCHO-ANALYSIS</text><text x="220" y="200" text-anchor="middle" font-family="Anton" font-size="58" fill="#14161E">DEATH AND THE</text><text x="220" y="275" text-anchor="middle" font-family="Anton" font-size="58" fill="#B71E16">MID-LIFE CRISIS</text><g stroke="#8A6A3A" stroke-width="10" stroke-linecap="round"><path d="M50 350 H390 M50 395 H390 M50 440 H330 M50 485 H370"/></g></svg></div>
+    <div class="big" id="y2" data-s="2" data-x="140" data-y="840" style="width:800px;font-size:100px;color:var(--gold)">1965</div>
+    <div class="obj" id="pl2" data-s="2" data-x="700" data-y="560" style="width:220px;height:180px"><svg viewBox="0 0 220 180"><path d="M110 10 C200 10 215 80 200 110 C185 140 150 120 135 140 C120 165 90 175 60 165 C10 150 0 90 25 55 C50 20 80 10 110 10Z" fill="#E9D7B5"/><circle cx="70" cy="60" r="16" fill="#FF3B30"/><circle cx="115" cy="45" r="16" fill="#2EC4B6"/><circle cx="160" cy="65" r="16" fill="#FFC23D"/><circle cx="60" cy="110" r="16" fill="#4D7CFE"/><circle cx="160" cy="100" r="14" fill="#14161E"/></svg></div>
+
+    <!-- S3 Mozart, Raphael -->
+    <div class="blob" data-s="3" data-x="90" data-y="150" style="width:900px;height:900px;background:#F1E5C8"></div>
+    <div class="fr" id="f3a" data-s="3" data-x="200" data-y="280"><span>MOZART</span><b>35</b></div>
+    <div class="fr" id="f3b" data-s="3" data-x="580" data-y="280"><span>RAPHAEL</span><b>37</b></div>
+    <div class="obj" id="ar3" data-s="3" data-x="290" data-y="700" style="width:500px;height:120px"><svg viewBox="0 0 500 120"><path d="M20 60 C150 -10 300 130 440 50 M400 20 L450 50 L405 90" stroke="#B71E16" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+    <!-- S4 not sports cars, time limited -->
+    <div class="blob" data-s="4" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div class="obj" id="car4" data-s="4" data-x="190" data-y="300" style="width:500px;height:200px"><svg viewBox="0 0 700 280"><path d="M40 200 L70 130 Q90 110 160 105 L260 60 Q300 45 400 50 L500 100 Q620 110 660 150 L670 200Z" fill="#FFC23D"/><path d="M280 70 L380 66 L440 105 L250 108Z" fill="#9FD3F0"/><circle cx="170" cy="210" r="52" fill="#14161E"/><circle cx="540" cy="210" r="52" fill="#14161E"/></svg></div>
+    <div class="obj" id="x4" data-s="4" data-x="340" data-y="300" style="width:200px;height:200px"><svg viewBox="0 0 200 200"><use href="#xx"/></svg></div>
+    <div class="obj" id="hg4" data-s="4" data-x="600" data-y="420" style="width:240px;height:400px"><svg viewBox="0 0 240 400"><rect x="10" y="0" width="220" height="30" rx="10" fill="#C98B4B"/><rect x="10" y="370" width="220" height="30" rx="10" fill="#C98B4B"/><path d="M40 30 H200 C200 130 130 170 120 200 C130 230 200 270 200 370 H40 C40 270 110 230 120 200 C110 170 40 130 40 30Z" fill="none" stroke="#F6F1E7" stroke-width="12"/><path id="st4" d="M70 60 H170 C165 120 130 150 120 190 C110 150 75 120 70 60Z" fill="#FFC23D"/><path id="sb4" d="M60 360 H180 C170 330 140 300 120 290 C100 300 70 330 60 360Z" fill="#FFC23D"/></svg></div>
+
+    <!-- S5 deeper slower better -->
+    <div class="blob" data-s="5" data-x="90" data-y="150" style="width:900px;height:900px;background:#1F3A2E"></div>
+    <div class="obj" id="cv5" data-s="5" data-x="300" data-y="260" style="width:480px;height:560px"><svg viewBox="0 0 480 560"><rect width="480" height="560" fill="#6B4A2E"/><rect x="30" y="30" width="420" height="500" fill="#F6F1E7"/><path d="M60 420 L170 260 L250 350 L330 220 L420 420Z" fill="#2E8B57"/><circle cx="340" cy="120" r="50" fill="#FFC23D"/></svg></div>
+    <div class="obj" id="cv5b" data-s="5" data-x="330" data-y="290" style="width:420px;height:500px"><svg viewBox="0 0 420 500"><rect width="420" height="500" fill="#F6F1E7"/><g stroke="#B71E16" stroke-width="20" stroke-linecap="round" fill="none"><path d="M40 400 L140 150 L200 380 L300 80 L380 420"/></g></svg></div>
+
+    <!-- S6 1 in 4, life events -->
+    <div class="blob" data-s="6" data-x="90" data-y="150" style="width:900px;height:900px;background:#2A2235"></div>
+    <div class="pp" id="m6a" data-s="6" data-x="190" data-y="300" style="width:120px;height:228px;color:#F6F1E7"><svg viewBox="0 0 40 76"><use href="#mini"/></svg></div>
+    <div class="pp" id="m6b" data-s="6" data-x="370" data-y="300" style="width:120px;height:228px;color:#F6F1E7"><svg viewBox="0 0 40 76"><use href="#mini"/></svg></div>
+    <div class="pp" id="m6c" data-s="6" data-x="550" data-y="300" style="width:120px;height:228px;color:#F6F1E7"><svg viewBox="0 0 40 76"><use href="#mini"/></svg></div>
+    <div class="pp" id="m6d" data-s="6" data-x="730" data-y="300" style="width:120px;height:228px;color:#F6F1E7"><svg viewBox="0 0 40 76"><use href="#mini"/></svg></div>
+    <div class="big" id="q6" data-s="6" data-x="140" data-y="580" style="width:800px;font-size:110px;color:var(--gold)">1 IN 4</div>
+    <div class="ev" id="e6a" data-s="6" data-x="150" data-y="740">LAYOFF</div>
+    <div class="ev" id="e6b" data-s="6" data-x="420" data-y="740">DIVORCE</div>
+    <div class="ev" id="e6c" data-s="6" data-x="690" data-y="740">ILLNESS</div>
+
+    <!-- S7 build something -->
+    <div class="blob" data-s="7" data-x="90" data-y="150" style="width:900px;height:900px;background:#173A2A"></div>
+    <div id="bk7" data-s="7" data-x="290" data-y="320" style="position:absolute;width:500px;height:500px"></div>
+    <div class="obj" id="car7" data-s="7" data-x="560" data-y="700" style="width:300px;height:120px"><svg viewBox="0 0 700 280"><path d="M40 200 L70 130 Q90 110 160 105 L260 60 Q300 45 400 50 L500 100 Q620 110 660 150 L670 200Z" fill="#FFC23D"/><circle cx="170" cy="210" r="52" fill="#14161E"/><circle cx="540" cy="210" r="52" fill="#14161E"/></svg></div>
+
+    <!-- S8 CTA -->
+    <div class="blob" id="sun" data-s="8" data-x="40" data-y="80" style="width:1000px;height:1000px;background:radial-gradient(circle,#FFD56B 0,#FFC23D 55%,#E39B00 100%);box-shadow:0 0 220px 60px rgba(255,194,61,.45)"></div>
+    <div class="obj" id="logo8" data-s="8" data-x="240" data-y="230" style="width:600px;height:600px"><svg viewBox="0 0 600 600"><path d="M60 540 H200 V420 H330 V300 H460 V180 H560 V560 H60Z" fill="#0E1016"/><path d="M120 400 L470 70" stroke="#FF3B30" stroke-width="44" stroke-linecap="round"/><path d="M360 60 H490 V190" stroke="#FF3B30" stroke-width="44" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+
+  <div id="hud">
+    <div id="hudShade"></div>
+    <div id="badge">ONE-OFF</div>
+    <div class="cap sm" id="c1a" style="left:50px;top:1180px;font-size:88px;white-space:nowrap">THE TERM <span class="hl"><i></i>"MIDLIFE CRISIS"</span></div>
+    <div class="cap sm" id="c1b" style="left:50px;top:1320px;font-size:90px;white-space:nowrap">IS ONLY <span class="hl g"><i></i>61 YEARS OLD</span></div>
+    <div class="cap sm" id="c1c" style="left:50px;top:1180px;font-size:84px;white-space:nowrap">WHAT THE MAN WHO COINED IT</div>
+    <div class="cap sm" id="c1d" style="left:50px;top:1320px;font-size:96px;white-space:nowrap"><span class="hl t"><i></i>ACTUALLY FOUND</span></div>
+    <div class="cap sm" id="c2a" style="left:50px;top:1180px;font-size:90px;white-space:nowrap">1965: <span class="hl g"><i></i>ELLIOTT JAQUES</span></div>
+    <div class="cap sm" id="c2b" style="left:50px;top:1320px;font-size:86px;white-space:nowrap">A CANADIAN PSYCHOANALYST</div>
+    <div class="cap sm" id="c2c" style="left:50px;top:1320px;font-size:90px;white-space:nowrap">STUDIED <span class="hl t"><i></i>GREAT ARTISTS</span></div>
+    <div class="cap sm" id="c3a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">MOZART. RAPHAEL.</div>
+    <div class="cap sm" id="c3b" style="left:50px;top:1320px;font-size:90px;white-space:nowrap"><span class="hl"><i></i>DEAD</span> IN THEIR MID-30s</div>
+    <div class="cap sm" id="c3c" style="left:50px;top:1320px;font-size:84px;white-space:nowrap">OTHERS <span class="hl g"><i></i>CHANGED THEIR WORK</span></div>
+    <div class="cap sm" id="c4a" style="left:50px;top:1180px;font-size:90px;white-space:nowrap">NOT ABOUT <span class="hl"><i></i>SPORTS CARS</span></div>
+    <div class="cap sm" id="c4b" style="left:50px;top:1320px;font-size:90px;white-space:nowrap">YOUR TIME <span class="hl g"><i></i>IS LIMITED</span></div>
+    <div class="cap sm" id="c5a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">THOSE WHO <span class="hl t"><i></i>FACED IT</span></div>
+    <div class="cap sm" id="c5b" style="left:50px;top:1320px;font-size:90px;white-space:nowrap"><span class="hl g"><i></i>DEEPER. SLOWER. BETTER.</span></div>
+    <div class="cap sm" id="c6a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">A BIG <span class="hl t"><i></i>U.S. SURVEY</span></div>
+    <div class="cap sm" id="c6b" style="left:50px;top:1320px;font-size:90px;white-space:nowrap">ONLY <span class="hl g"><i></i>1 IN 4</span> HAD ONE</div>
+    <div class="cap sm" id="c6c" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">MANY WERE SET OFF BY</div>
+    <div class="cap sm" id="c6d" style="left:50px;top:1320px;font-size:90px;white-space:nowrap"><span class="hl"><i></i>LIFE EVENTS</span>, NOT AGE</div>
+    <div class="cap sm" id="c7a" style="left:50px;top:1180px;font-size:90px;white-space:nowrap">FEEL IT? <span class="hl"><i></i>SKIP THE CAR</span></div>
+    <div class="cap sm" id="c7b" style="left:50px;top:1320px;font-size:86px;white-space:nowrap">WHAT WOULD <span class="hl g"><i></i>YOU BUILD</span>?</div>
+    <div class="cap sm" id="c7c" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">THEN <span class="hl t"><i></i>START IT</span></div>
+    <div class="cap sm" id="h1" style="left:50px;top:1240px;font-size:100px;white-space:nowrap">FOLLOW <span class="hl g"><i></i>UPWARD HABITS</span></div>
+    <div class="cap sm" id="h2" style="left:50px;top:1390px;font-size:56px;white-space:nowrap">FOR MORE SCIENCE ON HOW LIFE REALLY WORKS</div>
+  </div>
+  <div class="vig"></div>
+  <div id="flash"></div>
+</div>
+<div id="dbg"><button id="dPlay">Play</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+
+<script>__GSAP__</script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1080,H=1920,DUR=49.69;
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+const SFX=[];const sfx=(k,t,g=1)=>SFX.push([k,+t.toFixed(3),g]);
+const NS_=8;
+const S={};for(let n=1;n<=NS_;n++)S[n]=[(n-1)*1180,-(n-1)*760];
+const home_=n=>[S[n][0]+540,S[n][1]+960];
+const L=(n,x,y)=>[S[n][0]+x,S[n][1]+y];
+const LBL=['MIDLIFE CRISIS','1965','THE ARTISTS','THE REAL CRISIS','THE GIFT','THE DATA','YOUR MOVE','UPWARD HABITS'];
+(function(){const bg=$('#bgfx');
+  for(let n=1;n<=NS_;n++){const p=document.createElement('div');p.className='plat'+(n===NS_?' last':'');p.style.left=(S[n][0]-50)+'px';p.style.top=(S[n][1]+1560)+'px';
+    p.innerHTML=`<b>${LBL[n-1]}</b>`;bg.appendChild(p);}
+  for(let i=0;i<100;i++){const d=document.createElement('div');d.className='mote';const s=8+((i*7)%14);
+    d.style.cssText=`left:${-600+((i*733)%15000)}px;top:${-9600+((i*457)%12100)}px;width:${s}px;height:${s}px;background:${['#FFC23D','#FF3B30','#2EC4B6','#F6F1E7'][i%4]};transform:rotate(${i*31}deg)`;bg.prepend(d);}
+})();
+$$('[data-s]').forEach(el=>{const [ox,oy]=S[el.dataset.s];el.style.left=(ox+ +el.dataset.x)+'px';el.style.top=(oy+ +el.dataset.y)+'px';});

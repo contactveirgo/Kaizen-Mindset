@@ -1,0 +1,139 @@
+@font-face{font-family:"KJ";font-weight:900;src:url(data:font/woff2;base64,__JP__) format("woff2")}
+.kh{position:absolute;font-family:"KJ",serif;font-weight:900;opacity:0;white-space:nowrap;line-height:1;text-align:center}
+#badge{position:absolute;left:50%;top:120px;transform:translateX(-50%);padding:14px 34px 10px;border-radius:999px;background:var(--pink);color:var(--ink);font-size:46px;letter-spacing:.05em;white-space:nowrap;opacity:0;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+#badge b{font-weight:400;color:#A3123F}
+.plat{border-top-color:var(--pink);box-shadow:0 -24px 60px rgba(255,143,171,.3)}
+.stamp{position:absolute;opacity:0;padding:10px 34px 4px;border:12px solid var(--red);border-radius:20px;color:var(--red);font-size:110px;letter-spacing:.06em;white-space:nowrap;background:rgba(14,16,22,.55)}
+.pp{position:absolute;opacity:0}
+.lbl{position:absolute;opacity:0;font-size:56px;color:var(--paper);white-space:nowrap}
+.big{position:absolute;opacity:0;text-align:center;white-space:nowrap;line-height:1}
+.bw{position:absolute;opacity:0;width:200px;height:140px}
+.fm{position:absolute;opacity:0;width:110px;height:200px}
+</style>
+</head>
+<body>
+<svg id="filters" style="position:fixed;width:0;height:0"><defs></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="xx" viewBox="0 0 200 200"><path d="M20 20 L180 180 M180 20 L20 180" stroke="#FF3B30" stroke-width="30" stroke-linecap="round"/></symbol>
+  <symbol id="guy" viewBox="0 0 90 170"><circle cx="45" cy="28" r="24" fill="currentColor"/><path d="M45 55 V115 M45 70 L15 100 M45 70 L75 95 M45 115 L22 165 M45 115 L70 165" stroke="currentColor" stroke-width="14" stroke-linecap="round"/></symbol>
+  <symbol id="bowl" viewBox="0 0 200 140"><path d="M10 30 H190 C190 100 150 135 100 135 C50 135 10 100 10 30Z" fill="#3A3F4E"/><ellipse cx="100" cy="30" rx="90" ry="18" fill="#5BAF5B"/><ellipse cx="100" cy="30" rx="60" ry="10" fill="#8FD18F"/></symbol>
+</defs></svg>
+
+<div id="stage">
+  <div id="world">
+    <div id="bgfx"><div class="grid"></div></div>
+
+    <!-- S1 hook: parent lifts kid -->
+    <div class="blob" data-s="1" data-x="140" data-y="170" style="width:800px;height:800px;background:radial-gradient(circle,#FFD56B 0,#E39B00 75%)"></div>
+    <div class="obj" id="pa1" data-s="1" data-x="300" data-y="380" style="width:260px;height:490px;color:#14161E"><svg viewBox="0 0 90 170"><use href="#guy"/></svg></div>
+    <div class="obj" id="kd1" data-s="1" data-x="560" data-y="660" style="width:120px;height:226px;color:#B71E16"><svg viewBox="0 0 90 170"><use href="#guy"/></svg></div>
+    <div class="pp" id="ph1" data-s="1" data-x="230" data-y="300" style="width:620px;height:620px;border:22px solid #F6F1E7;box-sizing:border-box;border-radius:12px"></div>
+    <div class="lbl" id="lt1" data-s="1" data-x="230" data-y="320" style="width:620px;text-align:center;color:#14161E;font-size:60px">THE LAST TIME</div>
+
+    <!-- S2 一期一会 -->
+    <div class="blob" data-s="2" data-x="140" data-y="170" style="width:800px;height:800px;background:#F1E8D6"></div>
+    <div class="kh" id="kj2" data-s="2" data-x="140" data-y="390" style="width:800px;font-size:165px;color:#B71E16">一期一会</div>
+    <div class="big" id="pr2" data-s="2" data-x="140" data-y="660" style="width:800px;font-size:64px;color:#A3123F;letter-spacing:.08em">ICHIGO · ICHIE</div>
+
+    <!-- S3 one time one meeting -->
+    <div class="blob" data-s="3" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div class="big" id="o3a" data-s="3" data-x="170" data-y="330" style="width:340px;font-size:240px;color:var(--gold)">1</div>
+    <div class="big" id="o3b" data-s="3" data-x="570" data-y="330" style="width:340px;font-size:240px;color:#2EC4B6">1</div>
+    <div class="lbl" id="l3a" data-s="3" data-x="170" data-y="600" style="width:340px;text-align:center">TIME</div>
+    <div class="lbl" id="l3b" data-s="3" data-x="570" data-y="600" style="width:340px;text-align:center">MEETING</div>
+
+    <!-- S4 tea ceremony, Rikyu, 1500s -->
+    <div class="blob" data-s="4" data-x="90" data-y="150" style="width:900px;height:900px;background:#1F3A2E"></div>
+    <div class="obj" id="tb4" data-s="4" data-x="290" data-y="460" style="width:500px;height:350px"><svg viewBox="0 0 200 140"><use href="#bowl"/></svg></div>
+    <svg class="anno" id="st4" data-s="4" data-x="390" data-y="260" width="300" height="220" viewBox="0 0 300 220"><path d="M100 210 C60 160 140 120 100 60 M160 210 C120 160 200 120 160 60 M220 210 C180 160 260 120 220 60" stroke="#F6F1E7" stroke-width="10"/></svg>
+    <div class="big" id="y4" data-s="4" data-x="140" data-y="830" style="width:800px;font-size:90px;color:var(--gold)">1500s</div>
+    <div class="obj" id="wh4" data-s="4" data-x="760" data-y="450" style="width:120px;height:260px"><svg viewBox="0 0 120 260"><rect x="45" y="0" width="30" height="140" rx="10" fill="#C9B48A"/><path d="M20 140 C20 260 100 260 100 140Z" fill="#E9DCC0"/><path d="M35 150 V230 M50 150 V240 M60 150 V242 M70 150 V240 M85 150 V230" stroke="#C9B48A" stroke-width="5"/></svg></div>
+
+    <!-- S5 student wrote it down -->
+    <div class="blob" data-s="5" data-x="90" data-y="150" style="width:900px;height:900px;background:#3A2A1F"></div>
+    <div class="obj" id="sc5" data-s="5" data-x="250" data-y="300" style="width:580px;height:560px"><svg viewBox="0 0 580 560"><rect x="50" y="40" width="480" height="480" fill="#F1E5C8"/><rect x="20" y="10" width="540" height="50" rx="25" fill="#8A6A3A"/><rect x="20" y="500" width="540" height="50" rx="25" fill="#8A6A3A"/></svg></div>
+    <div class="kh" id="k5" data-s="5" data-x="250" data-y="380" style="width:580px;font-size:100px;color:#14161E">一期一会</div>
+    <div class="lbl" id="l5" data-s="5" data-x="250" data-y="580" style="width:580px;text-align:center;color:#8A3A2E;font-size:54px">ONCE IN A LIFETIME</div>
+
+    <!-- S6 same people, room, tea: never repeats -->
+    <div class="blob" data-s="6" data-x="90" data-y="150" style="width:900px;height:900px;background:#2A2235"></div>
+    <div class="bw b6" data-s="6" data-x="150" data-y="500"><svg viewBox="0 0 200 140"><use href="#bowl"/></svg></div>
+    <div class="bw b6" data-s="6" data-x="440" data-y="500"><svg viewBox="0 0 200 140"><use href="#bowl"/></svg></div>
+    <div class="bw b6" data-s="6" data-x="730" data-y="500"><svg viewBox="0 0 200 140"><use href="#bowl"/></svg></div>
+    <div class="stamp" id="nr6" data-s="6" data-x="200" data-y="720" style="transform:rotate(-8deg);border-color:var(--gold);color:var(--gold)">NEVER AGAIN</div>
+
+    <!-- S7 Christmas table, phone away -->
+    <div class="blob" data-s="7" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#2F8F5B 0,#1B5E3A 75%)"></div>
+    <div class="obj" id="tb7" data-s="7" data-x="190" data-y="560" style="width:700px;height:300px"><svg viewBox="0 0 700 300"><ellipse cx="350" cy="150" rx="340" ry="120" fill="#B71E16"/><ellipse cx="350" cy="140" rx="320" ry="105" fill="#D63A2E"/><ellipse cx="180" cy="140" rx="70" ry="34" fill="#F6F1E7"/><ellipse cx="520" cy="140" rx="70" ry="34" fill="#F6F1E7"/><ellipse cx="350" cy="130" rx="95" ry="48" fill="#C98B4B"/><rect x="255" y="40" width="16" height="70" fill="#F6F1E7"/><path d="M263 20 C255 32 255 40 263 42 C271 40 271 32 263 20Z" fill="#FFC23D"/><rect x="430" y="40" width="16" height="70" fill="#F6F1E7"/><path d="M438 20 C430 32 430 40 438 42 C446 40 446 32 438 20Z" fill="#FFC23D"/></svg></div>
+    <div class="pp" id="ph7" data-s="7" data-x="470" data-y="300" style="width:130px;height:220px"><svg viewBox="0 0 130 220"><rect width="130" height="220" rx="22" fill="#14161E"/><rect x="12" y="24" width="106" height="164" rx="8" fill="#4D7CFE"/></svg></div>
+
+    <!-- S8 look around, listen -->
+    <div class="blob" data-s="8" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div class="fm f8" data-s="8" data-x="200" data-y="560" style="color:#FF8FAB"><svg viewBox="0 0 90 170" style="width:110px;height:208px"><use href="#guy"/></svg></div>
+    <div class="fm f8" data-s="8" data-x="370" data-y="520" style="color:#4D7CFE;width:130px;height:240px"><svg viewBox="0 0 90 170" style="width:130px;height:246px"><use href="#guy"/></svg></div>
+    <div class="fm f8" data-s="8" data-x="560" data-y="600" style="color:#FFC23D;width:90px"><svg viewBox="0 0 90 170" style="width:90px;height:170px"><use href="#guy"/></svg></div>
+    <div class="fm f8" data-s="8" data-x="720" data-y="520" style="color:#2EC4B6;width:130px;height:240px"><svg viewBox="0 0 90 170" style="width:130px;height:246px"><use href="#guy"/></svg></div>
+    <div class="obj" id="ey8" data-s="8" data-x="420" data-y="290" style="width:240px;height:150px"><svg viewBox="0 0 200 120"><path d="M10 60 C50 0 150 0 190 60 C150 120 50 120 10 60Z" fill="#F6F1E7"/><circle cx="100" cy="60" r="34" fill="#4D7CFE"/><circle cx="100" cy="60" r="15" fill="#14161E"/></svg></div>
+    <div class="obj" id="er8" data-s="8" data-x="460" data-y="280" style="width:170px;height:220px"><svg viewBox="0 0 170 220"><path d="M140 80 C140 30 110 10 80 10 C40 10 20 40 20 80 C20 120 60 120 60 160 C60 200 100 210 120 180" stroke="#F1C9A0" stroke-width="30" fill="none" stroke-linecap="round"/></svg></div>
+
+    <!-- S9 never again -->
+    <div class="blob" data-s="9" data-x="90" data-y="150" style="width:900px;height:900px;background:#0E1330"></div>
+    <div class="obj" id="cd9" data-s="9" data-x="470" data-y="380" style="width:140px;height:400px"><svg viewBox="0 0 140 400"><rect x="30" y="140" width="80" height="260" rx="10" fill="#F6F1E7"/><path d="M70 10 C95 60 115 90 115 120 C115 145 95 160 70 160 C45 160 25 145 25 120 C25 90 45 60 70 10Z" fill="#FFC23D"/></svg></div>
+    <div class="pp" id="gw9" data-s="9" data-x="290" data-y="250" style="width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(255,194,61,.45) 0,rgba(255,194,61,0) 70%)"></div>
+    <div class="kh" id="k9" data-s="9" data-x="140" data-y="820" style="width:800px;font-size:80px;color:#FF8FAB">一期一会</div>
+
+    <!-- S10 CTA -->
+    <div class="blob" id="sun" data-s="10" data-x="40" data-y="80" style="width:1000px;height:1000px;background:radial-gradient(circle,#FFD56B 0,#FFC23D 55%,#E39B00 100%);box-shadow:0 0 220px 60px rgba(255,194,61,.45)"></div>
+    <div class="obj" id="logo10" data-s="10" data-x="240" data-y="230" style="width:600px;height:600px"><svg viewBox="0 0 600 600"><path d="M60 540 H200 V420 H330 V300 H460 V180 H560 V560 H60Z" fill="#0E1016"/><path d="M120 400 L470 70" stroke="#FF3B30" stroke-width="44" stroke-linecap="round"/><path d="M360 60 H490 V190" stroke="#FF3B30" stroke-width="44" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+
+  <div id="hud">
+    <div id="hudShade"></div>
+    <div id="badge">BORROWED WORDS <b>#4</b></div>
+    <div class="cap sm" id="c1a" style="left:50px;top:1180px;font-size:80px;white-space:nowrap">ONE DAY YOU'LL PICK UP YOUR KID</div>
+    <div class="cap sm" id="c1b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">FOR THE <span class="hl"><i></i>LAST TIME</span></div>
+    <div class="cap sm" id="c1c" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">AND <span class="hl g"><i></i>YOU WON'T KNOW IT</span></div>
+    <div class="cap sm" id="c2a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">JAPAN HAS A PHRASE FOR IT</div>
+    <div class="cap" id="c2b" style="left:50px;top:1320px;font-size:120px;white-space:nowrap"><span class="hl g"><i></i>ICHIGO ICHIE</span></div>
+    <div class="cap sm" id="c3a" style="left:50px;top:1250px;font-size:100px;white-space:nowrap">ONE TIME. <span class="hl t"><i></i>ONE MEETING.</span></div>
+    <div class="cap sm" id="c4a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">FROM THE <span class="hl g"><i></i>TEA CEREMONY</span></div>
+    <div class="cap sm" id="c4b" style="left:50px;top:1320px">IN THE 1500s</div>
+    <div class="cap sm" id="c4c" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">TEA MASTER <span class="hl t"><i></i>SEN NO RIKYU</span></div>
+    <div class="cap sm" id="c5a" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">HIS STUDENT WROTE IT DOWN</div>
+    <div class="cap sm" id="c5b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">TREAT EVERY GATHERING</div>
+    <div class="cap sm" id="c5c" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">AS <span class="hl g"><i></i>ONCE IN A LIFETIME</span></div>
+    <div class="cap sm" id="c6a" style="left:50px;top:1180px;font-size:70px;white-space:nowrap">SAME PEOPLE. SAME ROOM. SAME TEA.</div>
+    <div class="cap sm" id="c6b" style="left:50px;top:1320px;font-size:92px;white-space:nowrap">THE MOMENT <span class="hl"><i></i>NEVER REPEATS</span></div>
+    <div class="cap sm" id="c7a" style="left:50px;top:1180px;font-size:68px;white-space:nowrap">TOMORROW, AT THE <span class="hl g"><i></i>CHRISTMAS TABLE</span></div>
+    <div class="cap sm" id="c7b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">PUT THE <span class="hl"><i></i>PHONE AWAY</span></div>
+    <div class="cap sm" id="c8a" style="left:50px;top:1180px;font-size:76px;white-space:nowrap">LOOK AROUND. NOTICE WHO'S THERE.</div>
+    <div class="cap sm" id="c8b" style="left:50px;top:1320px;font-size:92px;white-space:nowrap">LISTEN <span class="hl t"><i></i>TO THE END</span></div>
+    <div class="cap sm" id="c9a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">THIS EXACT CHRISTMAS</div>
+    <div class="cap sm" id="c9b" style="left:50px;top:1320px;font-size:92px;white-space:nowrap"><span class="hl g"><i></i>WON'T HAPPEN AGAIN</span></div>
+    <div class="cap sm" id="h1" style="left:50px;top:1240px;font-size:100px;white-space:nowrap">FOLLOW <span class="hl g"><i></i>UPWARD HABITS</span></div>
+    <div class="cap sm" id="h2" style="left:50px;top:1390px;font-size:92px">FOR MORE WORDS ENGLISH DOESN'T HAVE</div>
+  </div>
+  <div class="vig"></div>
+  <div id="flash"></div>
+</div>
+<div id="dbg"><button id="dPlay">Play</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+
+<script>__GSAP__</script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1080,H=1920,DUR=41.65;
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+const SFX=[];const sfx=(k,t,g=1)=>SFX.push([k,+t.toFixed(3),g]);
+const NS_=10;
+const S={};for(let n=1;n<=NS_;n++)S[n]=[(n-1)*1180,-(n-1)*760];
+const home_=n=>[S[n][0]+540,S[n][1]+960];
+const L=(n,x,y)=>[S[n][0]+x,S[n][1]+y];
+const LBL=['THE LAST TIME','ICHIGO ICHIE','ONE MEETING','TEA CEREMONY','ONCE','NEVER AGAIN','PHONE AWAY','LISTEN','THIS CHRISTMAS','UPWARD HABITS'];
+(function(){const bg=$('#bgfx');
+  for(let n=1;n<=NS_;n++){const p=document.createElement('div');p.className='plat'+(n===NS_?' last':'');p.style.left=(S[n][0]-50)+'px';p.style.top=(S[n][1]+1560)+'px';
+    p.innerHTML=`<b>${LBL[n-1]}</b>`;bg.appendChild(p);}
+  for(let i=0;i<100;i++){const d=document.createElement('div');d.className='mote';const s=8+((i*7)%14);
+    d.style.cssText=`left:${-600+((i*733)%15000)}px;top:${-9600+((i*457)%12100)}px;width:${s}px;height:${s}px;background:${['#FFC23D','#FF3B30','#2EC4B6','#F6F1E7'][i%4]};transform:rotate(${i*31}deg)`;bg.prepend(d);}
+})();
+$$('[data-s]').forEach(el=>{const [ox,oy]=S[el.dataset.s];el.style.left=(ox+ +el.dataset.x)+'px';el.style.top=(oy+ +el.dataset.y)+'px';});

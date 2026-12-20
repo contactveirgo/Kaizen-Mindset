@@ -1,0 +1,143 @@
+#badge{position:absolute;left:50%;top:120px;transform:translateX(-50%);padding:14px 34px 10px;border-radius:999px;background:var(--red);color:var(--paper);font-size:46px;letter-spacing:.05em;white-space:nowrap;opacity:0;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+#badge b{font-weight:400;color:var(--gold)}
+.plat{border-top-color:var(--red);box-shadow:0 -24px 60px rgba(255,59,48,.28)}
+.stamp{position:absolute;opacity:0;padding:10px 34px 4px;border:12px solid var(--red);border-radius:20px;color:var(--red);font-size:110px;letter-spacing:.06em;white-space:nowrap;background:rgba(14,16,22,.55)}
+.pp{position:absolute;opacity:0}
+.lbl{position:absolute;opacity:0;font-size:56px;color:var(--paper);white-space:nowrap}
+.big{position:absolute;opacity:0;text-align:center;white-space:nowrap;line-height:1}
+.bub{position:absolute;opacity:0;padding:18px 40px 12px;border-radius:40px;font-size:80px;white-space:nowrap;box-shadow:0 10px 0 rgba(0,0,0,.35)}
+.seg{position:absolute;top:0;height:100%;transform-origin:0 50%;transform:scaleX(0);text-align:center;color:#14161E;font-size:46px;line-height:140px;overflow:hidden;white-space:nowrap}
+.blk{position:absolute;opacity:0;width:300px;height:160px;border-radius:24px;font-size:70px;text-align:center;line-height:170px;color:#14161E;box-shadow:0 10px 0 rgba(0,0,0,.35)}
+</style>
+</head>
+<body>
+<svg id="filters" style="position:fixed;width:0;height:0"><defs></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="xx" viewBox="0 0 200 200"><path d="M20 20 L180 180 M180 20 L20 180" stroke="#FF3B30" stroke-width="30" stroke-linecap="round"/></symbol>
+  <symbol id="body" viewBox="0 0 200 400"><circle cx="100" cy="50" r="42" fill="currentColor"/><path d="M100 100 V250 M100 130 L30 200 M100 130 L175 80 M100 250 L50 380 M100 250 L150 380" stroke="currentColor" stroke-width="30" stroke-linecap="round"/></symbol>
+  <symbol id="prof" viewBox="0 0 300 460"><circle cx="150" cy="90" r="64" fill="#F1C9A0"/><path d="M86 80 C90 20 210 20 214 80 C190 50 110 50 86 80Z" fill="#6E5330"/><circle cx="126" cy="96" r="20" fill="none" stroke="#14161E" stroke-width="6"/><circle cx="174" cy="96" r="20" fill="none" stroke="#14161E" stroke-width="6"/><path d="M146 96 H154" stroke="#14161E" stroke-width="6"/><path d="M128 130 Q150 142 172 130" stroke="#14161E" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M40 460 V240 C40 180 260 180 260 240 V460Z" fill="#F6F1E7"/><path d="M150 190 V460" stroke="#C9CED9" stroke-width="6"/><path d="M110 190 L150 260 L190 190Z" fill="#4D7CFE"/></symbol>
+</defs></svg>
+
+<div id="stage">
+  <div id="world">
+    <div id="bgfx"><div class="grid"></div></div>
+
+    <!-- S1 hook 93% -->
+    <div class="blob" data-s="1" data-x="140" data-y="170" style="width:800px;height:800px;background:radial-gradient(circle,#FF6B5E 0,#B71E16 75%)"></div>
+    <div class="big" id="n1" data-s="1" data-x="140" data-y="260" style="width:800px;font-size:220px;color:var(--paper)">0%</div>
+    <div class="pp" id="bd1" data-s="1" data-x="440" data-y="520" style="width:200px;height:400px;color:#14161E"><svg viewBox="0 0 200 400"><use href="#body"/></svg></div>
+    <div class="stamp" id="wr2" data-s="1" data-x="300" data-y="380" style="transform:rotate(-10deg);border-color:var(--gold);color:var(--gold)">WRONG</div>
+
+    <!-- S3 1967 UCLA -->
+    <div class="blob" data-s="2" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div class="big" id="y3" data-s="2" data-x="140" data-y="250" style="width:800px;font-size:150px;color:var(--gold)">1967</div>
+    <div class="obj" id="pf3" data-s="2" data-x="190" data-y="440" style="width:290px;height:445px"><svg viewBox="0 0 300 460"><use href="#prof"/></svg></div>
+    <div class="obj ex3" data-s="2" data-x="560" data-y="480" style="width:170px;height:220px"><svg viewBox="0 0 170 220"><rect x="10" y="20" width="150" height="195" rx="12" fill="#C98B4B"/><rect x="25" y="40" width="120" height="160" fill="#F6F1E7"/><rect x="55" y="5" width="60" height="30" rx="8" fill="#8A93A8"/><path d="M40 80 H130 M40 110 H130 M40 140 H110" stroke="#8A93A8" stroke-width="8"/></svg></div>
+    <div class="obj ex3" data-s="2" data-x="750" data-y="480" style="width:170px;height:220px"><svg viewBox="0 0 170 220"><rect x="10" y="20" width="150" height="195" rx="12" fill="#C98B4B"/><rect x="25" y="40" width="120" height="160" fill="#F6F1E7"/><rect x="55" y="5" width="60" height="30" rx="8" fill="#8A93A8"/><path d="M40 80 H130 M40 110 H130 M40 140 H110" stroke="#8A93A8" stroke-width="8"/></svg></div>
+    <div class="lbl" id="sm3" data-s="2" data-x="560" data-y="730" style="width:360px;text-align:center;color:var(--gold)">2 SMALL TESTS</div>
+
+    <!-- S4 single words, mismatched tone -->
+    <div class="blob" data-s="3" data-x="90" data-y="150" style="width:900px;height:900px;background:#2A2235"></div>
+    <div class="bub" id="w4a" data-s="3" data-x="170" data-y="330" style="background:#F6F1E7;color:#14161E">"DEAR"</div>
+    <div class="bub" id="w4b" data-s="3" data-x="480" data-y="560" style="background:#F6F1E7;color:#14161E">"TERRIBLE"</div>
+    <div class="lbl" id="t4a" data-s="3" data-x="560" data-y="350" style="color:var(--red);font-size:64px">😠 ANGRY TONE</div>
+    <div class="lbl" id="t4b" data-s="3" data-x="500" data-y="710" style="color:#2EC4B6;font-size:64px">😊 WARM TONE</div>
+
+    <!-- S5 like me? -->
+    <div class="blob" data-s="4" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#FF8FAB 0,#D94F75 72%)"></div>
+    <div class="obj" id="ht5" data-s="4" data-x="390" data-y="300" style="width:300px;height:280px"><svg viewBox="0 0 150 140"><path d="M75 135 C20 95 10 60 30 40 C50 20 70 30 75 50 C80 30 100 20 120 40 C140 60 130 95 75 135Z" fill="#F6F1E7"/></svg></div>
+    <div class="blk" id="yn5a" data-s="4" data-x="200" data-y="660" style="background:#2EC4B6">LIKE</div>
+    <div class="blk" id="yn5b" data-s="4" data-x="580" data-y="660" style="background:#14161E;color:#FF3B30">DISLIKE</div>
+
+    <!-- S6 the split bar -->
+    <div class="blob" data-s="5" data-x="90" data-y="150" style="width:900px;height:900px;background:#141B33"></div>
+    <div class="pp" id="bar6" data-s="5" data-x="140" data-y="520" style="width:800px;height:140px;border-radius:24px;overflow:hidden;background:#2A2F3E;border:6px solid #F6F1E7;box-sizing:border-box">
+      <div class="seg" id="sg1" style="left:0;width:7%;background:#F6F1E7"></div>
+      <div class="seg" id="sg2" style="left:7%;width:38%;background:#2EC4B6">TONE</div>
+      <div class="seg" id="sg3" style="left:45%;width:55%;background:#FFC23D">FACE</div></div>
+    <div class="big" id="p6a" data-s="5" data-x="60" data-y="380" style="width:240px;font-size:90px;color:var(--paper)">7%</div>
+    <div class="big" id="p6b" data-s="5" data-x="300" data-y="380" style="width:240px;font-size:90px;color:#2EC4B6">38%</div>
+    <div class="big" id="p6c" data-s="5" data-x="620" data-y="380" style="width:240px;font-size:90px;color:var(--gold)">55%</div>
+    <div class="lbl" id="l6a" data-s="5" data-x="60" data-y="700" style="width:240px;text-align:center;font-size:48px">WORDS</div>
+
+    <!-- S7 only feelings -->
+    <div class="blob" data-s="6" data-x="90" data-y="150" style="width:900px;height:900px;background:#1F3A2E"></div>
+    <div class="blk" id="f7" data-s="6" data-x="170" data-y="400" style="width:340px;height:200px;line-height:200px;background:#2EC4B6;font-size:60px">FEELINGS ✓</div>
+    <div class="blk" id="e7" data-s="6" data-x="570" data-y="400" style="width:340px;height:200px;line-height:200px;background:#F6F1E7;font-size:52px">EVERYTHING<span style="display:block;position:absolute;inset:0"><svg viewBox="0 0 200 200" style="width:200px;height:200px;margin-top:0"><use href="#xx"/></svg></span></div>
+    <div class="lbl" id="o7" data-s="6" data-x="140" data-y="680" style="width:800px;text-align:center;color:var(--gold);font-size:60px">FEELINGS &amp; ATTITUDES ONLY</div>
+
+    <!-- S8 foreign movie -->
+    <div class="blob" data-s="7" data-x="90" data-y="150" style="width:900px;height:900px;background:#2A2235"></div>
+    <div class="obj" id="tv8" data-s="7" data-x="190" data-y="330" style="width:700px;height:480px"><svg viewBox="0 0 700 480"><rect x="0" y="0" width="700" height="420" rx="30" fill="#14161E"/><rect x="30" y="30" width="640" height="360" rx="12" fill="#4D7CFE"/><circle cx="250" cy="190" r="50" fill="#F1C9A0"/><rect x="200" y="240" width="100" height="150" rx="30" fill="#FF3B30"/><circle cx="450" cy="190" r="50" fill="#E8C49A"/><rect x="400" y="240" width="100" height="150" rx="30" fill="#2EC4B6"/><rect x="290" y="420" width="120" height="50" fill="#14161E"/></svg></div>
+    <div class="bub" id="sub8" data-s="7" data-x="250" data-y="600" style="background:#14161E;color:var(--gold);font-size:64px">¿¡ ??? !?</div>
+
+    <!-- S9 tone wins -->
+    <div class="blob" data-s="8" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div class="obj" id="sc9" data-s="8" data-x="190" data-y="340" style="width:700px;height:520px"><svg viewBox="0 0 700 520"><path d="M350 60 V480" stroke="#C9CED9" stroke-width="20"/><path d="M200 500 H500" stroke="#C9CED9" stroke-width="24" stroke-linecap="round"/><g id="beam9" style="transform-origin:350px 80px"><path d="M60 80 H640" stroke="#F6F1E7" stroke-width="18" stroke-linecap="round"/><path d="M60 80 L20 200 H140Z M640 80 L600 200 H680Z" fill="none" stroke="#F6F1E7" stroke-width="6"/><rect x="10" y="200" width="140" height="70" rx="14" fill="#F6F1E7"/><text x="80" y="250" text-anchor="middle" font-family="Anton" font-size="40" fill="#14161E">WORDS</text><rect x="590" y="200" width="100" height="70" rx="14" fill="#2EC4B6"/><text x="640" y="250" text-anchor="middle" font-family="Anton" font-size="40" fill="#14161E">TONE</text></g><circle cx="350" cy="80" r="22" fill="#FFC23D"/></svg></div>
+
+    <!-- S10 make them match -->
+    <div class="blob" data-s="9" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#FFC23D 0,#E39B00 75%)"></div>
+    <div class="blk" id="m10a" data-s="9" data-x="220" data-y="480" style="background:#F6F1E7">WORDS</div>
+    <div class="blk" id="m10b" data-s="9" data-x="560" data-y="480" style="background:#2EC4B6">TONE</div>
+
+    <!-- S11 CTA -->
+    <div class="blob" id="sun" data-s="10" data-x="40" data-y="80" style="width:1000px;height:1000px;background:radial-gradient(circle,#FFD56B 0,#FFC23D 55%,#E39B00 100%);box-shadow:0 0 220px 60px rgba(255,194,61,.45)"></div>
+    <div class="obj" id="logo11" data-s="10" data-x="240" data-y="230" style="width:600px;height:600px"><svg viewBox="0 0 600 600"><path d="M60 540 H200 V420 H330 V300 H460 V180 H560 V560 H60Z" fill="#0E1016"/><path d="M120 400 L470 70" stroke="#FF3B30" stroke-width="44" stroke-linecap="round"/><path d="M360 60 H490 V190" stroke="#FF3B30" stroke-width="44" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+
+  <div id="hud">
+    <div id="hudShade"></div>
+    <div id="badge">SOLD A MYTH <b>#4</b></div>
+    <div class="cap sm" id="c1a" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">93% OF COMMUNICATION</div>
+    <div class="cap sm" id="c1b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">IS <span class="hl g"><i></i>BODY LANGUAGE</span></div>
+    <div class="cap sm" id="c2a" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">THE GUY WHO RAN THE STUDY</div>
+    <div class="cap sm" id="c2b" style="left:50px;top:1320px">SAYS IT'S <span class="hl"><i></i>WRONG</span></div>
+    <div class="cap sm" id="c3a" style="left:50px;top:1180px">IN <span class="hl g"><i></i>1967</span></div>
+    <div class="cap sm" id="c3b" style="left:50px;top:1320px;font-size:92px;white-space:nowrap">UCLA'S <span class="hl t"><i></i>ALBERT MEHRABIAN</span></div>
+    <div class="cap sm" id="c3c" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">RAN <span class="hl g"><i></i>2 SMALL EXPERIMENTS</span></div>
+    <div class="cap sm" id="c4a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">PEOPLE HEARD SINGLE WORDS</div>
+    <div class="cap sm" id="c4b" style="left:50px;top:1320px;font-size:92px;white-space:nowrap">IN A TONE THAT <span class="hl"><i></i>DIDN'T MATCH</span></div>
+    <div class="cap sm" id="c5a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">THEY JUDGED <span class="hl g"><i></i>ONE THING</span></div>
+    <div class="cap sm" id="c5b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">DOES THIS PERSON <span class="hl"><i></i>LIKE ME?</span></div>
+    <div class="cap sm" id="c6a" style="left:50px;top:1180px">THE FAMOUS SPLIT</div>
+    <div class="cap sm" id="c6b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap"><span class="hl"><i></i>7%</span> WORDS</div>
+    <div class="cap sm" id="c6c" style="left:50px;top:1320px;font-size:96px;white-space:nowrap"><span class="hl t"><i></i>38%</span> TONE</div>
+    <div class="cap sm" id="c6d" style="left:50px;top:1320px;font-size:96px;white-space:nowrap"><span class="hl g"><i></i>55%</span> FACE</div>
+    <div class="cap sm" id="c7a" style="left:50px;top:1180px">BUT MEHRABIAN SAYS</div>
+    <div class="cap sm" id="c7b" style="left:50px;top:1320px;font-size:88px;white-space:nowrap">IT'S ONLY ABOUT <span class="hl t"><i></i>FEELINGS</span></div>
+    <div class="cap sm" id="c7c" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">NOT <span class="hl"><i></i>ALL COMMUNICATION</span></div>
+    <div class="cap sm" id="c8a" style="left:50px;top:1180px">THINK ABOUT IT</div>
+    <div class="cap sm" id="c8b" style="left:50px;top:1320px;font-size:92px;white-space:nowrap">IF WORDS WERE ONLY <span class="hl"><i></i>7%</span></div>
+    <div class="cap sm" id="c8c" style="left:50px;top:1180px;font-size:88px;white-space:nowrap">ANY MOVIE, <span class="hl g"><i></i>ANY LANGUAGE</span></div>
+    <div class="cap sm" id="c9a" style="left:50px;top:1180px">THE <span class="hl g"><i></i>REAL LESSON</span></div>
+    <div class="cap sm" id="c9b" style="left:50px;top:1320px;font-size:92px;white-space:nowrap">WORDS &amp; TONE <span class="hl"><i></i>CLASH?</span></div>
+    <div class="cap sm" id="c9c" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">PEOPLE BELIEVE <span class="hl t"><i></i>THE TONE</span></div>
+    <div class="cap sm" id="c10a" style="left:50px;top:1180px">SO WHEN IT MATTERS</div>
+    <div class="cap" id="c10b" style="left:50px;top:1320px;font-size:120px;white-space:nowrap"><span class="hl g"><i></i>MAKE THEM MATCH</span></div>
+    <div class="cap sm" id="h1" style="left:50px;top:1240px;font-size:100px;white-space:nowrap">FOLLOW <span class="hl g"><i></i>UPWARD HABITS</span></div>
+    <div class="cap sm" id="h2" style="left:50px;top:1390px;font-size:92px">FOR MORE MYTHS YOU WERE SOLD</div>
+  </div>
+  <div class="vig"></div>
+  <div id="flash"></div>
+</div>
+<div id="dbg"><button id="dPlay">Play</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+
+<script>__GSAP__</script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1080,H=1920,DUR=51.75;
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+const SFX=[];const sfx=(k,t,g=1)=>SFX.push([k,+t.toFixed(3),g]);
+const NS_=10;
+const S={};for(let n=1;n<=NS_;n++)S[n]=[(n-1)*1180,-(n-1)*760];
+const home_=n=>[S[n][0]+540,S[n][1]+960];
+const L=(n,x,y)=>[S[n][0]+x,S[n][1]+y];
+const LBL=['93%?','1967','THE TEST','THE QUESTION','THE SPLIT','THE CATCH','THINK','REAL LESSON','MAKE THEM MATCH','UPWARD HABITS'];
+(function(){const bg=$('#bgfx');
+  for(let n=1;n<=NS_;n++){const p=document.createElement('div');p.className='plat'+(n===NS_?' last':'');p.style.left=(S[n][0]-50)+'px';p.style.top=(S[n][1]+1560)+'px';
+    p.innerHTML=`<b>${LBL[n-1]}</b>`;bg.appendChild(p);}
+  for(let i=0;i<100;i++){const d=document.createElement('div');d.className='mote';const s=8+((i*7)%14);
+    d.style.cssText=`left:${-600+((i*733)%15000)}px;top:${-9600+((i*457)%12100)}px;width:${s}px;height:${s}px;background:${['#FFC23D','#FF3B30','#2EC4B6','#F6F1E7'][i%4]};transform:rotate(${i*31}deg)`;bg.prepend(d);}
+})();
+$$('[data-s]').forEach(el=>{const [ox,oy]=S[el.dataset.s];el.style.left=(ox+ +el.dataset.x)+'px';el.style.top=(oy+ +el.dataset.y)+'px';});

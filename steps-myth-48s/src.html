@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<!-- Made with the Bang Motion skill v1.19.0 by Bang Tutorial (https://youtube.com/bangtutorial) - MIT - https://github.com/bangtutorial/bang-motion -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10,000 steps was a sales slogan</title>
+<style>
+@font-face{font-family:"Anton";src:url(data:font/woff2;base64,__ANTON__) format("woff2")}
+:root{--bg:#0E1016;--ink:#0E1016;--paper:#F6F1E7;--red:#FF3B30;--gold:#FFC23D;--teal:#2EC4B6;--blue:#4D7CFE;--milk:#9FD3FF;--pink:#FF8FAB}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(120% 80% at 50% 30%,#1A1F2E 0,#0E1016 70%);font-family:"Anton",Impact,sans-serif;color:var(--paper)}
+#world{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0;will-change:transform}
+#bgfx{position:absolute;left:0;top:0}
+.grid{position:absolute;left:-3000px;top:-11000px;width:20000px;height:16000px;opacity:.10;background-image:linear-gradient(#8FA3C8 2px,transparent 2px),linear-gradient(90deg,#8FA3C8 2px,transparent 2px);background-size:120px 120px}
+.mote{position:absolute;width:14px;height:14px;border-radius:3px;background:var(--gold);opacity:.35}
+.plat{position:absolute;width:1180px;height:5200px;background:linear-gradient(#232A3D,#141824 30%);border-top:10px solid var(--milk);box-shadow:0 -24px 60px rgba(159,211,255,.3)}
+.plat.last{border-top-color:var(--red);box-shadow:0 -24px 60px rgba(255,59,48,.35)}
+.plat b{position:absolute;left:40px;top:28px;font-weight:400;font-size:84px;color:rgba(246,241,231,.18);letter-spacing:.02em}
+.blob{position:absolute;border-radius:50%;opacity:0}
+.obj{position:absolute;opacity:0;will-change:transform}
+.obj>svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+.cap{position:absolute;width:980px;text-align:center;font-size:150px;line-height:.98;text-transform:uppercase;color:var(--paper);opacity:0;text-shadow:0 10px 0 rgba(0,0,0,.35)}
+.cap.sm{font-size:118px}
+.w{display:inline-block;white-space:nowrap;margin:0 .07em;opacity:0;will-change:transform,opacity}
+.hl{position:relative;display:inline-block;padding:0 .12em;color:var(--ink);z-index:0;text-shadow:none}
+.hl i{position:absolute;inset:.06em 0 .0em 0;border-radius:.08em;transform:scaleX(0);transform-origin:0 50%;z-index:-1;background:var(--red)}
+.hl.g i{background:var(--gold)} .hl.t i{background:var(--teal)} .hl.m i{background:var(--milk)} .hl.r{color:var(--paper)}
+.lbl{position:absolute;font-size:64px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;opacity:0}
+.num{position:absolute;text-align:center;white-space:nowrap}
+.anno{position:absolute;overflow:visible;opacity:0}
+.anno *{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#hud{position:absolute;inset:0;pointer-events:none}
+#hudShade{position:absolute;inset:0;background:linear-gradient(rgba(14,16,22,0) 50%,rgba(14,16,22,.85) 68%,rgba(14,16,22,.9));opacity:0}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(85% 60% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#dbg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:none;gap:12px;align-items:center;padding:10px 16px;border-radius:14px;background:rgba(14,16,22,.9);color:#cfd5e3;font:13px system-ui;z-index:50}
+#dbg input{width:360px}#dbg span{font-variant-numeric:tabular-nums;min-width:6ch}
+@font-face{font-family:"KJ";font-weight:900;src:url(data:font/woff2;base64,__JP__) format("woff2")}
+.kj{position:absolute;font-family:"KJ",serif;font-weight:900;writing-mode:vertical-rl;opacity:0;white-space:nowrap}
+#badge{position:absolute;left:50%;top:120px;transform:translateX(-50%);padding:14px 34px 10px;border-radius:999px;background:var(--red);color:var(--paper);font-size:46px;letter-spacing:.05em;white-space:nowrap;opacity:0;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+#badge b{font-weight:400;color:var(--gold)}
+.plat{border-top-color:var(--red);box-shadow:0 -24px 60px rgba(255,59,48,.28)}
+.tr{position:absolute;opacity:0;text-align:center}
+</style>
+</head>
+<body>
+<svg id="filters" style="position:fixed;width:0;height:0"><defs></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="guy" viewBox="0 0 90 170"><circle cx="45" cy="28" r="24" fill="#F6F1E7"/><path d="M45 55 V115 M45 70 L15 100 M45 70 L75 95 M45 115 L22 165 M45 115 L70 165" stroke="#F6F1E7" stroke-width="14" stroke-linecap="round"/></symbol>
+  <symbol id="runner" viewBox="0 0 120 170"><circle cx="70" cy="24" r="22" fill="#F6F1E7"/><path d="M62 50 L50 105 M58 62 L90 80 L105 60 M58 62 L30 75 L20 100 M50 105 L80 130 L75 165 M50 105 L25 135 L5 130" stroke="#F6F1E7" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="woman" viewBox="0 0 90 170"><circle cx="45" cy="28" r="24" fill="#F6F1E7"/><path d="M45 55 L15 135 H75Z" fill="#F6F1E7"/><path d="M45 70 L15 100 M45 70 L75 100 M35 135 V165 M55 135 V165" stroke="#F6F1E7" stroke-width="12" stroke-linecap="round"/></symbol>
+  <symbol id="pedo" viewBox="0 0 400 480"><rect x="20" y="40" width="360" height="430" rx="70" fill="#E9DCC0"/><rect x="20" y="40" width="360" height="430" rx="70" fill="none" stroke="#C9B48A" stroke-width="12"/><rect x="150" y="0" width="100" height="60" rx="16" fill="#8A93A8"/><circle cx="200" cy="230" r="130" fill="#F6F1E7" stroke="#14161E" stroke-width="10"/><g stroke="#14161E" stroke-width="8" stroke-linecap="round"><path d="M200 110 V130 M200 330 V350 M80 230 H100 M300 230 H320 M115 145 L129 159 M271 301 L285 315 M115 315 L129 301 M271 159 L285 145"/></g><path id="needle" d="M200 230 L200 135" stroke="#FF3B30" stroke-width="10" stroke-linecap="round"/><circle cx="200" cy="230" r="14" fill="#14161E"/><text x="200" y="430" text-anchor="middle" font-family="KJ" font-weight="900" font-size="58" fill="#B71E16">万歩計</text></symbol>
+  <symbol id="xx" viewBox="0 0 200 200"><path d="M20 20 L180 180 M180 20 L20 180" stroke="#FF3B30" stroke-width="30" stroke-linecap="round"/></symbol>
+  <symbol id="coin" viewBox="0 0 90 90"><circle cx="45" cy="45" r="42" fill="#FFC23D"/><circle cx="45" cy="45" r="32" fill="none" stroke="#E39B00" stroke-width="6"/><text x="45" y="62" text-anchor="middle" font-family="Anton" font-size="46" fill="#8A6A00">$</text></symbol>
+</defs></svg>
+
+<div id="stage">
+  <div id="world">
+    <div id="bgfx"><div class="grid"></div></div>
+
+    <!-- S1 hook: 10,000 steps = slogan -->
+    <div class="blob" data-s="1" data-x="140" data-y="170" style="width:800px;height:800px;background:radial-gradient(circle,#FF3B30 0,#B71E16 72%)"></div>
+    <div class="obj" id="ctr1" data-s="1" data-x="90" data-y="380" style="width:900px;height:330px"><svg viewBox="0 0 900 330"><rect x="10" y="10" width="880" height="310" rx="40" fill="#14161E" stroke="#F6F1E7" stroke-width="16"/><text x="450" y="70" text-anchor="middle" font-family="Anton" font-size="40" fill="#8FA3C8" letter-spacing="6">STEPS TODAY</text><text id="n1" x="450" y="270" text-anchor="middle" font-family="Anton" font-size="200" fill="#2EC4B6">10,000</text></svg></div>
+    <div class="obj" id="tag1" data-s="1" data-x="300" data-y="650" style="width:480px;height:230px"><svg viewBox="0 0 480 230"><g transform="rotate(-8 240 115)"><rect x="15" y="25" width="450" height="180" rx="20" fill="#FFC23D"/><text x="240" y="150" text-anchor="middle" font-family="Anton" font-size="110" fill="#0E1016">SLOGAN</text></g></svg></div>
+
+    <!-- S2 rewind -->
+    <div class="blob" data-s="2" data-x="140" data-y="170" style="width:800px;height:800px;background:#2A2235"></div>
+    <div class="obj" id="rw2" data-s="2" data-x="340" data-y="250" style="width:400px;height:400px"><svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="180" fill="#F6F1E7"/><circle cx="200" cy="200" r="150" fill="none" stroke="#14161E" stroke-width="10"/><path id="hand2" d="M200 200 V80" stroke="#FF3B30" stroke-width="14" stroke-linecap="round"/><path d="M200 200 L270 200" stroke="#14161E" stroke-width="14" stroke-linecap="round"/><circle cx="200" cy="200" r="14" fill="#14161E"/></svg></div>
+    <div class="num" id="yr2" data-s="2" data-x="0" data-y="700" style="width:1080px;font-size:220px;color:var(--gold);opacity:0;text-shadow:0 12px 0 rgba(0,0,0,.4)">2026</div>
+
+    <!-- S3 Tokyo 1964, fitness -->
+    <div class="blob" data-s="3" data-x="140" data-y="170" style="width:800px;height:800px;background:radial-gradient(circle,#F6F1E7 0,#E9DCC0 70%)"></div>
+    <div class="obj" id="sun3" data-s="3" data-x="390" data-y="300" style="width:300px;height:300px"><svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="140" fill="#E8352B"/></svg></div>
+    <div class="kj" id="kj3" data-s="3" data-x="230" data-y="320" style="font-size:130px;color:var(--ink);line-height:1">東京</div>
+    <div class="obj" id="torch3" data-s="3" data-x="760" data-y="300" style="width:150px;height:330px"><svg viewBox="0 0 150 330"><path d="M45 120 H105 L90 320 H60Z" fill="#C9B48A"/><rect x="35" y="105" width="80" height="24" rx="8" fill="#8A6A00"/><path id="flame3" d="M75 0 C120 40 125 75 105 105 H45 C25 75 30 40 75 0Z" fill="#FFC23D"/><path d="M75 35 C95 60 95 80 88 100 H62 C55 80 55 60 75 35Z" fill="#FF3B30"/></svg></div>
+    <div class="obj rn3" data-s="3" data-x="150" data-y="660" style="width:190px;height:270px"><svg viewBox="0 0 120 170"><use href="#runner" style="--c:#0E1016"/></svg></div>
+    <div class="obj rn3" data-s="3" data-x="445" data-y="640" style="width:190px;height:270px"><svg viewBox="0 0 120 170"><use href="#runner"/></svg></div>
+    <div class="obj rn3" data-s="3" data-x="740" data-y="660" style="width:190px;height:270px"><svg viewBox="0 0 120 170"><use href="#runner"/></svg></div>
+
+    <!-- S4 1965 Yamasa pedometer -->
+    <div class="blob" data-s="4" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div class="num" id="yr4" data-s="4" data-x="0" data-y="290" style="width:1080px;font-size:200px;color:var(--gold);opacity:0;text-shadow:0 12px 0 rgba(0,0,0,.4)">1965</div>
+    <div class="obj" id="fac4" data-s="4" data-x="140" data-y="500" style="width:400px;height:380px"><svg viewBox="0 0 400 380"><path d="M20 380 V160 L120 220 V160 L220 220 V160 L320 220 V60 H380 V380Z" fill="#5B6684"/><rect x="40" y="260" width="320" height="70" fill="#F6F1E7"/><text x="200" y="314" text-anchor="middle" font-family="Anton" font-size="56" fill="#0E1016">YAMASA</text><path d="M340 50 C330 20 360 10 350 -20" stroke="#8FA3C8" stroke-width="12" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="obj" id="pedo4" data-s="4" data-x="600" data-y="450" style="width:340px;height:408px"><svg viewBox="0 0 400 480"><use href="#pedo"/></svg></div>
+
+    <!-- S5 Manpo-kei = 10,000-step meter -->
+    <div class="blob" data-s="5" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#F6F1E7 0,#E9DCC0 70%)"></div>
+    <div class="tr kch" data-s="5" data-x="130" data-y="400" style="width:260px"><div style="font-family:KJ;font-weight:900;font-size:230px;line-height:1;color:#B71E16">万</div><div style="font-size:84px;color:#0E1016;margin-top:20px">10,000</div></div>
+    <div class="tr kch" data-s="5" data-x="410" data-y="400" style="width:260px"><div style="font-family:KJ;font-weight:900;font-size:230px;line-height:1;color:#B71E16">歩</div><div style="font-size:84px;color:#0E1016;margin-top:20px">STEPS</div></div>
+    <div class="tr kch" data-s="5" data-x="690" data-y="400" style="width:260px"><div style="font-family:KJ;font-weight:900;font-size:230px;line-height:1;color:#B71E16">計</div><div style="font-size:84px;color:#0E1016;margin-top:20px">METER</div></div>
+    <div class="tr ken" data-s="5" data-x="130" data-y="400" style="width:820px"></div>
+
+    <!-- S6 round, catchy, sold -->
+    <div class="blob" data-s="6" data-x="90" data-y="150" style="width:900px;height:900px;background:#2B2A1E"></div>
+    <div class="num" id="big6" data-s="6" data-x="0" data-y="330" style="width:1080px;font-size:240px;color:var(--paper);opacity:0;text-shadow:0 12px 0 rgba(0,0,0,.4)">10,000</div>
+    <svg class="anno" id="ring6" data-s="6" data-x="60" data-y="270" width="960" height="420" viewBox="0 0 960 420"><ellipse cx="480" cy="210" rx="450" ry="180" stroke="#FFC23D" stroke-width="18"/></svg>
+    <div class="obj" id="reg6" data-s="6" data-x="300" data-y="660" style="width:480px;height:380px"><svg viewBox="0 0 480 380"><rect x="40" y="130" width="400" height="230" rx="20" fill="#2EC4B6"/><rect x="120" y="20" width="240" height="120" rx="14" fill="#14161E"/><text x="240" y="105" text-anchor="middle" font-family="Anton" font-size="80" fill="#FFC23D">$$$</text><g fill="#F6F1E7"><rect x="80" y="170" width="70" height="44" rx="8"/><rect x="170" y="170" width="70" height="44" rx="8"/><rect x="260" y="170" width="70" height="44" rx="8"/><rect x="80" y="230" width="70" height="44" rx="8"/><rect x="170" y="230" width="70" height="44" rx="8"/><rect x="260" y="230" width="70" height="44" rx="8"/></g><rect x="350" y="170" width="60" height="104" rx="8" fill="#FF3B30"/><rect x="20" y="340" width="440" height="40" rx="10" fill="#178F84"/></svg></div>
+    <div id="coins6"></div>
+
+    <!-- S7 no study, just a name -->
+    <div class="blob" data-s="7" data-x="90" data-y="150" style="width:900px;height:900px;background:#1E2A44"></div>
+    <div class="obj" id="clip7" data-s="7" data-x="300" data-y="250" style="width:480px;height:600px"><svg viewBox="0 0 480 640"><rect x="0" y="40" width="480" height="600" rx="30" fill="#C98B4B"/><rect x="30" y="80" width="420" height="530" rx="14" fill="#F6F1E7"/><rect x="150" y="10" width="180" height="80" rx="16" fill="#5B6684"/><text x="240" y="190" text-anchor="middle" font-family="Anton" font-size="70" fill="#8A93A8">THE STUDY</text><text x="240" y="470" text-anchor="middle" font-family="Anton" font-size="260" fill="#C9C0AF">?</text></svg><svg class="xo" viewBox="0 0 200 200" style="position:absolute;left:40px;top:120px;width:400px;height:400px;opacity:0"><use href="#xx"/></svg></div>
+    <div class="obj" id="name7" data-s="7" data-x="200" data-y="380" style="width:680px;height:300px"><svg viewBox="0 0 680 300"><rect x="10" y="10" width="660" height="280" rx="30" fill="#FF3B30"/><rect x="10" y="10" width="660" height="80" rx="30" fill="#B71E16"/><rect x="10" y="60" width="660" height="30" fill="#B71E16"/><text x="340" y="70" text-anchor="middle" font-family="Anton" font-size="50" fill="#F6F1E7">HELLO, MY NAME IS</text><text x="340" y="235" text-anchor="middle" font-family="KJ" font-weight="900" font-size="120" fill="#F6F1E7">万歩計</text></svg></div>
+
+    <!-- S8 50 years later, Harvard tested it, 17,000 women -->
+    <div class="blob" data-s="8" data-x="90" data-y="150" style="width:900px;height:900px;background:#2A2235"></div>
+    <div class="obj" id="uni8" data-s="8" data-x="240" data-y="300" style="width:600px;height:400px"><svg viewBox="0 0 600 400"><path d="M20 130 L300 20 L580 130Z" fill="#B71E16"/><rect x="40" y="130" width="520" height="30" fill="#8A1610"/><g fill="#E9DCC0"><rect x="80" y="170" width="50" height="180"/><rect x="190" y="170" width="50" height="180"/><rect x="300" y="170" width="50" height="180" transform="translate(60 0)"/><rect x="470" y="170" width="50" height="180"/></g><rect x="20" y="350" width="560" height="50" fill="#8A1610"/><text x="300" y="112" text-anchor="middle" font-family="Anton" font-size="44" fill="#F6F1E7">RESEARCH</text></svg></div>
+    <div id="women8"></div>
+    <div class="num" id="n8" data-s="8" data-x="0" data-y="300" style="width:1080px;font-size:200px;color:var(--gold);opacity:0;text-shadow:0 12px 0 rgba(0,0,0,.4)">0</div>
+
+    <!-- S9 the chart -->
+    <div class="blob" data-s="9" data-x="40" data-y="120" style="width:1000px;height:1000px;background:#1F3A3A"></div>
+    <svg class="anno" id="ch9" data-s="9" data-x="70" data-y="210" width="940" height="820" viewBox="0 0 940 820" style="opacity:0">
+      <rect x="0" y="0" width="940" height="820" rx="30" style="fill:#14211F" stroke="none"/>
+      <path d="M110 700 H880 M110 700 V90" stroke="#8FA3C8" stroke-width="8"/>
+      <text x="130" y="80" font-family="Anton" font-size="40" style="fill:#8FA3C8;stroke:none">LIVING LONGER ↑</text>
+      <text x="880" y="660" text-anchor="end" font-family="Anton" font-size="40" style="fill:#8FA3C8;stroke:none">STEPS A DAY →</text>
+      <g font-family="Anton" font-size="44" style="stroke:none" text-anchor="middle"><text x="250" y="760" style="fill:#F6F1E7">2,700</text><text x="420" y="760" style="fill:#F6F1E7">4,400</text><text x="620" y="760" style="fill:#F6F1E7">7,500</text><text x="820" y="760" style="fill:#FF3B30">10K</text></g>
+      <path id="curve9" d="M150 640 C250 610 330 420 420 330 C500 250 560 205 620 195 C700 188 780 190 860 190" stroke="#2EC4B6" stroke-width="16"/>
+      <path id="flat9" d="M620 190 H870" stroke="#FFC23D" stroke-width="10" stroke-dasharray="20 16" style="opacity:0"/>
+      <circle class="dot9" cx="250" cy="585" r="22" style="fill:#F6F1E7;stroke:none;opacity:0"/>
+      <circle class="dot9" cx="420" cy="330" r="26" style="fill:#2EC4B6;stroke:#F6F1E7;opacity:0" stroke-width="8"/>
+      <circle class="dot9" cx="620" cy="195" r="26" style="fill:#FFC23D;stroke:#F6F1E7;opacity:0" stroke-width="8"/>
+    </svg>
+
+    <!-- S10 you didn't fail -->
+    <div class="blob" data-s="10" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#2EC4B6 0,#178F84 75%)"></div>
+    <svg class="anno" id="ring10" data-s="10" data-x="240" data-y="300" width="600" height="600" viewBox="0 0 600 600" style="opacity:1"><circle cx="300" cy="300" r="250" stroke="#0E1016" stroke-width="60" style="opacity:.35"/><circle id="arc10" cx="300" cy="300" r="250" stroke="#F6F1E7" stroke-width="60" transform="rotate(-90 300 300)" style="opacity:0"/></svg>
+    <div class="num" id="n10" data-s="10" data-x="240" data-y="510" style="width:600px;font-size:130px;color:var(--paper);opacity:0">0</div>
+    <div class="num" id="of10" data-s="10" data-x="240" data-y="660" style="width:600px;font-size:54px;color:#0E1016;opacity:0">OF 10,000</div>
+    <div class="obj" id="ck10" data-s="10" data-x="730" data-y="270" style="width:190px;height:190px"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#FFC23D"/><path d="M32 62 L52 82 L90 40" stroke="#0E1016" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+    <!-- S11 Japanese scientists, 30 minutes -->
+    <div class="blob" data-s="11" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#E8352B 0,#B71E16 75%)"></div>
+    <div class="obj" id="flask11" data-s="11" data-x="170" data-y="300" style="width:300px;height:400px"><svg viewBox="0 0 300 400"><path d="M110 20 H190 V140 L280 360 C288 380 275 395 255 395 H45 C25 395 12 380 20 360 L110 140Z" fill="#F6F1E7"/><path d="M70 260 H230 L270 360 C275 375 268 385 250 385 H50 C32 385 25 375 30 360Z" fill="#2EC4B6"/><circle cx="130" cy="320" r="14" fill="#F6F1E7"/><circle cx="175" cy="300" r="10" fill="#F6F1E7"/></svg></div>
+    <div class="obj" id="watch11" data-s="11" data-x="540" data-y="260" style="width:380px;height:460px"><svg viewBox="0 0 380 460"><rect x="150" y="0" width="80" height="50" rx="10" fill="#F6F1E7"/><circle cx="190" cy="260" r="180" fill="#F6F1E7"/><circle cx="190" cy="260" r="150" fill="#14161E"/><text id="t11" x="190" y="300" text-anchor="middle" font-family="Anton" font-size="110" fill="#FFC23D">00:00</text></svg></div>
+
+    <!-- S12 part 2 tonight -->
+    <div class="blob" data-s="12" data-x="90" data-y="150" style="width:900px;height:900px;background:#141B33"></div>
+    <div class="obj" id="moon12" data-s="12" data-x="690" data-y="200" style="width:230px;height:230px"><svg viewBox="0 0 230 230"><path d="M150 10 A110 110 0 1 0 220 150 A90 90 0 1 1 150 10Z" fill="#FFC23D"/></svg></div>
+    <div class="obj" id="card12" data-s="12" data-x="160" data-y="420" style="width:760px;height:460px"><svg viewBox="0 0 760 460"><rect width="760" height="460" rx="36" fill="#F6F1E7"/><text x="380" y="120" text-anchor="middle" font-family="Anton" font-size="70" fill="#8A93A8">PART 2</text><text x="380" y="270" text-anchor="middle" font-family="Anton" font-size="150" fill="#0E1016">TONIGHT</text><text x="380" y="380" text-anchor="middle" font-family="Anton" font-size="80" fill="#FF3B30">7 PM</text></svg></div>
+    <div class="blob" id="sun" data-s="13" data-x="40" data-y="80" style="width:1000px;height:1000px;background:radial-gradient(circle,#FFD56B 0,#FFC23D 55%,#E39B00 100%);box-shadow:0 0 220px 60px rgba(255,194,61,.45)"></div>
+    <div class="obj" id="logo13" data-s="13" data-x="240" data-y="230" style="width:600px;height:600px"><svg viewBox="0 0 600 600"><path d="M60 540 H200 V420 H330 V300 H460 V180 H560 V560 H60Z" fill="#0E1016"/><path d="M120 400 L470 70" stroke="#FF3B30" stroke-width="44" stroke-linecap="round"/><path d="M360 60 H490 V190" stroke="#FF3B30" stroke-width="44" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+
+  <div id="hud">
+    <div id="hudShade"></div>
+    <div id="badge">SOLD A MYTH <b>#1</b></div>
+    <div class="cap" id="c1a" style="left:50px;top:1160px"><span class="hl t"><i></i>10,000 STEPS</span></div>
+    <div class="cap sm" id="c1b" style="left:50px;top:1320px">WAS A <span class="hl"><i></i>SALES SLOGAN</span></div>
+    <div class="cap sm" id="c2a" style="left:50px;top:1180px">HERE'S WHERE</div>
+    <div class="cap" id="c2b" style="left:50px;top:1320px"><span class="hl g"><i></i>IT CAME FROM</span></div>
+    <div class="cap sm" id="c3a" style="left:50px;top:1180px">TOKYO, <span class="hl"><i></i>1964</span></div>
+    <div class="cap sm" id="c3b" style="left:50px;top:1180px">THE OLYMPICS JUST ENDED</div>
+    <div class="cap sm" id="c3c" style="left:50px;top:1180px">JAPAN WAS <span class="hl t"><i></i>HOOKED</span> ON FITNESS</div>
+    <div class="cap sm" id="c4a" style="left:50px;top:1180px">A YEAR LATER</div>
+    <div class="cap sm" id="c4b" style="left:50px;top:1180px">A COMPANY CALLED <span class="hl g"><i></i>YAMASA</span></div>
+    <div class="cap sm" id="c4c" style="left:50px;top:1180px">SOLD A NEW <span class="hl t"><i></i>PEDOMETER</span></div>
+    <div class="cap sm" id="c5a" style="left:50px;top:1180px">THEY NAMED IT</div>
+    <div class="cap" id="c5b" style="left:50px;top:1320px"><span class="hl"><i></i>MANPO-KEI</span></div>
+    <div class="cap sm" id="c5c" style="left:50px;top:1180px">"10,000-STEP METER"</div>
+    <div class="cap" id="c6a" style="left:50px;top:1180px">WHY <span class="hl g"><i></i>10,000?</span></div>
+    <div class="cap sm" id="c6b" style="left:50px;top:1180px">IT WAS ROUND.</div>
+    <div class="cap sm" id="c6c" style="left:50px;top:1180px">IT WAS CATCHY.</div>
+    <div class="cap" id="c6d" style="left:50px;top:1180px">AND IT <span class="hl t"><i></i>SOLD.</span></div>
+    <div class="cap sm" id="c7a" style="left:50px;top:1180px">NO <span class="hl"><i></i>STUDY</span> BEHIND IT</div>
+    <div class="cap sm" id="c7b" style="left:50px;top:1180px">JUST A <span class="hl g"><i></i>GREAT NAME</span></div>
+    <div class="cap sm" id="c8a" style="left:50px;top:1180px"><span class="hl g"><i></i>50+ YEARS</span> LATER</div>
+    <div class="cap sm" id="c8b" style="left:50px;top:1180px">HARVARD RESEARCHERS</div>
+    <div class="cap sm" id="c8c" style="left:50px;top:1320px"><span class="hl t"><i></i>FINALLY TESTED IT</span></div>
+    <div class="cap sm" id="c8d" style="left:50px;top:1180px">ABOUT <span class="hl g"><i></i>17,000</span> OLDER WOMEN</div>
+    <div class="cap sm" id="c9a" style="left:50px;top:1180px"><span class="hl t"><i></i>4,400 STEPS</span> A DAY</div>
+    <div class="cap sm" id="c9b" style="left:50px;top:1320px">LIVED LONGER THAN <span class="hl r"><i style="background:#5B6684"></i>2,700</span></div>
+    <div class="cap sm" id="c9c" style="left:50px;top:1180px;font-size:96px">THE BENEFIT <span class="hl g"><i></i>LEVELED OFF</span></div>
+    <div class="cap sm" id="c9d" style="left:50px;top:1330px">AROUND <span class="hl g"><i></i>7,500</span></div>
+    <div class="cap sm" id="c10a" style="left:50px;top:1180px">MISSED 10,000?</div>
+    <div class="cap" id="c10b" style="left:50px;top:1320px">YOU <span class="hl"><i></i>DIDN'T FAIL</span></div>
+    <div class="cap sm" id="c10c" style="left:50px;top:1180px">YOU GOT <span class="hl g"><i></i>MOST OF THE BENEFIT</span></div>
+    <div class="cap sm" id="c11a" style="left:50px;top:1180px">JAPANESE SCIENTISTS</div>
+    <div class="cap sm" id="c11b" style="left:50px;top:1320px">FOUND SOMETHING <span class="hl g"><i></i>BETTER</span></div>
+    <div class="cap" id="c11c" style="left:50px;top:1180px">IN <span class="hl t"><i></i>30 MINUTES</span></div>
+    <div class="cap" id="c12a" style="left:50px;top:1180px"><span class="hl g"><i></i>PART 2</span> TONIGHT</div>
+    <div class="cap sm" id="h1" style="left:50px;top:1100px">FOLLOW <span class="hl g"><i></i>UPWARD HABITS</span></div>
+    <div class="cap sm" id="h2" style="left:50px;top:1390px;font-size:92px">SO YOU DON'T MISS IT</div>
+  </div>
+  <div class="vig"></div>
+  <div id="flash"></div>
+</div>
+<div id="dbg"><button id="dPlay">Play</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+
+<script>__GSAP__</script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1080,H=1920,DUR=55.6;
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+const SFX=[];const sfx=(k,t,g=1)=>SFX.push([k,+t.toFixed(3),g]);
+const NS_=13;
+const S={};for(let n=1;n<=NS_;n++)S[n]=[(n-1)*1180,-(n-1)*760];
+const home_=n=>[S[n][0]+540,S[n][1]+960];
+const L=(n,x,y)=>[S[n][0]+x,S[n][1]+y];
+const LBL=['10,000','REWIND','TOKYO · 1964','1965','MANPO-KEI','THE PITCH','THE STUDY?','2019','THE DATA','YOU DIDN\'T FAIL','PART 2','TONIGHT','UPWARD HABITS'];
+(function(){const bg=$('#bgfx');
+  for(let n=1;n<=NS_;n++){const p=document.createElement('div');p.className='plat'+(n===NS_?' last':'');p.style.left=(S[n][0]-50)+'px';p.style.top=(S[n][1]+1560)+'px';
+    p.innerHTML=`<b>${LBL[n-1]}</b>`;bg.appendChild(p);}
+  for(let i=0;i<100;i++){const d=document.createElement('div');d.className='mote';const s=8+((i*7)%14);
+    d.style.cssText=`left:${-600+((i*733)%16000)}px;top:${-10400+((i*457)%12900)}px;width:${s}px;height:${s}px;background:${['#9FD3FF','#FF3B30','#FFC23D','#F6F1E7'][i%4]};transform:rotate(${i*31}deg)`;bg.prepend(d);}
+})();
+$$('[data-s]').forEach(el=>{const [ox,oy]=S[el.dataset.s];el.style.left=(ox+ +el.dataset.x)+'px';el.style.top=(oy+ +el.dataset.y)+'px';});
+(function(){
+  const c6=$('#coins6');for(let i=0;i<10;i++){const [x,y]=L(6,120+i*85,620+((i*53)%100));c6.insertAdjacentHTML('beforeend',`<div class="obj c6" style="left:${x}px;top:${y}px;width:90px;height:90px"><svg viewBox="0 0 90 90"><use href="#coin"/></svg></div>`);}
+  const w8=$('#women8');for(let i=0;i<24;i++){const r=Math.floor(i/8),c=i%8;const [x,y]=L(8,150+c*100,560+r*170);w8.insertAdjacentHTML('beforeend',`<div class="obj w8" style="left:${x}px;top:${y}px;width:70px;height:132px"><svg viewBox="0 0 90 170"><use href="#woman"/></svg></div>`);}
+})();
+/* directional motion blur */
+const defs=$('#filters defs');let fc=0;
+function makeBlur(){const id='mb'+(fc++),NS='http://www.w3.org/2000/svg';const f=document.createElementNS(NS,'filter');f.id=id;
+  f.setAttribute('x','-70%');f.setAttribute('y','-70%');f.setAttribute('width','240%');f.setAttribute('height','240%');
+  const g=document.createElementNS(NS,'feGaussianBlur');g.setAttribute('stdDeviation','0 0');f.appendChild(g);defs.appendChild(f);return {url:`url(#${id})`,node:g};}
+function blurTween(tl,targets,at,from,to,dur,{ease='power3.out',ax=1,ay=.08}={}){const b=makeBlur(),o={v:from};tl.set(targets,{filter:b.url},at);
+  tl.to(o,{v:to,duration:dur,ease,onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v*ax).toFixed(2)} ${(o.v*ay).toFixed(2)}`);}},at);tl.set(targets,{filter:'none'},at+dur);}
+const VERT={ax:.1,ay:1},HORZ={ax:1,ay:.1};
+
+/* split captions into words */
+$$('.cap').forEach(el=>{const out=[];el.childNodes.forEach(n=>{if(n.nodeType===3){n.textContent.split(/\s+/).filter(Boolean).forEach(w=>{const s=document.createElement('span');s.className='w';s.textContent=w;out.push(s);});}
+  else{const s=document.createElement('span');s.className='w';s.appendChild(n.cloneNode(true));out.push(s);}});el.textContent='';out.forEach(s=>el.appendChild(s));});
+
+const tl=gsap.timeline({paused:true});const rig=$('#world');
+const words=el=>$$('.w',el);
+const say=(sel,at,{dur=.42,st=.07,mode='pop'}={})=>{const el=$(sel),ws=words(el);tl.set(el,{opacity:1},at);
+  tl.fromTo(ws,{opacity:0,scale:1.6,yPercent:-20},{opacity:1,scale:1,yPercent:0,duration:dur,ease:'back.out(2.2)',stagger:st,immediateRender:false},at);
+  blurTween(tl,el,at,16,0,dur+st*ws.length,VERT);sfx('tick',at,.5);
+  $$('.hl i',el).forEach((h,i)=>{const t=at+st*ws.length+.05+i*.2;tl.fromTo(h,{scaleX:0},{scaleX:1,duration:.3,ease:'power3.out',immediateRender:false},t);sfx('swish',t,.5);});};
+const unsay=(sel,at,{dur=.22}={})=>{const el=$(sel),ws=words(el);tl.to(ws,{opacity:0,scale:.8,yPercent:30,duration:dur,ease:'power2.in',stagger:.015},at);tl.set(el,{opacity:0},at+dur+.15);};
+let fseed=0;
+const fly=(sel,at,{from={x:0,y:500,rotate:10,scale:.9},dur=.8,ease='back.out(1.4)',float=true,amp=18,snd='pop'}={})=>{const els=typeof sel==='string'?$$(sel):[sel];els.forEach(el=>{
+  tl.fromTo(el,{opacity:0,...from},{opacity:1,x:0,y:0,rotate:0,scale:1,duration:dur,ease,immediateRender:false},at);
+  blurTween(tl,el,at,30,0,dur*.6,Math.abs(from.x||0)>Math.abs(from.y||0)?HORZ:VERT);
+  if(float){const k=(fseed++%5);tl.to(el,{y:-amp,rotate:k%2?1.4:-1.4,duration:1.3+k*.11,ease:'sine.inOut',yoyo:true,repeat:-1},at+dur);}});
+  if(snd)sfx(snd,at+.05,.8);};
+const show=(sel,at,d=.35)=>tl.fromTo(sel,{opacity:0,y:20},{opacity:1,y:0,duration:d,ease:'power3.out',immediateRender:false},at);
+const hide=(sel,at,d=.25)=>tl.to(sel,{opacity:0,duration:d},at);
+const draw=(sel,at,dur=.5)=>{const p=$(sel);tl.set(p,{opacity:1},at);const o={v:0};tl.set(p,{clipPath:'inset(0 100% 0 0)'},0);
+  tl.to(o,{v:1,duration:dur,ease:'power2.inOut',onUpdate(){p.style.clipPath=`inset(-40px ${(1-o.v)*100}% -40px -40px)`;}},at);};
+const blob=(n,at)=>tl.fromTo(`.blob[data-s="${n}"]`,{opacity:0,scale:.2},{opacity:1,scale:1,duration:.9,ease:'back.out(1.3)',immediateRender:false},at);
+const count=(sel,at,dur,fn)=>{const el=$(sel),o={v:0};tl.to(o,{v:1,duration:dur,ease:'none',onUpdate(){el.textContent=fn(o.v);}},at);tl.call(()=>{el.textContent=fn(0)},null,0);};
+
+/* camera + shake (deterministic: sine of timeline time) */
+const C={x:540,y:960,z:1},K={a:0};
+function applyCam(){const t=tl.time(),sx=K.a*Math.sin(t*97),sy=K.a*Math.cos(t*83);
+  rig.style.transform=`translate(${540-C.x*C.z+sx}px,${960-C.y*C.z+sy}px) scale(${C.z})`;}
+const look=(at,x,y,z,dur=1.2,ease='sine.inOut')=>tl.to(C,{x,y,z,duration:dur,ease},at);
+const travel=(at,n,{dur=.7,z=1.05}={})=>{const [x,y]=home_(n);tl.to(C,{x,y,z,duration:dur,ease:'expo.inOut'},at);
+  const b=makeBlur();tl.set(rig,{filter:b.url},at);const o={v:0};
+  tl.to(o,{keyframes:[{v:24,duration:dur/2,ease:'power2.in'},{v:0,duration:dur/2,ease:'power2.out'}],onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v).toFixed(2)} ${(o.v*.64).toFixed(2)}`);}},at);
+  tl.set(rig,{filter:'none'},at+dur);sfx('whoosh',at+dur*.15,1);};
+const shake=(at,a=18,d=.45)=>{tl.set(K,{a},at);tl.to(K,{a:0,duration:d,ease:'power2.out'},at);};
+const breath=(a,b,z)=>tl.to(C,{z,duration:b-a,ease:'sine.inOut'},a);
+tl.eventCallback('onUpdate',applyCam);
+
+/* background life */
+tl.fromTo('#bgfx .mote',{y:0},{y:-900,rotate:'+=180',duration:DUR,ease:'none'},0);
+tl.to('#bgfx .grid',{x:-120,y:120,duration:DUR,ease:'none'},0);
+const badgeIn=at=>{tl.fromTo('#badge',{opacity:0,y:-80,scale:.7},{opacity:1,y:0,scale:1,duration:.45,ease:'back.out(2)',immediateRender:false},at);sfx('swoosh',at,.6);};
+const stamp=(sel,at,{rot=0,snd='impact',g=1,sh=18}={})=>{tl.fromTo(sel,{opacity:0,scale:2.6,rotate:rot-20},{opacity:1,scale:1,rotate:rot,duration:.22,ease:'power4.in',immediateRender:false},at);sfx(snd,at+.22,g);shake(at+.24,sh,.4);};
+
+/* ===== S1 0–2.45 · HOOK: 10,000 steps was a sales slogan ===== */
+{const [x,y]=home_(1);tl.set(C,{x,y:y-120,z:1.35},0);}
+tl.fromTo('#ctr1',{opacity:0,scale:3.2,rotate:-10},{opacity:1,scale:1,rotate:0,duration:.3,ease:'power4.in',immediateRender:false},0.0);
+blurTween(tl,'#ctr1',0,30,0,.32,VERT);
+sfx('boom',0.28,1);shake(0.31,26,.55);
+tl.fromTo('#flash',{opacity:0},{opacity:.5,duration:.04,immediateRender:false},0.3);tl.to('#flash',{opacity:0,duration:.35},0.34);
+blob(1,0.31);
+say('#c1a',0.12,{dur:.3});
+{const el=$('#n1'),o={v:0};tl.to(o,{v:1,duration:.7,ease:'power2.out',onUpdate(){el.textContent=Math.round(10000*o.v).toLocaleString('en-US');}},0.3);tl.call(()=>{el.textContent='0'},null,0);}
+for(let i=0;i<6;i++)sfx('tick',0.3+i*.1,.4);
+say('#c1b',1.2);
+stamp('#tag1',1.55,{rot:-6});
+tl.to('#n1',{attr:{fill:'#FF3B30'},duration:.2},1.75);
+look(0.35,...home_(1),1.02,.9,'power2.inOut');
+badgeIn(2.1);
+
+/* ===== S2 2.45–4.1 · rewind: here's where it came from ===== */
+unsay('#c1a',2.4);unsay('#c1b',2.4);
+travel(2.42,2,{dur:.45,z:1.06});
+blob(2,2.5);
+say('#c2a',2.58);
+fly('#rw2',2.6,{from:{x:0,y:400,rotate:0,scale:.5},float:false,snd:'pop'});
+tl.to('#hand2',{rotate:-1080,svgOrigin:'200 200',duration:1.4,ease:'power2.in'},2.75);sfx('whooshbig',2.75,.7);
+say('#c2b',3.1);
+tl.fromTo('#yr2',{opacity:0,scale:.5},{opacity:1,scale:1,duration:.3,ease:'back.out(2)',immediateRender:false},2.8);
+count('#yr2',2.9,1.1,v=>String(Math.round(2026-62*Math.pow(v,1.6))));
+for(let i=0;i<10;i++)sfx('tick2',2.9+i*.11,.35);
+
+/* ===== S3 4.1–9.6 · Tokyo 1964, fitness ===== */
+unsay('#c2a',4.02);unsay('#c2b',4.02);
+travel(4.05,3,{dur:.45,z:1.06});
+blob(3,4.15);
+fly('#sun3',4.2,{from:{x:0,y:0,rotate:0,scale:.1},float:false,ease:'back.out(1.8)',snd:'gong'});
+say('#c3a',4.19);
+tl.fromTo('#kj3',{opacity:0,y:-100},{opacity:1,y:0,duration:.5,ease:'power3.out',immediateRender:false},4.5);sfx('brush',4.5,.8);
+unsay('#c3a',5.95);
+say('#c3b',6.07);
+fly('#torch3',6.1,{from:{x:300,y:0,rotate:20,scale:.5},amp:10,snd:'whoosh'});
+tl.to('#flame3',{scaleY:1.15,transformOrigin:'50% 100%',duration:.15,yoyo:true,repeat:20},6.4);
+unsay('#c3b',7.5);
+say('#c3c',7.62);
+$$('.rn3').forEach((el,i)=>{fly(el,7.65+i*.12,{from:{x:-600,y:0,rotate:0,scale:1},float:false,snd:i===0?'whoosh':null});tl.to(el,{y:-24,duration:.16,yoyo:true,repeat:9,ease:'sine.inOut'},8.1);});
+sfx('pop',7.7,.5);sfx('pop',7.82,.5);sfx('pop',7.94,.5);
+look(7.5,...L(3,540,900),1.0,.8,'power2.inOut');
+
+/* ===== S4 9.6–13.6 · 1965 Yamasa pedometer ===== */
+unsay('#c3c',9.52);
+travel(9.55,4,{dur:.45,z:1.06});
+blob(4,9.65);
+say('#c4a',9.76);
+stamp('#yr4',9.8,{snd:'impact',g:.8,sh:12});
+unsay('#c4a',10.68);
+say('#c4b',10.81);
+fly('#fac4',10.85,{from:{x:-400,y:0,rotate:0,scale:.6},float:false,snd:'impact'});
+say('#c4c',12.15,{});
+tl.set('#c4b',{opacity:0},12.1);
+fly('#pedo4',12.2,{from:{x:400,y:0,rotate:25,scale:.4},amp:10,snd:'pop'});
+tl.fromTo('#pedo4 #needle',{rotate:0},{rotate:300,svgOrigin:'200 230',duration:1.0,ease:'power2.out',immediateRender:false},12.5);sfx('riser',12.5,.4);
+look(12.1,...L(4,640,900),1.04,.8,'power2.inOut');
+
+/* ===== S5 13.6–17.5 · Manpo-kei = 10,000-step meter ===== */
+unsay('#c4c',13.5);
+travel(13.55,5,{dur:.45,z:1.06});
+blob(5,13.65);
+say('#c5a',13.79);
+say('#c5b',14.37,{dur:.3});sfx('impact',14.45,.8);shake(14.48,10,.3);
+$$('.kch').forEach((el,i)=>{const at=[14.4,14.55,14.7][i];tl.fromTo(el,{opacity:0,y:-200,scale:1.4},{opacity:1,y:0,scale:1,duration:.3,ease:'back.out(2)',immediateRender:false},at);sfx('brush',at,.5);
+  tl.set(el.children[1],{opacity:0},0);});
+unsay('#c5a',15.25);unsay('#c5b',15.25);
+say('#c5c',15.36);
+$$('.kch').forEach((el,i)=>{const at=[16.0,16.4,16.85][i];tl.fromTo(el.children[1],{opacity:0,y:30,scale:.5},{opacity:1,y:0,scale:1,duration:.25,ease:'back.out(3)',immediateRender:false},at);sfx('pop',at,.8);tl.to(el,{y:-20,duration:.15,yoyo:true,repeat:1},at);});
+
+/* ===== S6 17.5–21.95 · round, catchy, sold ===== */
+unsay('#c5c',17.42);
+travel(17.45,6,{dur:.45,z:1.06});
+blob(6,17.55);
+say('#c6a',17.74);
+stamp('#big6',17.8,{snd:'impact',g:.8,sh:10});
+unsay('#c6a',18.9);
+say('#c6b',19.01);
+draw('#ring6',19.1,.4);sfx('swoosh',19.1,.7);
+unsay('#c6b',19.82);
+say('#c6c',19.92);
+tl.to('#big6',{scale:1.15,rotate:-4,duration:.12,yoyo:true,repeat:3},19.95);sfx('boing',19.95,.6);
+unsay('#c6c',20.78);
+say('#c6d',20.89);
+fly('#reg6',20.9,{from:{x:0,y:400,rotate:0,scale:.5},float:false,snd:'ding'});
+$$('.c6').forEach((el,i)=>{const at=21.1+i*.05;tl.fromTo(el,{opacity:0,y:200,scale:0},{opacity:1,y:-260-((i*37)%120),scale:1,duration:.45,ease:'power3.out',immediateRender:false},at);if(i%3===0)sfx('blip',at,.5);});
+tl.to('.c6',{opacity:0,duration:.3},21.75);
+
+/* ===== S7 21.95–25.3 · no study, just a name ===== */
+unsay('#c6d',21.88);
+travel(21.9,7,{dur:.45,z:1.06});
+blob(7,22.0);
+say('#c7a',22.07);
+fly('#clip7',22.1,{from:{x:0,y:500,rotate:10,scale:.5},float:false,snd:'page'});
+tl.fromTo('#clip7 .xo',{opacity:0,scale:2},{opacity:1,scale:1,duration:.18,ease:'power4.in',immediateRender:false},23.0);sfx('slash',23.0,.9);shake(23.2,12,.3);
+unsay('#c7a',23.82);
+tl.to('#clip7',{opacity:0,scale:.6,y:200,duration:.3,ease:'power3.in'},23.85);
+say('#c7b',23.92);
+fly('#name7',24.0,{from:{x:0,y:-500,rotate:-15,scale:.4},amp:10,snd:'impact'});
+
+/* ===== S8 25.3–32.2 · 50 years later, Harvard, 17,000 women ===== */
+unsay('#c7b',25.25);
+travel(25.28,8,{dur:.45,z:1.06});
+blob(8,25.38);
+say('#c8a',25.43);
+fly('#uni8',25.5,{from:{x:0,y:400,rotate:0,scale:.5},float:false,snd:'impact'});
+unsay('#c8a',26.9);
+say('#c8b',27.0);
+say('#c8c',28.13);sfx('ding',28.3,.6);
+unsay('#c8b',29.38);unsay('#c8c',29.38);
+say('#c8d',29.48);
+tl.to('#uni8',{opacity:0,y:-100,duration:.3},29.4);
+tl.fromTo('#n8',{opacity:0,scale:.5},{opacity:1,scale:1,duration:.3,ease:'back.out(2)',immediateRender:false},29.5);
+count('#n8',29.55,1.6,v=>Math.round(16741*Math.pow(v,.6)).toLocaleString('en-US'));
+$$('.w8').forEach((el,i)=>{const at=29.6+i*.05;tl.fromTo(el,{opacity:0,y:80,scale:.3},{opacity:1,y:0,scale:1,duration:.25,ease:'back.out(3)',immediateRender:false},at);if(i%3===0)sfx('tick2',at,.45);});
+look(29.4,...L(8,540,900),1.0,.8,'power2.inOut');
+
+/* ===== S9 32.2–41.5 · the chart ===== */
+unsay('#c8d',32.15);
+travel(32.18,9,{dur:.45,z:1.0});
+blob(9,32.28);
+tl.fromTo('#ch9',{opacity:0,scale:.8},{opacity:1,scale:1,duration:.4,ease:'back.out(1.6)',immediateRender:false},32.3);sfx('swoosh',32.3,.7);
+look(32.4,...L(9,540,960),.94,.6,'power2.inOut');
+say('#c9a',32.4);
+{const p=$('#curve9'),len=1000;p.style.strokeDasharray=len;p.style.strokeDashoffset=len;const o={v:0};
+ tl.to(o,{v:.45,duration:1.6,ease:'power1.inOut',onUpdate(){p.style.strokeDashoffset=len*(1-o.v);}},32.6);
+ tl.to(o,{v:.72,duration:1.2,ease:'power1.inOut',onUpdate(){p.style.strokeDashoffset=len*(1-o.v);}},38.4);
+ tl.to(o,{v:1,duration:1.0,ease:'power1.inOut',onUpdate(){p.style.strokeDashoffset=len*(1-o.v);}},40.0);}
+const dots=$$('.dot9');
+tl.fromTo(dots[1],{opacity:0,scale:0},{opacity:1,scale:1,transformOrigin:'50% 50%',duration:.3,ease:'back.out(3)',immediateRender:false},34.1);sfx('pop',34.1,.8);
+say('#c9b',35.6);
+tl.fromTo(dots[0],{opacity:0,scale:0},{opacity:1,scale:1,transformOrigin:'50% 50%',duration:.3,ease:'back.out(3)',immediateRender:false},36.97);sfx('blip',36.97,.6);
+unsay('#c9a',38.18);unsay('#c9b',38.18);
+say('#c9c',38.28);
+tl.fromTo(dots[2],{opacity:0,scale:0},{opacity:1,scale:1,transformOrigin:'50% 50%',duration:.3,ease:'back.out(3)',immediateRender:false},39.6);sfx('ding',39.6,.7);
+say('#c9d',39.6);
+tl.to('#flat9',{opacity:1,duration:.3},40.2);sfx('swish',40.2,.6);
+look(38.3,...L(9,600,920),1.0,1.0,'power2.inOut');
+
+/* ===== S10 41.5–45.8 · you didn't fail ===== */
+unsay('#c9c',41.48);unsay('#c9d',41.48);
+travel(41.5,10,{dur:.45,z:1.06});
+blob(10,41.6);
+say('#c10a',41.66);
+{const a=$('#arc10'),C2=2*Math.PI*250;a.style.strokeDasharray=C2;a.style.strokeDashoffset=C2;tl.set(a,{opacity:1},41.8);const o={v:0};
+ tl.to(o,{v:.75,duration:1.3,ease:'power2.out',onUpdate(){a.style.strokeDashoffset=C2*(1-o.v);}},41.8);}
+tl.fromTo(['#n10','#of10'],{opacity:0},{opacity:1,duration:.2,immediateRender:false},41.8);
+count('#n10',41.8,1.3,v=>Math.round(7500*(1-Math.pow(1-v,2))).toLocaleString('en-US'));
+for(let i=0;i<8;i++)sfx('tick',41.8+i*.15,.35);
+say('#c10b',43.17,{dur:.3});sfx('impact',43.25,.8);shake(43.27,12,.3);
+fly('#ck10',43.3,{from:{x:0,y:0,rotate:-90,scale:0},amp:10,snd:'ding'});
+unsay('#c10a',43.9);unsay('#c10b',43.9);
+say('#c10c',44.02);
+breath(42.0,45.7,1.12);
+
+/* ===== S11 45.8–50.6 · Japanese scientists, 30 minutes ===== */
+unsay('#c10c',45.75);
+travel(45.78,11,{dur:.45,z:1.06});
+blob(11,45.88);
+say('#c11a',45.94);
+fly('#flask11',46.0,{from:{x:-400,y:0,rotate:-20,scale:.5},amp:10,snd:'pop'});
+say('#c11b',47.54);sfx('riser',47.0,.5);
+unsay('#c11a',48.75);unsay('#c11b',48.75);
+say('#c11c',48.86);
+fly('#watch11',48.6,{from:{x:400,y:0,rotate:20,scale:.5},amp:8,snd:'whoosh'});
+count('#t11',48.95,1.2,v=>String(Math.round(30*v)).padStart(2,'0')+':00');
+for(let i=0;i<10;i++)sfx('tick2',48.95+i*.12,.4);
+tl.to('#watch11',{scale:1.12,duration:.12,yoyo:true,repeat:1},50.15);sfx('ding',50.15,.7);
+
+/* ===== S12 50.6–52.05 · part 2 tonight ===== */
+unsay('#c11c',50.55);
+travel(50.58,12,{dur:.4,z:1.06});
+blob(12,50.66);
+say('#c12a',50.74,{dur:.3});
+fly('#card12',50.7,{from:{x:0,y:500,rotate:-8,scale:.4},amp:8,snd:'impact'});shake(50.95,14,.35);
+fly('#moon12',50.95,{from:{x:200,y:-200,rotate:-60,scale:.3},amp:10,snd:'ding'});
+
+/* ===== S13 52.05–55.6 · follow ===== */
+unsay('#c12a',52.0);
+tl.to('#badge',{opacity:0,y:-60,duration:.3},52.0);
+look(52.0,...L(11,700,500),.3,.9,'power3.inOut');sfx('whooshbig',52.0,1);
+tl.to('#hudShade',{opacity:1,duration:.5},52.05);
+say('#h1',52.15);
+blob(13,52.4);
+fly('#logo13',52.6,{from:{x:0,y:-300,rotate:-10,scale:.3},amp:12,snd:'gong'});
+look(52.7,...L(13,540,640),.8,1.1,'power3.inOut');
+say('#h2',53.45,{st:.08});shake(54.0,10,.3);sfx('impact',54.05,.8);
+breath(54.1,55.55,.74);
+tl.to({},{duration:.01},DUR-.01);
+/* controls */
+const q=new URLSearchParams(location.search);
+function start(){tl.play(0);}
+tl.eventCallback('onComplete',()=>start());
+window.OPENER={W,H,DURATION:DUR,tl,SFX,ready:false,seek(t){tl.pause(t,false);applyCam();},play:start};
+addEventListener('keydown',e=>{if(/^[rR]$/.test(e.key))start();if(e.code==='Space'){e.preventDefault();tl.paused()?tl.play():tl.pause();}});
+if(q.has('debug')){const dbg=$('#dbg');dbg.style.display='flex';const sc=$('#dScrub'),ck=$('#dClock');let drag=false;
+  gsap.ticker.add(()=>{if(!drag)sc.value=String(tl.time()/DUR*1000);ck.textContent=tl.time().toFixed(2)+'s';$('#dPlay').textContent=tl.paused()?'Play':'Pause';});
+  sc.addEventListener('pointerdown',()=>{drag=true;tl.pause();});addEventListener('pointerup',()=>drag=false);
+  sc.addEventListener('input',()=>{tl.pause();tl.time(sc.value/1000*DUR);});$('#dPlay').onclick=()=>tl.paused()?tl.play():tl.pause();}
+document.fonts.ready.then(()=>{tl.pause(0,false);applyCam();window.OPENER.ready=true;if(q.has('clean'))return;start();});
+</script>
+</body></html>

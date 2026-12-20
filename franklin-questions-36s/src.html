@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<!-- Made with the Bang Motion skill v1.19.0 by Bang Tutorial (https://youtube.com/bangtutorial) - MIT - https://github.com/bangtutorial/bang-motion -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Franklin two questions</title>
+<style>
+@font-face{font-family:"Anton";src:url(data:font/woff2;base64,__ANTON__) format("woff2")}
+:root{--bg:#0E1016;--ink:#0E1016;--paper:#F6F1E7;--red:#FF3B30;--gold:#FFC23D;--teal:#2EC4B6;--blue:#4D7CFE;--milk:#9FD3FF;--pink:#FF8FAB}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(120% 80% at 50% 30%,#1A1F2E 0,#0E1016 70%);font-family:"Anton",Impact,sans-serif;color:var(--paper)}
+#world{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0;will-change:transform}
+#bgfx{position:absolute;left:0;top:0}
+.grid{position:absolute;left:-3000px;top:-11000px;width:20000px;height:16000px;opacity:.10;background-image:linear-gradient(#8FA3C8 2px,transparent 2px),linear-gradient(90deg,#8FA3C8 2px,transparent 2px);background-size:120px 120px}
+.mote{position:absolute;width:14px;height:14px;border-radius:3px;background:var(--gold);opacity:.35}
+.plat{position:absolute;width:1180px;height:5200px;background:linear-gradient(#232A3D,#141824 30%);border-top:10px solid var(--milk);box-shadow:0 -24px 60px rgba(159,211,255,.3)}
+.plat.last{border-top-color:var(--red);box-shadow:0 -24px 60px rgba(255,59,48,.35)}
+.plat b{position:absolute;left:40px;top:28px;font-weight:400;font-size:84px;color:rgba(246,241,231,.18);letter-spacing:.02em}
+.blob{position:absolute;border-radius:50%;opacity:0}
+.obj{position:absolute;opacity:0;will-change:transform}
+.obj>svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+.cap{position:absolute;width:980px;text-align:center;font-size:150px;line-height:.98;text-transform:uppercase;color:var(--paper);opacity:0;text-shadow:0 10px 0 rgba(0,0,0,.35)}
+.cap.sm{font-size:118px}
+.w{display:inline-block;white-space:nowrap;margin:0 .07em;opacity:0;will-change:transform,opacity}
+.hl{position:relative;display:inline-block;padding:0 .12em;color:var(--ink);z-index:0;text-shadow:none}
+.hl i{position:absolute;inset:.06em 0 .0em 0;border-radius:.08em;transform:scaleX(0);transform-origin:0 50%;z-index:-1;background:var(--red)}
+.hl.g i{background:var(--gold)} .hl.t i{background:var(--teal)} .hl.m i{background:var(--milk)} .hl.r{color:var(--paper)}
+.lbl{position:absolute;font-size:64px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;opacity:0}
+.num{position:absolute;text-align:center;white-space:nowrap}
+.anno{position:absolute;overflow:visible;opacity:0}
+.anno *{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#hud{position:absolute;inset:0;pointer-events:none}
+#hudShade{position:absolute;inset:0;background:linear-gradient(rgba(14,16,22,0) 50%,rgba(14,16,22,.85) 68%,rgba(14,16,22,.9));opacity:0}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(85% 60% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#dbg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:none;gap:12px;align-items:center;padding:10px 16px;border-radius:14px;background:rgba(14,16,22,.9);color:#cfd5e3;font:13px system-ui;z-index:50}
+#dbg input{width:360px}#dbg span{font-variant-numeric:tabular-nums;min-width:6ch}
+@font-face{font-family:"KJ";font-weight:900;src:url(data:font/woff2;base64,__JP__) format("woff2")}
+.kh{position:absolute;font-family:"KJ",serif;font-weight:900;opacity:0;white-space:nowrap;line-height:1;text-align:center}
+#badge{position:absolute;left:50%;top:120px;transform:translateX(-50%);padding:14px 34px 10px;border-radius:999px;background:var(--teal);color:var(--ink);font-size:46px;letter-spacing:.05em;white-space:nowrap;opacity:0;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+#badge b{font-weight:400;color:var(--paper)}
+.plat{border-top-color:var(--teal);box-shadow:0 -24px 60px rgba(46,196,182,.28)}
+.stamp{position:absolute;opacity:0;padding:10px 34px 4px;border:12px solid var(--red);border-radius:20px;color:var(--red);font-size:110px;letter-spacing:.06em;white-space:nowrap;background:rgba(14,16,22,.55)}
+.pp{position:absolute;opacity:0}
+.lbl{position:absolute;opacity:0;font-size:56px;color:var(--paper);white-space:nowrap}
+.big{position:absolute;opacity:0;text-align:center;white-space:nowrap;line-height:1}
+.mt{position:absolute;opacity:0;width:760px;height:96px;border-radius:48px;background:#14161E;border:8px solid #F6F1E7;box-sizing:border-box}
+.mt .f{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:40px;background:#2EC4B6;transform-origin:0 50%;transform:scaleX(0)}
+.mt .m{position:absolute;left:80%;top:-34px;width:8px;height:148px;background:var(--gold);border-radius:4px}
+.mt .ml{position:absolute;left:80%;top:-96px;transform:translateX(-50%);font-size:52px;color:var(--gold);white-space:nowrap}
+.cd{position:absolute;opacity:0;width:112px;height:140px;border-radius:14px;background:#F6F1E7;box-shadow:0 8px 0 rgba(0,0,0,.35);text-align:center;color:#14161E}
+.cd b{display:block;height:36px;background:#B71E16;border-radius:14px 14px 0 0;color:#fff;font-weight:400;font-size:26px;line-height:40px}
+.cd i{font-style:normal;font-size:60px;line-height:96px}
+.chip{position:absolute;opacity:0;padding:14px 26px 8px;border-radius:999px;background:#F6F1E7;color:#14161E;font-size:50px;white-space:nowrap}
+.qq{position:absolute;opacity:0;width:700px;padding:40px 0 30px;border-radius:30px;background:#F6F1E7;color:#14161E;font-size:70px;line-height:1.15;text-align:center;box-shadow:0 12px 0 rgba(0,0,0,.3)}
+</style>
+</head>
+<body>
+<svg id="filters" style="position:fixed;width:0;height:0"><defs></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="xx" viewBox="0 0 200 200"><path d="M20 20 L180 180 M180 20 L20 180" stroke="#FF3B30" stroke-width="30" stroke-linecap="round"/></symbol>
+  <symbol id="bowl" viewBox="0 0 300 220"><path d="M20 90 H280 C280 170 220 210 150 210 C80 210 20 170 20 90Z" fill="#B71E16"/><ellipse cx="150" cy="90" rx="130" ry="26" fill="#F6F1E7"/><path d="M60 80 C90 40 210 40 240 80Z" fill="#F6F1E7"/><path d="M190 10 L120 90 M230 20 L150 95" stroke="#C98B4B" stroke-width="10" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<div id="stage">
+  <div id="world">
+    <div id="bgfx"><div class="grid"></div></div>
+
+    <!-- S1 hook: Franklin + two questions -->
+    <div class="blob" data-s="1" data-x="140" data-y="170" style="width:800px;height:800px;background:radial-gradient(circle,#2EC4B6 0,#178F84 72%)"></div>
+    <div class="obj" id="bf1" data-s="1" data-x="360" data-y="300" style="width:360px;height:440px"><svg viewBox="0 0 360 440"><path d="M60 440 C60 330 120 300 180 300 C240 300 300 330 300 440Z" fill="#3A2A1F"/><path d="M150 300 L180 360 L210 300Z" fill="#F6F1E7"/><path d="M70 200 C60 120 90 40 180 40 C270 40 300 120 290 200 C300 260 270 300 250 310 L110 310 C90 300 60 260 70 200Z" fill="#C9C2B4"/><ellipse cx="180" cy="180" rx="85" ry="110" fill="#F1C9A0"/><path d="M100 120 C120 60 240 60 260 120 C230 100 130 100 100 120Z" fill="#F1C9A0"/><g fill="none" stroke="#14161E" stroke-width="6"><circle cx="148" cy="185" r="22"/><circle cx="212" cy="185" r="22"/><path d="M170 185 H190"/></g><path d="M155 250 C170 262 190 262 205 250" stroke="#8A3A2E" stroke-width="7" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="big" id="q1a" data-s="1" data-x="170" data-y="300" style="width:200px;font-size:200px;color:var(--gold)">?</div>
+    <div class="big" id="q1b" data-s="1" data-x="710" data-y="300" style="width:200px;font-size:200px;color:var(--paper)">?</div>
+
+    <!-- S2 autobiography schedule -->
+    <div class="blob" data-s="2" data-x="90" data-y="150" style="width:900px;height:900px;background:#F1E5C8"></div>
+    <div class="obj" id="sc2" data-s="2" data-x="290" data-y="250" style="width:500px;height:620px"><svg viewBox="0 0 500 620"><rect width="500" height="620" rx="14" fill="#FFFDF6" stroke="#8A6A3A" stroke-width="8"/><text x="250" y="70" text-anchor="middle" font-family="Anton" font-size="46" fill="#14161E">THE DAILY SCHEME</text><g font-family="Anton" font-size="38" fill="#8A6A3A"><text x="40" y="150">5 AM</text><text x="40" y="250">8</text><text x="40" y="330">12</text><text x="40" y="410">2</text><text x="40" y="490">6</text><text x="40" y="570">10 PM</text></g><g stroke="#C9C2B4" stroke-width="12" stroke-linecap="round"><path d="M180 240 H440 M180 320 H420 M180 400 H440 M180 480 H400"/></g></svg></div>
+    <div class="big" id="qa2" data-s="2" data-x="680" data-y="320" style="width:120px;font-size:110px;color:#B71E16">?</div>
+    <div class="big" id="qb2" data-s="2" data-x="680" data-y="740" style="width:120px;font-size:110px;color:#B71E16">?</div>
+
+    <!-- S3 morning question -->
+    <div class="blob" data-s="3" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#FFC23D 0,#E39B00 75%)"></div>
+    <div class="obj" id="sn3" data-s="3" data-x="390" data-y="260" style="width:300px;height:200px"><svg viewBox="0 0 260 180"><path d="M20 170 A110 110 0 0 1 240 170Z" fill="#F6F1E7"/></svg></div>
+    <div class="qq" id="qq3" data-s="3" data-x="190" data-y="500">“WHAT GOOD SHALL I<br>DO THIS DAY?”</div>
+
+    <!-- S4 night question -->
+    <div class="blob" data-s="4" data-x="90" data-y="150" style="width:900px;height:900px;background:#141B33"></div>
+    <div class="obj" id="mn4" data-s="4" data-x="460" data-y="250" style="width:180px;height:180px"><svg viewBox="0 0 140 140"><path d="M90 10 C40 20 20 70 40 105 C60 135 110 135 130 105 C90 110 60 70 90 10Z" fill="#FFC23D"/></svg></div>
+    <div class="qq" id="qq4" data-s="4" data-x="190" data-y="500" style="background:#22304A;color:var(--paper)">“WHAT GOOD HAVE I<br>DONE TODAY?”</div>
+
+    <!-- S5 aim + check -->
+    <div class="blob" data-s="5" data-x="90" data-y="150" style="width:900px;height:900px;background:#2A2235"></div>
+    <div class="obj" id="tg5" data-s="5" data-x="190" data-y="380" style="width:320px;height:320px"><svg viewBox="0 0 320 320"><circle cx="160" cy="160" r="150" fill="#FF3B30"/><circle cx="160" cy="160" r="105" fill="#F6F1E7"/><circle cx="160" cy="160" r="60" fill="#FF3B30"/><circle cx="160" cy="160" r="20" fill="#F6F1E7"/></svg></div>
+    <div class="obj" id="ar5" data-s="5" data-x="330" data-y="440" style="width:260px;height:120px"><svg viewBox="0 0 260 120"><path d="M20 60 H230" stroke="#14161E" stroke-width="14" stroke-linecap="round"/><path d="M200 30 L240 60 L200 90Z" fill="#14161E"/><path d="M20 60 L0 40 M20 60 L0 80" stroke="#FFC23D" stroke-width="10"/></svg></div>
+    <div class="obj" id="ck5" data-s="5" data-x="600" data-y="380" style="width:300px;height:300px"><svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="140" fill="#2EC4B6"/><path d="M80 155 L130 205 L225 100" stroke="#F6F1E7" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+    <!-- S6 7 days, New Year's week -->
+    <div class="blob" data-s="6" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#2EC4B6 0,#178F84 72%)"></div>
+    <div class="cd d6" data-s="6" data-x="135" data-y="480"><b>DEC</b><i>28</i></div>
+    <div class="cd d6" data-s="6" data-x="255" data-y="480"><b>DEC</b><i>29</i></div>
+    <div class="cd d6" data-s="6" data-x="375" data-y="480"><b>DEC</b><i>30</i></div>
+    <div class="cd d6" data-s="6" data-x="495" data-y="480"><b>DEC</b><i>31</i></div>
+    <div class="cd d6" data-s="6" data-x="615" data-y="480" style="box-shadow:0 0 50px rgba(255,194,61,.9),0 8px 0 rgba(0,0,0,.35)"><b>JAN</b><i>1</i></div>
+    <div class="cd d6" data-s="6" data-x="735" data-y="480"><b>JAN</b><i>2</i></div>
+    <div class="cd d6" data-s="6" data-x="855" data-y="480"><b>JAN</b><i>3</i></div>
+    <div class="big" id="t6" data-s="6" data-x="140" data-y="290" style="width:800px;font-size:130px;color:#14161E">7 DAYS</div>
+
+    <!-- S7 morning + night lines -->
+    <div class="blob" data-s="7" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div class="obj" id="np7" data-s="7" data-x="290" data-y="280" style="width:500px;height:560px"><svg viewBox="0 0 500 560"><rect width="500" height="560" rx="18" fill="#FFE07A"/><text x="40" y="90" font-family="Anton" font-size="52" fill="#E39B00">AM</text><text x="40" y="350" font-family="Anton" font-size="52" fill="#4D7CFE">PM</text></svg></div>
+    <div class="pp" id="la7" data-s="7" data-x="420" data-y="340" style="width:320px;height:16px;border-radius:8px;background:#14161E;transform-origin:0 50%"></div>
+    <div class="pp" id="lb7" data-s="7" data-x="420" data-y="600" style="width:320px;height:16px;border-radius:8px;background:#14161E;transform-origin:0 50%"></div>
+
+    <!-- S8 write it down, small counts -->
+    <div class="blob" data-s="8" data-x="90" data-y="150" style="width:900px;height:900px;background:#1F3A2E"></div>
+    <div class="obj" id="ph8" data-s="8" data-x="410" data-y="270" style="width:260px;height:440px"><svg viewBox="0 0 280 500"><rect x="5" y="5" width="270" height="490" rx="40" fill="#14161E"/><rect x="25" y="50" width="230" height="400" rx="14" fill="#FFE07A"/><g stroke="#8A6A3A" stroke-width="12" stroke-linecap="round"><path d="M55 120 H225 M55 170 H200 M55 220 H215"/></g></svg></div>
+    <div class="chip" id="s8a" data-s="8" data-x="150" data-y="740">CALL MOM</div>
+    <div class="chip" id="s8b" data-s="8" data-x="440" data-y="740">HELP A COWORKER</div>
+    <div class="chip" id="s8c" data-s="8" data-x="300" data-y="850" style="background:var(--gold)">FINISH ONE THING</div>
+
+    <!-- S9 comment -->
+    <div class="blob" data-s="9" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#FFC23D 0,#E39B00 75%)"></div>
+    <div class="obj" id="bu9" data-s="9" data-x="240" data-y="380" style="width:600px;height:380px"><svg viewBox="0 0 600 380"><path d="M40 20 H560 C580 20 590 30 590 50 V260 C590 280 580 290 560 290 H200 L110 370 L130 290 H40 C20 290 10 280 10 260 V50 C10 30 20 20 40 20Z" fill="#14161E"/><text x="300" y="200" text-anchor="middle" font-family="Anton" font-size="130" fill="#2EC4B6">I'M IN</text></svg></div>
+
+
+    <!-- S10 CTA -->
+    <div class="blob" id="sun" data-s="10" data-x="40" data-y="80" style="width:1000px;height:1000px;background:radial-gradient(circle,#FFD56B 0,#FFC23D 55%,#E39B00 100%);box-shadow:0 0 220px 60px rgba(255,194,61,.45)"></div>
+    <div class="obj" id="logo10" data-s="10" data-x="240" data-y="230" style="width:600px;height:600px"><svg viewBox="0 0 600 600"><path d="M60 540 H200 V420 H330 V300 H460 V180 H560 V560 H60Z" fill="#0E1016"/><path d="M120 400 L470 70" stroke="#FF3B30" stroke-width="44" stroke-linecap="round"/><path d="M360 60 H490 V190" stroke="#FF3B30" stroke-width="44" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+
+  <div id="hud">
+    <div id="hudShade"></div>
+    <div id="badge">7-DAY EXPERIMENT <b>#3</b></div>
+    <div class="cap sm" id="c1a" style="left:50px;top:1180px;font-size:100px;white-space:nowrap"><span class="hl t"><i></i>2 QUESTIONS</span> A DAY</div>
+    <div class="cap sm" id="c1b" style="left:50px;top:1320px;font-size:100px;white-space:nowrap">FOR <span class="hl g"><i></i>7 DAYS</span></div>
+    <div class="cap sm" id="c1c" style="left:50px;top:1180px;font-size:84px;white-space:nowrap">BEN FRANKLIN: <span class="hl g"><i></i>FOR DECADES</span></div>
+    <div class="cap sm" id="c2a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">HIS <span class="hl t"><i></i>AUTOBIOGRAPHY</span></div>
+    <div class="cap sm" id="c2b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">HIS DAILY SCHEDULE</div>
+    <div class="cap sm" id="c2c" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">OPENS &amp; CLOSES</div>
+    <div class="cap sm" id="c2d" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">WITH <span class="hl g"><i></i>A QUESTION</span></div>
+    <div class="cap sm" id="c3a" style="left:50px;top:1180px;font-size:110px;white-space:nowrap"><span class="hl g"><i></i>5 AM</span></div>
+    <div class="cap sm" id="c3b" style="left:50px;top:1320px;font-size:76px;white-space:nowrap">WHAT GOOD SHALL I DO THIS DAY?</div>
+    <div class="cap sm" id="c4a" style="left:50px;top:1180px;font-size:110px;white-space:nowrap"><span class="hl t"><i></i>BEFORE BED</span></div>
+    <div class="cap sm" id="c4b" style="left:50px;top:1320px;font-size:76px;white-space:nowrap">WHAT GOOD HAVE I DONE TODAY?</div>
+    <div class="cap sm" id="c5a" style="left:50px;top:1180px;font-size:90px;white-space:nowrap">ONE <span class="hl g"><i></i>AIMS YOUR DAY</span></div>
+    <div class="cap sm" id="c5b" style="left:50px;top:1320px;font-size:90px;white-space:nowrap">ONE <span class="hl t"><i></i>MAKES YOU CHECK</span></div>
+    <div class="cap sm" id="c6a" style="left:50px;top:1180px;font-size:100px;white-space:nowrap">THE EXPERIMENT</div>
+    <div class="cap sm" id="c6b" style="left:50px;top:1320px;font-size:84px;white-space:nowrap"><span class="hl g"><i></i>7 DAYS</span>, NEW YEAR'S WEEK</div>
+    <div class="cap sm" id="c7a" style="left:50px;top:1180px;font-size:90px;white-space:nowrap">MORNING: <span class="hl g"><i></i>QUESTION 1</span></div>
+    <div class="cap sm" id="c7b" style="left:50px;top:1320px;font-size:90px;white-space:nowrap">NIGHT: <span class="hl t"><i></i>QUESTION 2</span></div>
+    <div class="cap sm" id="c8a" style="left:50px;top:1180px;font-size:100px;white-space:nowrap"><span class="hl g"><i></i>WRITE IT DOWN</span></div>
+    <div class="cap sm" id="c8b" style="left:50px;top:1320px;font-size:92px;white-space:nowrap">PHONE NOTES IS FINE</div>
+    <div class="cap sm" id="c8c" style="left:50px;top:1180px;font-size:100px;white-space:nowrap"><span class="hl t"><i></i>SMALL COUNTS</span></div>
+    <div class="cap sm" id="c9a" style="left:50px;top:1180px;font-size:100px;white-space:nowrap">COMMENT <span class="hl g"><i></i>"I'M IN"</span></div>
+    <div class="cap sm" id="h1" style="left:50px;top:1240px;font-size:100px;white-space:nowrap">FOLLOW <span class="hl g"><i></i>UPWARD HABITS</span></div>
+    <div class="cap sm" id="h2" style="left:50px;top:1390px;font-size:84px;white-space:nowrap">FOR MORE 7-DAY EXPERIMENTS</div>
+  </div>
+  <div class="vig"></div>
+  <div id="flash"></div>
+</div>
+<div id="dbg"><button id="dPlay">Play</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+
+<script>__GSAP__</script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1080,H=1920,DUR=41.93;
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+const SFX=[];const sfx=(k,t,g=1)=>SFX.push([k,+t.toFixed(3),g]);
+const NS_=10;
+const S={};for(let n=1;n<=NS_;n++)S[n]=[(n-1)*1180,-(n-1)*760];
+const home_=n=>[S[n][0]+540,S[n][1]+960];
+const L=(n,x,y)=>[S[n][0]+x,S[n][1]+y];
+const LBL=['BEN FRANKLIN','HIS SCHEDULE','MORNING','NIGHT','WHY','7 DAYS','HOW','SMALL WINS','YOUR TURN','UPWARD HABITS'];
+(function(){const bg=$('#bgfx');
+  for(let n=1;n<=NS_;n++){const p=document.createElement('div');p.className='plat'+(n===NS_?' last':'');p.style.left=(S[n][0]-50)+'px';p.style.top=(S[n][1]+1560)+'px';
+    p.innerHTML=`<b>${LBL[n-1]}</b>`;bg.appendChild(p);}
+  for(let i=0;i<100;i++){const d=document.createElement('div');d.className='mote';const s=8+((i*7)%14);
+    d.style.cssText=`left:${-600+((i*733)%15000)}px;top:${-9600+((i*457)%12100)}px;width:${s}px;height:${s}px;background:${['#FFC23D','#FF3B30','#2EC4B6','#F6F1E7'][i%4]};transform:rotate(${i*31}deg)`;bg.prepend(d);}
+})();
+$$('[data-s]').forEach(el=>{const [ox,oy]=S[el.dataset.s];el.style.left=(ox+ +el.dataset.x)+'px';el.style.top=(oy+ +el.dataset.y)+'px';});
+/* directional motion blur */
+const defs=$('#filters defs');let fc=0;
+function makeBlur(){const id='mb'+(fc++),NS='http://www.w3.org/2000/svg';const f=document.createElementNS(NS,'filter');f.id=id;
+  f.setAttribute('x','-70%');f.setAttribute('y','-70%');f.setAttribute('width','240%');f.setAttribute('height','240%');
+  const g=document.createElementNS(NS,'feGaussianBlur');g.setAttribute('stdDeviation','0 0');f.appendChild(g);defs.appendChild(f);return {url:`url(#${id})`,node:g};}
+function blurTween(tl,targets,at,from,to,dur,{ease='power3.out',ax=1,ay=.08}={}){const b=makeBlur(),o={v:from};tl.set(targets,{filter:b.url},at);
+  tl.to(o,{v:to,duration:dur,ease,onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v*ax).toFixed(2)} ${(o.v*ay).toFixed(2)}`);}},at);tl.set(targets,{filter:'none'},at+dur);}
+const VERT={ax:.1,ay:1},HORZ={ax:1,ay:.1};
+
+/* split captions into words */
+$$('.cap').forEach(el=>{const out=[];el.childNodes.forEach(n=>{if(n.nodeType===3){n.textContent.split(/\s+/).filter(Boolean).forEach(w=>{const s=document.createElement('span');s.className='w';s.textContent=w;out.push(s);});}
+  else{const s=document.createElement('span');s.className='w';s.appendChild(n.cloneNode(true));out.push(s);}});el.textContent='';out.forEach(s=>el.appendChild(s));});
+
+const tl=gsap.timeline({paused:true});const rig=$('#world');
+const words=el=>$$('.w',el);
+const say=(sel,at,{dur=.42,st=.07,mode='pop'}={})=>{const el=$(sel),ws=words(el);tl.set(el,{opacity:1},at);
+  tl.fromTo(ws,{opacity:0,scale:1.6,yPercent:-20},{opacity:1,scale:1,yPercent:0,duration:dur,ease:'back.out(2.2)',stagger:st,immediateRender:false},at);
+  blurTween(tl,el,at,16,0,dur+st*ws.length,VERT);sfx('tick',at,.5);
+  $$('.hl i',el).forEach((h,i)=>{const t=at+st*ws.length+.05+i*.2;tl.fromTo(h,{scaleX:0},{scaleX:1,duration:.3,ease:'power3.out',immediateRender:false},t);sfx('swish',t,.5);});};
+const unsay=(sel,at,{dur=.22}={})=>{const el=$(sel),ws=words(el);tl.to(ws,{opacity:0,scale:.8,yPercent:30,duration:dur,ease:'power2.in',stagger:.015},at);tl.set(el,{opacity:0},at+dur+.15);};
+let fseed=0;
+const fly=(sel,at,{from={x:0,y:500,rotate:10,scale:.9},dur=.8,ease='back.out(1.4)',float=true,amp=18,snd='pop'}={})=>{const els=typeof sel==='string'?$$(sel):[sel];els.forEach(el=>{
+  tl.fromTo(el,{opacity:0,...from},{opacity:1,x:0,y:0,rotate:0,scale:1,duration:dur,ease,immediateRender:false},at);
+  blurTween(tl,el,at,30,0,dur*.6,Math.abs(from.x||0)>Math.abs(from.y||0)?HORZ:VERT);
+  if(float){const k=(fseed++%5);tl.to(el,{y:-amp,rotate:k%2?1.4:-1.4,duration:1.3+k*.11,ease:'sine.inOut',yoyo:true,repeat:-1},at+dur);}});
+  if(snd)sfx(snd,at+.05,.8);};
+const show=(sel,at,d=.35)=>tl.fromTo(sel,{opacity:0,y:20},{opacity:1,y:0,duration:d,ease:'power3.out',immediateRender:false},at);
+const hide=(sel,at,d=.25)=>tl.to(sel,{opacity:0,duration:d},at);
+const draw=(sel,at,dur=.5)=>{const p=$(sel);tl.set(p,{opacity:1},at);const o={v:0};tl.set(p,{clipPath:'inset(0 100% 0 0)'},0);
+  tl.to(o,{v:1,duration:dur,ease:'power2.inOut',onUpdate(){p.style.clipPath=`inset(-40px ${(1-o.v)*100}% -40px -40px)`;}},at);};
+const blob=(n,at)=>tl.fromTo(`.blob[data-s="${n}"]`,{opacity:0,scale:.2},{opacity:1,scale:1,duration:.9,ease:'back.out(1.3)',immediateRender:false},at);
+const count=(sel,at,dur,fn)=>{const el=$(sel),o={v:0};tl.to(o,{v:1,duration:dur,ease:'none',onUpdate(){el.textContent=fn(o.v);}},at);tl.call(()=>{el.textContent=fn(0)},null,0);};
+
+/* camera + shake (deterministic: sine of timeline time) */
+const C={x:540,y:960,z:1},K={a:0};
+function applyCam(){const t=tl.time(),sx=K.a*Math.sin(t*97),sy=K.a*Math.cos(t*83);
+  rig.style.transform=`translate(${540-C.x*C.z+sx}px,${960-C.y*C.z+sy}px) scale(${C.z})`;}
+const look=(at,x,y,z,dur=1.2,ease='sine.inOut')=>tl.to(C,{x,y,z,duration:dur,ease},at);
+const travel=(at,n,{dur=.7,z=1.05}={})=>{const [x,y]=home_(n);tl.to(C,{x,y,z,duration:dur,ease:'expo.inOut'},at);
+  const b=makeBlur();tl.set(rig,{filter:b.url},at);const o={v:0};
+  tl.to(o,{keyframes:[{v:24,duration:dur/2,ease:'power2.in'},{v:0,duration:dur/2,ease:'power2.out'}],onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v).toFixed(2)} ${(o.v*.64).toFixed(2)}`);}},at);
+  tl.set(rig,{filter:'none'},at+dur);sfx('whoosh',at+dur*.15,1);};
+const shake=(at,a=18,d=.45)=>{tl.set(K,{a},at);tl.to(K,{a:0,duration:d,ease:'power2.out'},at);};
+const breath=(a,b,z)=>tl.to(C,{z,duration:b-a,ease:'sine.inOut'},a);
+tl.eventCallback('onUpdate',applyCam);
+
+tl.fromTo('#bgfx .mote',{y:0},{y:-900,rotate:'+=180',duration:DUR,ease:'none'},0);
+tl.to('#bgfx .grid',{x:-120,y:120,duration:DUR,ease:'none'},0);
+const badgeIn=at=>{tl.fromTo('#badge',{opacity:0,y:-80,scale:.7},{opacity:1,y:0,scale:1,duration:.45,ease:'back.out(2)',immediateRender:false},at);sfx('swoosh',at,.6);};
+const pairOut=(a,b,at)=>{unsay(a,at);if(b)unsay(b,at);};
+const popIn=(sel,at,snd='pop',g=.6)=>{tl.fromTo(sel,{opacity:0,scale:.3},{opacity:1,scale:1,duration:.3,ease:'back.out(3)',immediateRender:false},at);if(snd)sfx(snd,at,g);};
+
+/* S1 0–4.9 hook */
+{const [x,y]=home_(1);tl.set(C,{x,y:y-60,z:1.3},0);}
+tl.fromTo('#q1a',{opacity:0,scale:3,rotate:-20},{opacity:1,scale:1,rotate:-10,duration:.28,ease:'power4.in',immediateRender:false},0);
+blurTween(tl,'#q1a',0,30,0,.3,VERT);
+sfx('boom',0.27,1);shake(0.3,24,.5);blob(1,0.3);
+tl.fromTo('#flash',{opacity:0},{opacity:.45,duration:.04,immediateRender:false},0.28);tl.to('#flash',{opacity:0,duration:.35},0.32);
+tl.fromTo('#q1b',{opacity:0,scale:3,rotate:20},{opacity:1,scale:1,rotate:10,duration:.28,ease:'power4.in',immediateRender:false},0.55);sfx('impact',0.83,.8);
+say('#c1a',0.12);
+say('#c1b',1.8);
+look(0.3,...L(1,540,900),1.0,1.2,'power2.inOut');
+badgeIn(2.2);
+pairOut('#c1a','#c1b',2.8);
+say('#c1c',2.84);
+fly('#bf1',2.9,{from:{x:0,y:300,rotate:0,scale:.5},amp:8,snd:'whoosh'});
+
+/* S2 4.9–11.13 schedule */
+unsay('#c1c',4.9);
+travel(4.93,2,{dur:.4,z:1.0});
+blob(2,4.97);
+say('#c2a',5.12);
+fly('#sc2',5.2,{from:{x:0,y:300,rotate:-8,scale:.5},float:false,snd:'page'});
+say('#c2b',6.61);
+pairOut('#c2a','#c2b',8.5);
+say('#c2c',8.53);
+popIn('#qa2',8.9,'pop',.6);popIn('#qb2',9.3,'pop',.6);
+say('#c2d',9.5);sfx('ding',9.6,.6);
+look(5.0,...L(2,540,920),.95,.5,'power2.inOut');
+
+/* S3 11.13–14.31 morning */
+pairOut('#c2c','#c2d',11.13);
+travel(11.16,3,{dur:.4,z:1.0});
+blob(3,11.2);
+say('#c3a',11.38);
+tl.fromTo('#sn3',{opacity:0,y:100},{opacity:1,y:0,duration:.7,ease:'power2.out',immediateRender:false},11.4);sfx('riser',11.4,.4);
+say('#c3b',12.57);
+fly('#qq3',12.6,{from:{x:0,y:200,rotate:0,scale:.6},float:false,snd:'pop'});
+look(11.25,...L(3,540,920),.95,.5,'power2.inOut');
+
+/* S4 14.31–17.37 night */
+pairOut('#c3a','#c3b',14.31);
+travel(14.34,4,{dur:.4,z:1.0});
+blob(4,14.38);
+say('#c4a',14.56);
+popIn('#mn4',14.65,'blip',.5);
+say('#c4b',15.78);
+fly('#qq4',15.8,{from:{x:0,y:200,rotate:0,scale:.6},float:false,snd:'pop'});
+look(14.4,...L(4,540,920),.95,.5,'power2.inOut');
+
+/* S5 17.37–21.35 aim + check */
+pairOut('#c4a','#c4b',17.37);
+travel(17.4,5,{dur:.4,z:1.0});
+blob(5,17.44);
+popIn('#tg5',17.6,'pop',.6);
+say('#c5a',18.14);
+tl.fromTo('#ar5',{opacity:0,x:300},{opacity:1,x:0,duration:.3,ease:'power3.in',immediateRender:false},18.5);sfx('whoosh',18.5,.6);sfx('impact',18.8,.8);shake(18.82,10,.25);
+say('#c5b',19.8);
+popIn('#ck5',19.9,'ding',.7);
+look(17.45,...L(5,540,920),.95,.5,'power2.inOut');
+
+/* S6 21.35–24.79 7 days */
+pairOut('#c5a','#c5b',21.35);
+travel(21.38,6,{dur:.4,z:1.0});
+blob(6,21.42);
+say('#c6a',21.6);
+popIn('#t6',21.7,'impact',.6);
+say('#c6b',22.51);
+$$('.d6').forEach((el,i)=>{const at=22.6+i*.14;tl.fromTo(el,{opacity:0,y:40},{opacity:1,y:0,duration:.25,ease:'back.out(2)',immediateRender:false},at);sfx('tick',at,.45);});
+look(21.45,...L(6,540,920),.95,.5,'power2.inOut');
+
+/* S7 24.79–30.0 how */
+pairOut('#c6a','#c6b',24.79);
+travel(24.82,7,{dur:.4,z:1.0});
+blob(7,24.86);
+say('#c7a',25.04);
+popIn('#np7',25.1,'page',.5);
+tl.fromTo('#la7',{opacity:1,scaleX:0},{scaleX:1,duration:.9,ease:'power1.inOut',immediateRender:false},25.8);sfx('brush',25.8,.6);
+say('#c7b',27.89);
+tl.fromTo('#lb7',{opacity:1,scaleX:0},{scaleX:1,duration:.9,ease:'power1.inOut',immediateRender:false},28.2);sfx('brush',28.2,.6);
+look(24.9,...L(7,540,920),.95,.5,'power2.inOut');
+
+/* S8 30.0–36.75 write it down, small counts */
+pairOut('#c7a','#c7b',30.0);
+travel(30.03,8,{dur:.4,z:1.0});
+blob(8,30.07);
+say('#c8a',30.25);
+fly('#ph8',30.3,{from:{x:300,y:0,rotate:12,scale:.5},amp:6,snd:'whoosh'});
+say('#c8b',31.06);
+pairOut('#c8a','#c8b',32.7);
+say('#c8c',32.73);
+popIn('#s8a',33.6,'pop',.6);popIn('#s8b',34.55,'pop',.6);popIn('#s8c',35.65,'ding',.7);
+look(30.1,...L(8,540,920),.95,.5,'power2.inOut');
+
+/* S9 36.75–38.25 comment */
+unsay('#c8c',36.75);
+travel(36.78,9,{dur:.35,z:1.0});
+blob(9,36.82);
+say('#c9a',37.0,{dur:.3});
+tl.fromTo('#bu9',{opacity:0,scale:.3,rotate:-10},{opacity:1,scale:1,rotate:0,duration:.35,ease:'back.out(2.5)',immediateRender:false},37.02);sfx('pop',37.02,.8);sfx('ding',37.4,.7);
+look(36.85,...L(9,540,920),.95,.4,'power2.inOut');
+
+/* S10 38.25–41.93 CTA */
+unsay('#c9a',38.25);
+tl.to('#badge',{opacity:0,y:-60,duration:.3},38.25);
+look(38.25,...L(8,700,500),.3,.9,'power3.inOut');sfx('whooshbig',38.25,1);
+tl.to('#hudShade',{opacity:1,duration:.5},38.3);
+say('#h1',38.5);
+blob(10,38.6);
+fly('#logo10',38.8,{from:{x:0,y:-300,rotate:-10,scale:.3},amp:12,snd:'gong'});
+look(38.9,...L(10,540,820),.8,1.1,'power3.inOut');
+say('#h2',39.76,{st:.07});shake(40.5,10,.3);sfx('impact',40.55,.8);
+breath(40.6,41.88,.74);
+tl.to({},{duration:.01},DUR-.01);
+/* controls */
+const q=new URLSearchParams(location.search);
+function start(){tl.play(0);}
+tl.eventCallback('onComplete',()=>start());
+window.OPENER={W,H,DURATION:DUR,tl,SFX,ready:false,seek(t){tl.pause(t,false);applyCam();},play:start};
+addEventListener('keydown',e=>{if(/^[rR]$/.test(e.key))start();if(e.code==='Space'){e.preventDefault();tl.paused()?tl.play():tl.pause();}});
+if(q.has('debug')){const dbg=$('#dbg');dbg.style.display='flex';const sc=$('#dScrub'),ck=$('#dClock');let drag=false;
+  gsap.ticker.add(()=>{if(!drag)sc.value=String(tl.time()/DUR*1000);ck.textContent=tl.time().toFixed(2)+'s';$('#dPlay').textContent=tl.paused()?'Play':'Pause';});
+  sc.addEventListener('pointerdown',()=>{drag=true;tl.pause();});addEventListener('pointerup',()=>drag=false);
+  sc.addEventListener('input',()=>{tl.pause();tl.time(sc.value/1000*DUR);});$('#dPlay').onclick=()=>tl.paused()?tl.play():tl.pause();}
+document.fonts.ready.then(()=>{tl.pause(0,false);applyCam();window.OPENER.ready=true;if(q.has('clean'))return;start();});
+</script>
+</body></html>

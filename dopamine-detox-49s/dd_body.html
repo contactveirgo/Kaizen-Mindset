@@ -1,0 +1,149 @@
+#badge{position:absolute;left:50%;top:120px;transform:translateX(-50%);padding:14px 34px 10px;border-radius:999px;background:var(--red);color:var(--paper);font-size:46px;letter-spacing:.05em;white-space:nowrap;opacity:0;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+#badge b{font-weight:400;color:var(--gold)}
+.plat{border-top-color:var(--red);box-shadow:0 -24px 60px rgba(255,59,48,.28)}
+.stamp{position:absolute;opacity:0;padding:10px 34px 4px;border:12px solid var(--red);border-radius:20px;color:var(--red);font-size:110px;letter-spacing:.06em;white-space:nowrap;background:rgba(14,16,22,.55)}
+.pp{position:absolute;opacity:0}
+.lbl{position:absolute;opacity:0;font-size:56px;color:var(--paper);white-space:nowrap}
+.big{position:absolute;opacity:0;text-align:center;white-space:nowrap;line-height:1}
+.mw{position:absolute;opacity:0;width:110px;height:100px;border-radius:30px;background:linear-gradient(#FFFFFF,#E9E4DA);box-shadow:inset 0 -12px 0 rgba(0,0,0,.08),0 8px 0 rgba(0,0,0,.3)}
+.kd{position:absolute;opacity:0;width:36px;height:68px}
+.bar{position:absolute;opacity:0;width:200px;bottom:auto;transform-origin:50% 100%;border-radius:16px 16px 0 0}
+.chip{position:absolute;opacity:0;padding:14px 26px 8px;border-radius:999px;background:#F6F1E7;color:#14161E;font-size:56px;white-space:nowrap}
+.dose{position:absolute;opacity:0;width:700px;padding:20px 0 12px;border-radius:24px;background:#F6F1E7;color:#14161E;font-size:50px;text-align:center;white-space:nowrap;box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.drop{position:absolute;opacity:0;width:44px;height:60px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#2EC4B6}
+</style>
+</head>
+<body>
+<svg id="filters" style="position:fixed;width:0;height:0"><defs></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="xx" viewBox="0 0 200 200"><path d="M20 20 L180 180 M180 20 L20 180" stroke="#FF3B30" stroke-width="30" stroke-linecap="round"/></symbol>
+  <symbol id="mini" viewBox="0 0 40 76"><circle cx="20" cy="12" r="11" fill="currentColor"/><path d="M20 24 V50 M20 30 L6 42 M20 30 L34 42 M20 50 L10 74 M20 50 L30 74" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></symbol>
+  <symbol id="kid" viewBox="0 0 90 140"><circle cx="45" cy="26" r="22" fill="currentColor"/><path d="M45 50 V95 M45 62 L18 86 M45 62 L72 80 M45 95 L26 135 M45 95 L66 135" stroke="currentColor" stroke-width="13" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<div id="stage">
+  <div id="world">
+    <div id="bgfx"><div class="grid"></div></div>
+
+    <!-- S1 hook: can't detox dopamine -->
+    <div class="blob" data-s="1" data-x="140" data-y="170" style="width:800px;height:800px;background:radial-gradient(circle,#FF8FAB 0,#D94F75 72%)"></div>
+    <div class="big" id="dp1" data-s="1" data-x="140" data-y="340" style="width:800px;font-size:104px;color:#14161E">DOPAMINE</div>
+    <div class="big" id="dx1" data-s="1" data-x="140" data-y="500" style="width:800px;font-size:150px;color:var(--paper);text-shadow:0 10px 0 rgba(0,0,0,.25)">DETOX</div>
+    <div class="obj" id="x1" data-s="1" data-x="400" data-y="470" style="width:280px;height:280px"><svg viewBox="0 0 200 200"><use href="#xx"/></svg></div>
+
+    <!-- S2 viral 2019, extremes -->
+    <div class="blob" data-s="2" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div class="obj" id="ph2" data-s="2" data-x="200" data-y="300" style="width:280px;height:500px"><svg viewBox="0 0 280 500"><rect x="5" y="5" width="270" height="490" rx="40" fill="#14161E"/><rect x="25" y="50" width="230" height="400" rx="14" fill="#F6F1E7"/><path d="M60 330 L110 260 L150 290 L220 160" stroke="#FF3B30" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M180 160 H220 V200" stroke="#FF3B30" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="140" y="420" text-anchor="middle" font-family="Anton" font-size="60" fill="#14161E">2019</text></svg></div>
+    <div class="chip" id="e2a" data-s="2" data-x="560" data-y="330">FOOD</div>
+    <div class="chip" id="e2b" data-s="2" data-x="560" data-y="470">GYM</div>
+    <div class="chip" id="e2c" data-s="2" data-x="560" data-y="610">FRIENDS</div>
+    <div class="obj" id="x2a" data-s="2" data-x="600" data-y="320" style="width:90px;height:90px"><svg viewBox="0 0 200 200"><use href="#xx"/></svg></div>
+    <div class="obj" id="x2b" data-s="2" data-x="590" data-y="460" style="width:90px;height:90px"><svg viewBox="0 0 200 200"><use href="#xx"/></svg></div>
+    <div class="obj" id="x2c" data-s="2" data-x="640" data-y="600" style="width:90px;height:90px"><svg viewBox="0 0 200 200"><use href="#xx"/></svg></div>
+
+    <!-- S3 the idea: starve the brain -->
+    <div class="blob" data-s="3" data-x="90" data-y="150" style="width:900px;height:900px;background:#2A2235"></div>
+    <div class="obj" id="br3" data-s="3" data-x="290" data-y="300" style="width:500px;height:400px"><svg viewBox="0 0 500 400"><path d="M250 30 C170 0 90 40 80 110 C20 130 10 220 60 260 C50 330 130 380 200 350 C230 390 300 390 320 350 C400 370 470 310 440 240 C490 190 470 110 410 100 C400 40 320 10 250 30Z" fill="#FF8FAB"/><path d="M250 40 V350 M150 120 C190 140 190 180 150 200 M350 120 C310 140 310 180 350 200 M140 270 C180 260 200 290 230 280 M360 270 C320 260 300 290 270 280" stroke="#D94F75" stroke-width="14" fill="none" stroke-linecap="round"/></svg></div>
+    <div id="dr3" data-s="3" data-x="140" data-y="700" style="position:absolute;width:800px;height:200px"></div>
+
+    <!-- S4 not how it works -->
+    <div class="blob" data-s="4" data-x="90" data-y="150" style="width:900px;height:900px;background:#141B33"></div>
+    <div class="obj" id="mt4" data-s="4" data-x="390" data-y="280" style="width:300px;height:560px"><svg viewBox="0 0 300 560"><rect x="70" y="10" width="160" height="480" rx="80" fill="none" stroke="#F6F1E7" stroke-width="16"/><rect x="92" y="60" width="116" height="408" rx="58" fill="#2EC4B6"/><circle cx="150" cy="490" r="62" fill="#2EC4B6" stroke="#F6F1E7" stroke-width="16"/></svg></div>
+    <div class="lbl" id="ml4" data-s="4" data-x="140" data-y="860" style="width:800px;text-align:center;color:#2EC4B6">DOPAMINE: STILL THERE</div>
+    <div class="stamp" id="my4" data-s="4" data-x="230" data-y="400" style="transform:rotate(-8deg)">MYTH</div>
+
+    <!-- S5 Sepah -->
+    <div class="blob" data-s="5" data-x="90" data-y="150" style="width:900px;height:900px;background:#1F3A2E"></div>
+    <div class="pp" id="dr5" data-s="5" data-x="260" data-y="380" style="width:200px;height:310px;color:#F6F1E7"><svg viewBox="0 0 90 140"><use href="#kid"/></svg></div>
+    <div class="obj" id="cb5" data-s="5" data-x="560" data-y="360" style="width:260px;height:340px"><svg viewBox="0 0 260 340"><rect x="10" y="30" width="240" height="300" rx="16" fill="#B9763A"/><rect x="30" y="60" width="200" height="250" fill="#F6F1E7"/><rect x="90" y="10" width="80" height="40" rx="8" fill="#8A93A8"/><path d="M60 120 H200 M60 170 H200 M60 220 H160" stroke="#8A93A8" stroke-width="12" stroke-linecap="round"/><path d="M60 270 L90 295 L140 245" stroke="#2EC4B6" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="big" id="sm5" data-s="5" data-x="140" data-y="790" style="width:800px;font-size:80px;color:var(--gold)">SIMPLER</div>
+
+    <!-- S6 cut the cues -->
+    <div class="blob" data-s="6" data-x="90" data-y="150" style="width:900px;height:900px;background:#3A2A1F"></div>
+    <div class="obj" id="bl6" data-s="6" data-x="200" data-y="300" style="width:300px;height:320px"><svg viewBox="0 0 300 320"><path d="M150 30 C80 30 60 90 60 150 V210 L30 250 H270 L240 210 V150 C240 90 220 30 150 30Z" fill="#FFC23D"/><circle cx="150" cy="275" r="32" fill="#FFC23D"/><circle cx="240" cy="60" r="44" fill="#FF3B30"/><text x="240" y="80" text-anchor="middle" font-family="Anton" font-size="56" fill="#fff">9</text></svg></div>
+    <div class="obj" id="tr6" data-s="6" data-x="520" data-y="440" style="width:340px;height:180px"><svg viewBox="0 0 340 180"><path d="M20 90 C60 30 120 30 160 90 C200 150 260 150 320 90" stroke="#8A93A8" stroke-width="16" fill="none" stroke-dasharray="26 18" stroke-linecap="round"/><path d="M290 60 L325 90 L290 120" stroke="#8A93A8" stroke-width="16" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="obj" id="sc6" data-s="6" data-x="560" data-y="560" style="width:240px;height:240px"><svg viewBox="0 0 240 240"><circle cx="60" cy="180" r="40" fill="none" stroke="#F6F1E7" stroke-width="18"/><circle cx="180" cy="180" r="40" fill="none" stroke="#F6F1E7" stroke-width="18"/><path d="M85 150 L190 20 M155 150 L50 20" stroke="#F6F1E7" stroke-width="20" stroke-linecap="round"/></svg></div>
+
+    <!-- S7 pick one habit -->
+    <div class="blob" data-s="7" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div class="obj" id="ph7" data-s="7" data-x="220" data-y="300" style="width:260px;height:460px"><svg viewBox="0 0 280 500"><rect x="5" y="5" width="270" height="490" rx="40" fill="#14161E"/><rect x="25" y="50" width="230" height="400" rx="14" fill="#4D7CFE"/><g fill="#F6F1E7" opacity=".8"><rect x="45" y="80" width="190" height="90" rx="10"/><rect x="45" y="190" width="190" height="90" rx="10"/><rect x="45" y="300" width="190" height="90" rx="10"/></g></svg></div>
+    <div class="obj" id="mn7" data-s="7" data-x="420" data-y="230" style="width:140px;height:140px"><svg viewBox="0 0 140 140"><path d="M90 10 C40 20 20 70 40 105 C60 135 110 135 130 105 C90 110 60 70 90 10Z" fill="#FFC23D"/></svg></div>
+    <div class="obj" id="ca7" data-s="7" data-x="580" data-y="420" style="width:300px;height:280px"><svg viewBox="0 0 300 280"><path d="M10 30 H60 L100 190 H250 L280 70 H75" stroke="#F6F1E7" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="120" cy="240" r="26" fill="#F6F1E7"/><circle cx="230" cy="240" r="26" fill="#F6F1E7"/></svg></div>
+
+    <!-- S8 make it harder -->
+    <div class="blob" data-s="8" data-x="90" data-y="150" style="width:900px;height:900px;background:#173A2A"></div>
+    <div class="obj" id="do8" data-s="8" data-x="220" data-y="300" style="width:300px;height:520px"><svg viewBox="0 0 300 520"><rect width="300" height="520" rx="12" fill="#8A5524"/><rect x="25" y="25" width="250" height="495" fill="#B9763A"/><circle cx="230" cy="290" r="18" fill="#FFC23D"/></svg></div>
+    <div class="obj" id="pp8" data-s="8" data-x="380" data-y="560" style="width:110px;height:190px"><svg viewBox="0 0 150 260"><rect x="5" y="5" width="140" height="250" rx="24" fill="#14161E"/><rect x="18" y="30" width="114" height="190" rx="8" fill="#4D7CFE"/></svg></div>
+    <div class="obj" id="lk8" data-s="8" data-x="610" data-y="420" style="width:240px;height:280px"><svg viewBox="0 0 240 280"><path d="M60 130 V80 C60 20 180 20 180 80 V130" stroke="#F6F1E7" stroke-width="28" fill="none"/><rect x="20" y="120" width="200" height="150" rx="24" fill="#FFC23D"/><circle cx="120" cy="190" r="22" fill="#14161E"/><rect x="110" y="190" width="20" height="44" fill="#14161E"/></svg></div>
+
+    <!-- S9 small doses -->
+    <div class="blob" data-s="9" data-x="90" data-y="150" style="width:900px;height:900px;background:#2A2235"></div>
+    <div class="dose" id="d9a" data-s="9" data-x="190" data-y="360">1–4 HOURS · EACH NIGHT</div>
+    <div class="dose" id="d9b" data-s="9" data-x="190" data-y="490">1 WEEKEND DAY</div>
+    <div class="dose" id="d9c" data-s="9" data-x="190" data-y="620">1 WEEKEND · EVERY FEW MONTHS</div>
+    <div class="dose" id="d9d" data-s="9" data-x="190" data-y="750">1 WEEK · A YEAR</div>
+
+    <!-- S10 take back control -->
+    <div class="blob" data-s="10" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#FFC23D 0,#E39B00 75%)"></div>
+    <div class="obj" id="sw10" data-s="10" data-x="290" data-y="420" style="width:500px;height:240px"><div style="position:absolute;inset:0;border-radius:120px;background:#14161E"></div><div id="kn10" style="position:absolute;left:20px;top:20px;width:200px;height:200px;border-radius:50%;background:#8A93A8"></div></div>
+    <div class="big" id="cn10" data-s="10" data-x="140" data-y="720" style="width:800px;font-size:90px;color:#14161E">YOU'RE IN CONTROL</div>
+
+    <!-- S11 CTA -->
+    <div class="blob" id="sun" data-s="11" data-x="40" data-y="80" style="width:1000px;height:1000px;background:radial-gradient(circle,#FFD56B 0,#FFC23D 55%,#E39B00 100%);box-shadow:0 0 220px 60px rgba(255,194,61,.45)"></div>
+    <div class="obj" id="logo11" data-s="11" data-x="240" data-y="230" style="width:600px;height:600px"><svg viewBox="0 0 600 600"><path d="M60 540 H200 V420 H330 V300 H460 V180 H560 V560 H60Z" fill="#0E1016"/><path d="M120 400 L470 70" stroke="#FF3B30" stroke-width="44" stroke-linecap="round"/><path d="M360 60 H490 V190" stroke="#FF3B30" stroke-width="44" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+
+  <div id="hud">
+    <div id="hudShade"></div>
+    <div id="badge">SOLD A MYTH <b>#6</b></div>
+    <div class="cap sm" id="c1a" style="left:50px;top:1180px;font-size:94px;white-space:nowrap">YOU CAN'T <span class="hl"><i></i>DETOX DOPAMINE</span></div>
+    <div class="cap sm" id="c1b" style="left:50px;top:1320px;font-size:74px;white-space:nowrap">WHAT THE DOCTOR <span class="hl g"><i></i>ACTUALLY MEANT</span></div>
+    <div class="cap sm" id="c2a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">THE <span class="hl"><i></i>DOPAMINE FAST</span></div>
+    <div class="cap sm" id="c2b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">WENT VIRAL IN <span class="hl t"><i></i>2019</span></div>
+    <div class="cap sm" id="c2c" style="left:50px;top:1180px;font-size:90px;white-space:nowrap">SOME STOPPED <span class="hl"><i></i>EATING WELL</span></div>
+    <div class="cap sm" id="c2d" style="left:50px;top:1320px;font-size:84px;white-space:nowrap">WORKING OUT. SEEING FRIENDS.</div>
+    <div class="cap sm" id="c3a" style="left:50px;top:1180px;font-size:80px;white-space:nowrap">STARVE YOUR BRAIN OF <span class="hl t"><i></i>DOPAMINE</span></div>
+    <div class="cap sm" id="c3b" style="left:50px;top:1320px;font-size:86px;white-space:nowrap">EVERYTHING FEELS <span class="hl g"><i></i>EXCITING</span></div>
+    <div class="cap sm" id="c4a" style="left:50px;top:1180px;font-size:80px;white-space:nowrap">NOT HOW <span class="hl t"><i></i>DOPAMINE</span> WORKS</div>
+    <div class="cap sm" id="c4b" style="left:50px;top:1320px;font-size:80px;white-space:nowrap">AVOIDING FUN <span class="hl"><i></i>DOESN'T DRAIN IT</span></div>
+    <div class="cap sm" id="c5a" style="left:50px;top:1180px;font-size:92px;white-space:nowrap"><span class="hl t"><i></i>DR. CAMERON SEPAH</span></div>
+    <div class="cap sm" id="c5b" style="left:50px;top:1320px;font-size:84px;white-space:nowrap">THE PSYCHOLOGIST BEHIND IT</div>
+    <div class="cap sm" id="c5c" style="left:50px;top:1320px;font-size:88px;white-space:nowrap">MEANT SOMETHING <span class="hl g"><i></i>SIMPLER</span></div>
+    <div class="cap sm" id="c6a" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">A CLASSIC THERAPY MOVE</div>
+    <div class="cap sm" id="c6b" style="left:50px;top:1320px;font-size:80px;white-space:nowrap">CUT THE <span class="hl"><i></i>CUES</span> BEHIND A BAD HABIT</div>
+    <div class="cap sm" id="c7a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">PICK <span class="hl g"><i></i>ONE HABIT</span></div>
+    <div class="cap sm" id="c7b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">THAT'S RUNNING YOU</div>
+    <div class="cap sm" id="c7c" style="left:50px;top:1320px;font-size:76px;white-space:nowrap">LATE-NIGHT SCROLLING. <span class="hl t"><i></i>SHOPPING.</span></div>
+    <div class="cap sm" id="c8a" style="left:50px;top:1180px;font-size:88px;white-space:nowrap">MAKE IT <span class="hl"><i></i>HARDER TO START</span></div>
+    <div class="cap sm" id="c8b" style="left:50px;top:1320px;font-size:92px;white-space:nowrap">PHONE IN ANOTHER ROOM</div>
+    <div class="cap sm" id="c8c" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">APPS <span class="hl t"><i></i>LOGGED OUT</span></div>
+    <div class="cap sm" id="c9a" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">HE SUGGESTS <span class="hl g"><i></i>SMALL DOSES</span></div>
+    <div class="cap sm" id="c10a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">IT'S <span class="hl"><i></i>NOT A DETOX</span></div>
+    <div class="cap sm" id="c10b" style="left:50px;top:1320px;font-size:84px;white-space:nowrap">IT'S <span class="hl g"><i></i>TAKING BACK CONTROL</span></div>
+    <div class="cap sm" id="h1" style="left:50px;top:1240px;font-size:100px;white-space:nowrap">FOLLOW <span class="hl g"><i></i>UPWARD HABITS</span></div>
+    <div class="cap sm" id="h2" style="left:50px;top:1390px;font-size:80px;white-space:nowrap">FOR MORE MYTHS YOU WERE SOLD</div>
+  </div>
+  <div class="vig"></div>
+  <div id="flash"></div>
+</div>
+<div id="dbg"><button id="dPlay">Play</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+
+<script>__GSAP__</script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1080,H=1920,DUR=56.08;
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+const SFX=[];const sfx=(k,t,g=1)=>SFX.push([k,+t.toFixed(3),g]);
+const NS_=11;
+const S={};for(let n=1;n<=NS_;n++)S[n]=[(n-1)*1180,-(n-1)*760];
+const home_=n=>[S[n][0]+540,S[n][1]+960];
+const L=(n,x,y)=>[S[n][0]+x,S[n][1]+y];
+const LBL=['THE CLAIM','2019','THE IDEA','THE MYTH','THE SOURCE','THE METHOD','STEP 1','STEP 2','HOW MUCH','THE POINT','UPWARD HABITS'];
+(function(){const bg=$('#bgfx');
+  for(let n=1;n<=NS_;n++){const p=document.createElement('div');p.className='plat'+(n===NS_?' last':'');p.style.left=(S[n][0]-50)+'px';p.style.top=(S[n][1]+1560)+'px';
+    p.innerHTML=`<b>${LBL[n-1]}</b>`;bg.appendChild(p);}
+  for(let i=0;i<100;i++){const d=document.createElement('div');d.className='mote';const s=8+((i*7)%14);
+    d.style.cssText=`left:${-600+((i*733)%15000)}px;top:${-9600+((i*457)%12100)}px;width:${s}px;height:${s}px;background:${['#FFC23D','#FF3B30','#2EC4B6','#F6F1E7'][i%4]};transform:rotate(${i*31}deg)`;bg.prepend(d);}
+})();
+$$('[data-s]').forEach(el=>{const [ox,oy]=S[el.dataset.s];el.style.left=(ox+ +el.dataset.x)+'px';el.style.top=(oy+ +el.dataset.y)+'px';});

@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<!-- Made with the Bang Motion skill v1.19.0 by Bang Tutorial (https://youtube.com/bangtutorial) - MIT - https://github.com/bangtutorial/bang-motion -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shinrin-yoku</title>
+<style>
+@font-face{font-family:"Anton";src:url(data:font/woff2;base64,__ANTON__) format("woff2")}
+:root{--bg:#0E1016;--ink:#0E1016;--paper:#F6F1E7;--red:#FF3B30;--gold:#FFC23D;--teal:#2EC4B6;--blue:#4D7CFE;--milk:#9FD3FF;--pink:#FF8FAB}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(120% 80% at 50% 30%,#1A1F2E 0,#0E1016 70%);font-family:"Anton",Impact,sans-serif;color:var(--paper)}
+#world{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0;will-change:transform}
+#bgfx{position:absolute;left:0;top:0}
+.grid{position:absolute;left:-3000px;top:-11000px;width:20000px;height:16000px;opacity:.10;background-image:linear-gradient(#8FA3C8 2px,transparent 2px),linear-gradient(90deg,#8FA3C8 2px,transparent 2px);background-size:120px 120px}
+.mote{position:absolute;width:14px;height:14px;border-radius:3px;background:var(--gold);opacity:.35}
+.plat{position:absolute;width:1180px;height:5200px;background:linear-gradient(#232A3D,#141824 30%);border-top:10px solid var(--milk);box-shadow:0 -24px 60px rgba(159,211,255,.3)}
+.plat.last{border-top-color:var(--red);box-shadow:0 -24px 60px rgba(255,59,48,.35)}
+.plat b{position:absolute;left:40px;top:28px;font-weight:400;font-size:84px;color:rgba(246,241,231,.18);letter-spacing:.02em}
+.blob{position:absolute;border-radius:50%;opacity:0}
+.obj{position:absolute;opacity:0;will-change:transform}
+.obj>svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+.cap{position:absolute;width:980px;text-align:center;font-size:150px;line-height:.98;text-transform:uppercase;color:var(--paper);opacity:0;text-shadow:0 10px 0 rgba(0,0,0,.35)}
+.cap.sm{font-size:118px}
+.w{display:inline-block;white-space:nowrap;margin:0 .07em;opacity:0;will-change:transform,opacity}
+.hl{position:relative;display:inline-block;padding:0 .12em;color:var(--ink);z-index:0;text-shadow:none}
+.hl i{position:absolute;inset:.06em 0 .0em 0;border-radius:.08em;transform:scaleX(0);transform-origin:0 50%;z-index:-1;background:var(--red)}
+.hl.g i{background:var(--gold)} .hl.t i{background:var(--teal)} .hl.m i{background:var(--milk)} .hl.r{color:var(--paper)}
+.lbl{position:absolute;font-size:64px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;opacity:0}
+.num{position:absolute;text-align:center;white-space:nowrap}
+.anno{position:absolute;overflow:visible;opacity:0}
+.anno *{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#hud{position:absolute;inset:0;pointer-events:none}
+#hudShade{position:absolute;inset:0;background:linear-gradient(rgba(14,16,22,0) 50%,rgba(14,16,22,.85) 68%,rgba(14,16,22,.9));opacity:0}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(85% 60% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#dbg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:none;gap:12px;align-items:center;padding:10px 16px;border-radius:14px;background:rgba(14,16,22,.9);color:#cfd5e3;font:13px system-ui;z-index:50}
+#dbg input{width:360px}#dbg span{font-variant-numeric:tabular-nums;min-width:6ch}
+@font-face{font-family:"KJ";font-weight:900;src:url(data:font/woff2;base64,__JP__) format("woff2")}
+.kh{position:absolute;font-family:"KJ",serif;font-weight:900;opacity:0;white-space:nowrap;line-height:1;text-align:center}
+#badge{position:absolute;left:50%;top:120px;transform:translateX(-50%);padding:14px 34px 10px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:46px;letter-spacing:.05em;white-space:nowrap;opacity:0;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+#badge b{font-weight:400;color:var(--red)}
+.plat{border-top-color:var(--gold);box-shadow:0 -24px 60px rgba(255,194,61,.28)}
+.stamp{position:absolute;opacity:0;padding:10px 34px 4px;border:12px solid var(--red);border-radius:20px;color:var(--red);font-size:110px;letter-spacing:.06em;white-space:nowrap;background:rgba(14,16,22,.55)}
+.pp{position:absolute;opacity:0}
+.lbl{position:absolute;opacity:0;font-size:56px;color:var(--paper);white-space:nowrap}
+.big{position:absolute;opacity:0;text-align:center;white-space:nowrap;line-height:1}
+.fl{position:absolute;opacity:0;width:300px;height:200px;border-radius:16px;box-shadow:0 10px 0 rgba(0,0,0,.35);overflow:hidden}
+.cr{position:absolute;opacity:0;width:40px;height:76px}
+.ic{position:absolute;opacity:0;width:200px;height:200px}
+.bar{position:absolute;opacity:0;width:200px;transform-origin:50% 100%;border-radius:16px 16px 0 0}
+.chip{position:absolute;opacity:0;padding:14px 26px 8px;border-radius:999px;background:#F6F1E7;color:#14161E;font-size:46px;white-space:nowrap}
+.dy{position:absolute;opacity:0;width:90px;height:110px;border-radius:14px;background:#F6F1E7;color:#14161E;font-size:50px;text-align:center;line-height:120px}
+.pt{position:absolute;opacity:0;width:22px;height:22px;border-radius:50%;background:#E8FFF4;box-shadow:0 0 16px #BFFFE0}
+</style>
+</head>
+<body>
+<svg id="filters" style="position:fixed;width:0;height:0"><defs></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="tree" viewBox="0 0 480 600"><rect x="210" y="400" width="60" height="190" rx="12" fill="#6B4A2A"/><circle cx="240" cy="190" r="150" fill="#2E8B57"/><circle cx="130" cy="300" r="110" fill="#3FAF6A"/><circle cx="350" cy="300" r="110" fill="#3FAF6A"/><circle cx="240" cy="340" r="120" fill="#2E8B57"/><circle cx="200" cy="140" r="50" fill="#5CCB85" opacity=".6"/></symbol>
+  <symbol id="kid" viewBox="0 0 90 140"><circle cx="45" cy="26" r="22" fill="currentColor"/><path d="M45 50 V95 M45 62 L18 86 M45 62 L72 80 M45 95 L26 135 M45 95 L66 135" stroke="currentColor" stroke-width="13" stroke-linecap="round"/></symbol>
+  <symbol id="xx" viewBox="0 0 200 200"><path d="M20 20 L180 180 M180 20 L20 180" stroke="#FF3B30" stroke-width="30" stroke-linecap="round"/></symbol>
+  <symbol id="radio" viewBox="0 0 400 320"><path d="M40 300 V140 C40 40 360 40 360 140 V300Z" fill="#8A3A2E"/><path d="M70 290 V150 C70 80 330 80 330 150 V290Z" fill="#C98B4B"/><g stroke="#8A3A2E" stroke-width="10"><path d="M110 120 V280 M150 105 V280 M190 100 V280 M230 100 V280 M270 105 V280"/></g><circle cx="120" cy="290" r="16" fill="#FFC23D"/><circle cx="280" cy="290" r="16" fill="#FFC23D"/></symbol>
+  <symbol id="mini" viewBox="0 0 40 76"><circle cx="20" cy="12" r="11" fill="currentColor"/><path d="M20 24 V50 M20 30 L6 42 M20 30 L34 42 M20 50 L10 74 M20 50 L30 74" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<div id="stage">
+  <div id="world">
+    <div id="bgfx"><div class="grid"></div></div>
+
+    <!-- S1 hook: walk in woods = medicine -->
+    <div class="blob" data-s="1" data-x="140" data-y="170" style="width:800px;height:800px;background:radial-gradient(circle,#3FAF6A 0,#1E6B3E 72%)"></div>
+    <div class="obj" id="tr1" data-s="1" data-x="300" data-y="250" style="width:480px;height:600px"><svg viewBox="0 0 480 600"><use href="#tree"/></svg></div>
+    <div class="obj" id="rx1" data-s="1" data-x="620" data-y="560" style="width:260px;height:300px"><svg viewBox="0 0 260 300"><rect x="10" y="10" width="240" height="280" rx="18" fill="#F6F1E7"/><text x="30" y="110" font-family="Anton" font-size="90" fill="#B71E16">Rx</text><path d="M30 160 H220 M30 200 H200 M30 240 H170" stroke="#8A93A8" stroke-width="12" stroke-linecap="round"/></svg></div>
+    <div class="pp" id="wk1" data-s="1" data-x="190" data-y="620" style="width:110px;height:170px;color:#FFC23D"><svg viewBox="0 0 90 140"><use href="#kid"/></svg></div>
+
+    <!-- S2 森林浴 -->
+    <div class="blob" data-s="2" data-x="140" data-y="170" style="width:800px;height:800px;background:#F1E8D6"></div>
+    <div class="kh" id="kj2" data-s="2" data-x="140" data-y="400" style="width:800px;font-size:190px;color:#1E6B3E">森林浴</div>
+    <div class="big" id="pr2" data-s="2" data-x="140" data-y="640" style="width:800px;font-size:64px;color:#8A6A3A;letter-spacing:.08em">SHINRIN · YOKU</div>
+
+    <!-- S3 1982 Forest Agency -->
+    <div class="blob" data-s="3" data-x="90" data-y="150" style="width:900px;height:900px;background:#173A2A"></div>
+    <div class="big" id="y3" data-s="3" data-x="140" data-y="280" style="width:800px;font-size:200px;color:var(--gold)">1982</div>
+    <div class="obj" id="fa3" data-s="3" data-x="340" data-y="530" style="width:400px;height:300px"><svg viewBox="0 0 400 300"><path d="M20 110 L200 20 L380 110Z" fill="#F6F1E7"/><rect x="40" y="110" width="320" height="20" fill="#F6F1E7"/><rect x="70" y="140" width="40" height="120" fill="#F6F1E7"/><rect x="180" y="140" width="40" height="120" fill="#F6F1E7"/><rect x="290" y="140" width="40" height="120" fill="#F6F1E7"/><rect x="30" y="265" width="340" height="30" fill="#F6F1E7"/><path d="M200 40 L230 95 H170Z" fill="#3FAF6A"/></svg></div>
+    <div class="big" id="hp3" data-s="3" data-x="140" data-y="860" style="width:800px;font-size:60px;color:#3FAF6A">+ HEALTH</div>
+
+    <!-- S4 no hiking, 5 senses -->
+    <div class="blob" data-s="4" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div class="obj" id="db4" data-s="4" data-x="200" data-y="300" style="width:300px;height:160px"><svg viewBox="0 0 300 160"><rect x="20" y="20" width="50" height="120" rx="10" fill="#8A93A8"/><rect x="230" y="20" width="50" height="120" rx="10" fill="#8A93A8"/><rect x="70" y="65" width="160" height="30" fill="#8A93A8"/></svg></div>
+    <div class="obj" id="bt4" data-s="4" data-x="590" data-y="280" style="width:240px;height:200px"><svg viewBox="0 0 240 200"><path d="M30 20 H120 V120 L210 140 C230 145 230 180 210 180 H30Z" fill="#8A6A3A"/></svg></div>
+    <div class="obj" id="x4a" data-s="4" data-x="270" data-y="300" style="width:160px;height:160px"><svg viewBox="0 0 200 200"><use href="#xx"/></svg></div>
+    <div class="obj" id="x4b" data-s="4" data-x="630" data-y="300" style="width:160px;height:160px"><svg viewBox="0 0 200 200"><use href="#xx"/></svg></div>
+    <div class="pp" id="wk4" data-s="4" data-x="490" data-y="520" style="width:100px;height:156px;color:#FFC23D"><svg viewBox="0 0 90 140"><use href="#kid"/></svg></div>
+    <div class="chip" id="s4a" data-s="4" data-x="160" data-y="720">SEE</div>
+    <div class="chip" id="s4b" data-s="4" data-x="330" data-y="720">HEAR</div>
+    <div class="chip" id="s4c" data-s="4" data-x="520" data-y="720">SMELL</div>
+    <div class="chip" id="s4d" data-s="4" data-x="730" data-y="720">TOUCH</div>
+    <div class="chip" id="s4e" data-s="4" data-x="440" data-y="830">TASTE</div>
+
+    <!-- S5 Qing Li, office workers, 3 days, blood -->
+    <div class="blob" data-s="5" data-x="90" data-y="150" style="width:900px;height:900px;background:#1F3A2E"></div>
+    <div class="pp" id="dr5" data-s="5" data-x="200" data-y="380" style="width:200px;height:310px;color:#F6F1E7"><svg viewBox="0 0 90 140"><use href="#kid"/></svg></div>
+    <div class="obj" id="cl5" data-s="5" data-x="500" data-y="330" style="width:340px;height:300px"><svg viewBox="0 0 340 300"><rect x="10" y="40" width="320" height="250" rx="20" fill="#F6F1E7"/><rect x="10" y="40" width="320" height="70" rx="20" fill="#B71E16"/><rect x="10" y="90" width="320" height="20" fill="#B71E16"/><text x="170" y="250" text-anchor="middle" font-family="Anton" font-size="130" fill="#14161E">3</text><text x="170" y="92" text-anchor="middle" font-family="Anton" font-size="44" fill="#F6F1E7">DAYS</text></svg></div>
+    <div class="obj" id="vl5" data-s="5" data-x="610" data-y="420" style="width:120px;height:340px"><svg viewBox="0 0 120 340"><rect x="20" y="10" width="80" height="40" rx="8" fill="#8A93A8"/><path d="M28 50 H92 V300 C92 340 28 340 28 300Z" fill="#F6F1E7"/><path d="M28 150 H92 V300 C92 340 28 340 28 300Z" fill="#D7261E"/></svg></div>
+
+    <!-- S6 NK cells, stress hormones -->
+    <div class="blob" data-s="6" data-x="90" data-y="150" style="width:900px;height:900px;background:#2A2235"></div>
+    <div class="obj" id="nk6" data-s="6" data-x="200" data-y="320" style="width:300px;height:300px"><svg viewBox="0 0 300 300"><g stroke="#2EC4B6" stroke-width="18" stroke-linecap="round"><path d="M150 20 V60 M150 240 V280 M20 150 H60 M240 150 H280 M58 58 L86 86 M214 214 L242 242 M58 242 L86 214 M214 86 L242 58"/></g><circle cx="150" cy="150" r="95" fill="#2EC4B6"/><circle cx="150" cy="150" r="42" fill="#178F84"/></svg></div>
+    <div class="obj" id="vr6" data-s="6" data-x="620" data-y="380" style="width:220px;height:220px"><svg viewBox="0 0 220 220"><g stroke="#D7261E" stroke-width="12"><path d="M110 10 V40 M110 180 V210 M10 110 H40 M180 110 H210 M40 40 L60 60 M160 160 L180 180 M40 180 L60 160 M160 60 L180 40"/></g><circle cx="110" cy="110" r="70" fill="#FF3B30"/><circle cx="85" cy="95" r="12" fill="#B71E16"/><circle cx="130" cy="125" r="16" fill="#B71E16"/></svg></div>
+    <div class="big" id="up6" data-s="6" data-x="230" data-y="640" style="width:240px;font-size:110px;color:var(--gold)">▲</div>
+    <div class="bar" id="sb6" data-s="6" data-x="640" data-y="560" style="height:300px;width:160px;background:var(--red)"></div>
+    <div class="lbl" id="sl6" data-s="6" data-x="560" data-y="870" style="width:320px;text-align:center;font-size:40px">STRESS HORMONES</div>
+
+    <!-- S7 city: no change -->
+    <div class="blob" data-s="7" data-x="90" data-y="150" style="width:900px;height:900px;background:#3A3F4E"></div>
+    <div class="obj" id="ct7" data-s="7" data-x="190" data-y="330" style="width:700px;height:500px"><svg viewBox="0 0 700 500"><rect x="20" y="180" width="140" height="320" fill="#14161E"/><rect x="180" y="60" width="150" height="440" fill="#1C2030"/><rect x="350" y="140" width="130" height="360" fill="#14161E"/><rect x="500" y="20" width="170" height="480" fill="#1C2030"/><g fill="#FFC23D" opacity=".7"><rect x="210" y="100" width="30" height="30"/><rect x="270" y="160" width="30" height="30"/><rect x="530" y="80" width="30" height="30"/><rect x="600" y="200" width="30" height="30"/><rect x="380" y="200" width="30" height="30"/><rect x="50" y="240" width="30" height="30"/></g></svg></div>
+    <div class="stamp" id="nc7" data-s="7" data-x="230" data-y="420" style="transform:rotate(-8deg);font-size:96px">NO CHANGE</div>
+
+    <!-- S8 at least a week -->
+    <div class="blob" data-s="8" data-x="90" data-y="150" style="width:900px;height:900px;background:#173A2A"></div>
+    <div id="wk8" data-s="8" data-x="175" data-y="440" style="position:absolute;width:730px;height:200px"></div>
+    <div class="big" id="d8" data-s="8" data-x="140" data-y="700" style="width:800px;font-size:90px;color:var(--gold)">7+ DAYS</div>
+
+    <!-- S9 phytoncides -->
+    <div class="blob" data-s="9" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#2EC4B6 0,#178F84 72%)"></div>
+    <div class="obj" id="tr9" data-s="9" data-x="300" data-y="330" style="width:480px;height:600px"><svg viewBox="0 0 480 600"><use href="#tree"/></svg></div>
+    <div id="ph9" data-s="9" data-x="140" data-y="200" style="position:absolute;width:800px;height:500px"></div>
+
+    <!-- S10 try it -->
+    <div class="blob" data-s="10" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#FFC23D 0,#E39B00 75%)"></div>
+    <div class="obj" id="pk10" data-s="10" data-x="150" data-y="330" style="width:420px;height:520px"><svg viewBox="0 0 480 600"><use href="#tree"/></svg></div>
+    <div class="obj" id="ph10" data-s="10" data-x="620" data-y="330" style="width:150px;height:260px"><svg viewBox="0 0 150 260"><rect x="5" y="5" width="140" height="250" rx="24" fill="#14161E"/><rect x="18" y="30" width="114" height="190" rx="8" fill="#4D7CFE"/></svg></div>
+    <div class="obj" id="pc10" data-s="10" data-x="580" data-y="500" style="width:240px;height:200px"><svg viewBox="0 0 240 200"><path d="M10 10 H230 V120 C230 170 190 190 120 190 C50 190 10 170 10 120Z" fill="#2E4A7A"/><path d="M10 10 H230" stroke="#1C2E4E" stroke-width="16"/></svg></div>
+    <div class="big" id="tm10" data-s="10" data-x="520" data-y="740" style="width:400px;font-size:110px;color:#14161E">0:00</div>
+
+    <!-- S11 CTA -->
+    <div class="blob" id="sun" data-s="11" data-x="40" data-y="80" style="width:1000px;height:1000px;background:radial-gradient(circle,#FFD56B 0,#FFC23D 55%,#E39B00 100%);box-shadow:0 0 220px 60px rgba(255,194,61,.45)"></div>
+    <div class="obj" id="logo11" data-s="11" data-x="240" data-y="230" style="width:600px;height:600px"><svg viewBox="0 0 600 600"><path d="M60 540 H200 V420 H330 V300 H460 V180 H560 V560 H60Z" fill="#0E1016"/><path d="M120 400 L470 70" stroke="#FF3B30" stroke-width="44" stroke-linecap="round"/><path d="M360 60 H490 V190" stroke="#FF3B30" stroke-width="44" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+
+  <div id="hud">
+    <div id="hudShade"></div>
+    <div id="badge">OLD METHODS THAT STILL WORK <b>#7</b></div>
+    <div class="cap sm" id="c1a" style="left:50px;top:1180px;font-size:71px;white-space:nowrap">JAPAN TURNED A WALK IN THE WOODS</div>
+    <div class="cap sm" id="c1b" style="left:50px;top:1320px;font-size:100px;white-space:nowrap">INTO <span class="hl g"><i></i>MEDICINE</span></div>
+    <div class="cap sm" id="c1c" style="left:50px;top:1180px;font-size:88px;white-space:nowrap">YOUR BODY NOTICES <span class="hl t"><i></i>IN DAYS</span></div>
+    <div class="cap sm" id="c2a" style="left:50px;top:1180px;font-size:100px;white-space:nowrap">SHINRIN-YOKU</div>
+    <div class="cap sm" id="c2b" style="left:50px;top:1320px;font-size:100px;white-space:nowrap"><span class="hl t"><i></i>FOREST BATHING</span></div>
+    <div class="cap sm" id="c3a" style="left:50px;top:1180px;font-size:78px;white-space:nowrap">IN <span class="hl"><i></i>1982</span>, JAPAN'S FOREST AGENCY</div>
+    <div class="cap sm" id="c3b" style="left:50px;top:1320px;font-size:74px;white-space:nowrap">STARTED PROMOTING IT <span class="hl g"><i></i>FOR HEALTH</span></div>
+    <div class="cap sm" id="c4a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">NO HIKING. <span class="hl"><i></i>NO WORKOUT.</span></div>
+    <div class="cap sm" id="c4b" style="left:50px;top:1320px;font-size:80px;white-space:nowrap">WALK SLOWLY. USE <span class="hl t"><i></i>ALL 5 SENSES</span></div>
+    <div class="cap sm" id="c5a" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">TOKYO DOCTOR <span class="hl t"><i></i>QING LI</span></div>
+    <div class="cap sm" id="c5b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">TESTED IT</div>
+    <div class="cap sm" id="c5c" style="left:50px;top:1180px;font-size:71px;white-space:nowrap">OFFICE WORKERS: <span class="hl g"><i></i>3-DAY FOREST TRIP</span></div>
+    <div class="cap sm" id="c5d" style="left:50px;top:1320px;font-size:92px;white-space:nowrap">THEN <span class="hl"><i></i>CHECKED THEIR BLOOD</span></div>
+    <div class="cap sm" id="c6a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap"><span class="hl t"><i></i>NATURAL KILLER CELLS</span></div>
+    <div class="cap sm" id="c6b" style="left:50px;top:1320px;font-size:86px;white-space:nowrap">THEY FIGHT VIRUSES &amp; TUMORS</div>
+    <div class="cap sm" id="c6c" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">GOT <span class="hl g"><i></i>MORE ACTIVE</span></div>
+    <div class="cap sm" id="c6d" style="left:50px;top:1320px;font-size:90px;white-space:nowrap">STRESS HORMONES <span class="hl"><i></i>DROPPED</span></div>
+    <div class="cap sm" id="c7a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">SAME TRIP TO A CITY?</div>
+    <div class="cap sm" id="c7b" style="left:50px;top:1320px;font-size:110px;white-space:nowrap"><span class="hl"><i></i>NO CHANGE</span></div>
+    <div class="cap sm" id="c8a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">THE BOOST LASTED</div>
+    <div class="cap sm" id="c8b" style="left:50px;top:1320px;font-size:100px;white-space:nowrap"><span class="hl g"><i></i>AT LEAST A WEEK</span></div>
+    <div class="cap sm" id="c9a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">MAYBE <span class="hl t"><i></i>PHYTONCIDES</span></div>
+    <div class="cap sm" id="c9b" style="left:50px;top:1320px;font-size:78px;white-space:nowrap">OILS TREES RELEASE INTO THE AIR</div>
+    <div class="cap sm" id="c10a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">TRY IT <span class="hl g"><i></i>THIS WEEKEND</span></div>
+    <div class="cap sm" id="c10b" style="left:50px;top:1320px;font-size:90px;white-space:nowrap">NEAREST PARK WITH TREES</div>
+    <div class="cap sm" id="c10c" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">PHONE IN YOUR POCKET</div>
+    <div class="cap sm" id="c10d" style="left:50px;top:1320px;font-size:92px;white-space:nowrap">WALK SLOW. <span class="hl g"><i></i>20 MINUTES</span></div>
+    <div class="cap sm" id="h1" style="left:50px;top:1240px;font-size:100px;white-space:nowrap">FOLLOW <span class="hl g"><i></i>UPWARD HABITS</span></div>
+    <div class="cap sm" id="h2" style="left:50px;top:1390px;font-size:64px;white-space:nowrap">FOR MORE OLD METHODS THAT STILL WORK</div>
+  </div>
+  <div class="vig"></div>
+  <div id="flash"></div>
+</div>
+<div id="dbg"><button id="dPlay">Play</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+
+<script>__GSAP__</script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1080,H=1920,DUR=55.31;
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+const SFX=[];const sfx=(k,t,g=1)=>SFX.push([k,+t.toFixed(3),g]);
+const NS_=11;
+const S={};for(let n=1;n<=NS_;n++)S[n]=[(n-1)*1180,-(n-1)*760];
+const home_=n=>[S[n][0]+540,S[n][1]+960];
+const L=(n,x,y)=>[S[n][0]+x,S[n][1]+y];
+const LBL=['MEDICINE','SHINRIN-YOKU','1982','HOW','THE TEST','THE BLOOD','THE CITY','A WEEK','WHY','THIS WEEKEND','UPWARD HABITS'];
+(function(){const bg=$('#bgfx');
+  for(let n=1;n<=NS_;n++){const p=document.createElement('div');p.className='plat'+(n===NS_?' last':'');p.style.left=(S[n][0]-50)+'px';p.style.top=(S[n][1]+1560)+'px';
+    p.innerHTML=`<b>${LBL[n-1]}</b>`;bg.appendChild(p);}
+  for(let i=0;i<100;i++){const d=document.createElement('div');d.className='mote';const s=8+((i*7)%14);
+    d.style.cssText=`left:${-600+((i*733)%15000)}px;top:${-9600+((i*457)%12100)}px;width:${s}px;height:${s}px;background:${['#FFC23D','#FF3B30','#2EC4B6','#F6F1E7'][i%4]};transform:rotate(${i*31}deg)`;bg.prepend(d);}
+})();
+$$('[data-s]').forEach(el=>{const [ox,oy]=S[el.dataset.s];el.style.left=(ox+ +el.dataset.x)+'px';el.style.top=(oy+ +el.dataset.y)+'px';});
+/* directional motion blur */
+const defs=$('#filters defs');let fc=0;
+function makeBlur(){const id='mb'+(fc++),NS='http://www.w3.org/2000/svg';const f=document.createElementNS(NS,'filter');f.id=id;
+  f.setAttribute('x','-70%');f.setAttribute('y','-70%');f.setAttribute('width','240%');f.setAttribute('height','240%');
+  const g=document.createElementNS(NS,'feGaussianBlur');g.setAttribute('stdDeviation','0 0');f.appendChild(g);defs.appendChild(f);return {url:`url(#${id})`,node:g};}
+function blurTween(tl,targets,at,from,to,dur,{ease='power3.out',ax=1,ay=.08}={}){const b=makeBlur(),o={v:from};tl.set(targets,{filter:b.url},at);
+  tl.to(o,{v:to,duration:dur,ease,onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v*ax).toFixed(2)} ${(o.v*ay).toFixed(2)}`);}},at);tl.set(targets,{filter:'none'},at+dur);}
+const VERT={ax:.1,ay:1},HORZ={ax:1,ay:.1};
+
+/* split captions into words */
+$$('.cap').forEach(el=>{const out=[];el.childNodes.forEach(n=>{if(n.nodeType===3){n.textContent.split(/\s+/).filter(Boolean).forEach(w=>{const s=document.createElement('span');s.className='w';s.textContent=w;out.push(s);});}
+  else{const s=document.createElement('span');s.className='w';s.appendChild(n.cloneNode(true));out.push(s);}});el.textContent='';out.forEach(s=>el.appendChild(s));});
+
+const tl=gsap.timeline({paused:true});const rig=$('#world');
+const words=el=>$$('.w',el);
+const say=(sel,at,{dur=.42,st=.07,mode='pop'}={})=>{const el=$(sel),ws=words(el);tl.set(el,{opacity:1},at);
+  tl.fromTo(ws,{opacity:0,scale:1.6,yPercent:-20},{opacity:1,scale:1,yPercent:0,duration:dur,ease:'back.out(2.2)',stagger:st,immediateRender:false},at);
+  blurTween(tl,el,at,16,0,dur+st*ws.length,VERT);sfx('tick',at,.5);
+  $$('.hl i',el).forEach((h,i)=>{const t=at+st*ws.length+.05+i*.2;tl.fromTo(h,{scaleX:0},{scaleX:1,duration:.3,ease:'power3.out',immediateRender:false},t);sfx('swish',t,.5);});};
+const unsay=(sel,at,{dur=.22}={})=>{const el=$(sel),ws=words(el);tl.to(ws,{opacity:0,scale:.8,yPercent:30,duration:dur,ease:'power2.in',stagger:.015},at);tl.set(el,{opacity:0},at+dur+.15);};
+let fseed=0;
+const fly=(sel,at,{from={x:0,y:500,rotate:10,scale:.9},dur=.8,ease='back.out(1.4)',float=true,amp=18,snd='pop'}={})=>{const els=typeof sel==='string'?$$(sel):[sel];els.forEach(el=>{
+  tl.fromTo(el,{opacity:0,...from},{opacity:1,x:0,y:0,rotate:0,scale:1,duration:dur,ease,immediateRender:false},at);
+  blurTween(tl,el,at,30,0,dur*.6,Math.abs(from.x||0)>Math.abs(from.y||0)?HORZ:VERT);
+  if(float){const k=(fseed++%5);tl.to(el,{y:-amp,rotate:k%2?1.4:-1.4,duration:1.3+k*.11,ease:'sine.inOut',yoyo:true,repeat:-1},at+dur);}});
+  if(snd)sfx(snd,at+.05,.8);};
+const show=(sel,at,d=.35)=>tl.fromTo(sel,{opacity:0,y:20},{opacity:1,y:0,duration:d,ease:'power3.out',immediateRender:false},at);
+const hide=(sel,at,d=.25)=>tl.to(sel,{opacity:0,duration:d},at);
+const draw=(sel,at,dur=.5)=>{const p=$(sel);tl.set(p,{opacity:1},at);const o={v:0};tl.set(p,{clipPath:'inset(0 100% 0 0)'},0);
+  tl.to(o,{v:1,duration:dur,ease:'power2.inOut',onUpdate(){p.style.clipPath=`inset(-40px ${(1-o.v)*100}% -40px -40px)`;}},at);};
+const blob=(n,at)=>tl.fromTo(`.blob[data-s="${n}"]`,{opacity:0,scale:.2},{opacity:1,scale:1,duration:.9,ease:'back.out(1.3)',immediateRender:false},at);
+const count=(sel,at,dur,fn)=>{const el=$(sel),o={v:0};tl.to(o,{v:1,duration:dur,ease:'none',onUpdate(){el.textContent=fn(o.v);}},at);tl.call(()=>{el.textContent=fn(0)},null,0);};
+
+/* camera + shake (deterministic: sine of timeline time) */
+const C={x:540,y:960,z:1},K={a:0};
+function applyCam(){const t=tl.time(),sx=K.a*Math.sin(t*97),sy=K.a*Math.cos(t*83);
+  rig.style.transform=`translate(${540-C.x*C.z+sx}px,${960-C.y*C.z+sy}px) scale(${C.z})`;}
+const look=(at,x,y,z,dur=1.2,ease='sine.inOut')=>tl.to(C,{x,y,z,duration:dur,ease},at);
+const travel=(at,n,{dur=.7,z=1.05}={})=>{const [x,y]=home_(n);tl.to(C,{x,y,z,duration:dur,ease:'expo.inOut'},at);
+  const b=makeBlur();tl.set(rig,{filter:b.url},at);const o={v:0};
+  tl.to(o,{keyframes:[{v:24,duration:dur/2,ease:'power2.in'},{v:0,duration:dur/2,ease:'power2.out'}],onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v).toFixed(2)} ${(o.v*.64).toFixed(2)}`);}},at);
+  tl.set(rig,{filter:'none'},at+dur);sfx('whoosh',at+dur*.15,1);};
+const shake=(at,a=18,d=.45)=>{tl.set(K,{a},at);tl.to(K,{a:0,duration:d,ease:'power2.out'},at);};
+const breath=(a,b,z)=>tl.to(C,{z,duration:b-a,ease:'sine.inOut'},a);
+tl.eventCallback('onUpdate',applyCam);
+
+tl.fromTo('#bgfx .mote',{y:0},{y:-900,rotate:'+=180',duration:DUR,ease:'none'},0);
+tl.to('#bgfx .grid',{x:-120,y:120,duration:DUR,ease:'none'},0);
+const badgeIn=at=>{tl.fromTo('#badge',{opacity:0,y:-80,scale:.7},{opacity:1,y:0,scale:1,duration:.45,ease:'back.out(2)',immediateRender:false},at);sfx('swoosh',at,.6);};
+const pairOut=(a,b,at)=>{unsay(a,at);if(b)unsay(b,at);};
+const popIn=(sel,at,snd='pop',g=.6)=>{tl.fromTo(sel,{opacity:0,scale:.3},{opacity:1,scale:1,duration:.3,ease:'back.out(3)',immediateRender:false},at);if(snd)sfx(snd,at,g);};
+const stampIn=(sel,at,rot=-10)=>{tl.fromTo(sel,{opacity:0,scale:2.6,rotate:rot-15},{opacity:1,scale:1,rotate:rot,duration:.22,ease:'power4.in',immediateRender:false},at);sfx('impact',at+.22,1);shake(at+.24,20,.4);};
+{const w=$('#wk8');for(let i=0;i<7;i++){const d=document.createElement('div');d.className='dy d8';d.style.left=(i*105)+'px';d.style.top='40px';d.textContent=i+1;w.appendChild(d);}}
+{const w=$('#ph9');for(let i=0;i<26;i++){const d=document.createElement('div');d.className='pt p9';d.style.left=(260+((i*137)%300))+'px';d.style.top=(260+((i*71)%220))+'px';w.appendChild(d);}}
+
+/* S1 0–5.15 hook */
+{const [x,y]=home_(1);tl.set(C,{x,y:y-60,z:1.3},0);}
+tl.fromTo('#tr1',{opacity:0,scale:2.4,rotate:-8},{opacity:1,scale:1,rotate:0,duration:.28,ease:'power4.in',immediateRender:false},0);
+blurTween(tl,'#tr1',0,30,0,.3,VERT);
+sfx('boom',0.27,1);shake(0.3,24,.5);blob(1,0.3);
+tl.fromTo('#flash',{opacity:0},{opacity:.45,duration:.04,immediateRender:false},0.28);tl.to('#flash',{opacity:0,duration:.35},0.32);
+say('#c1a',0.12);
+tl.fromTo('#wk1',{opacity:0,x:-120},{opacity:1,x:0,duration:1.2,ease:'power1.out',immediateRender:false},0.6);
+say('#c1b',1.75);
+fly('#rx1',1.85,{from:{x:300,y:-200,rotate:30,scale:.3},amp:10,snd:'whoosh'});sfx('ding',2.1,.6);
+look(0.3,...L(1,540,900),1.0,1.2,'power2.inOut');
+badgeIn(2.2);
+pairOut('#c1a','#c1b',2.82);
+say('#c1c',2.84);
+
+/* S2 5.15–8.2 森林浴 */
+unsay('#c1c',5.15);
+travel(5.18,2,{dur:.4,z:1.0});
+blob(2,5.22);
+say('#c2a',5.28);
+tl.fromTo('#kj2',{opacity:0,scale:1.6},{opacity:1,scale:1,duration:.35,ease:'power3.out',immediateRender:false},5.35);sfx('gong',5.4,.6);
+tl.fromTo('#pr2',{opacity:0,y:20},{opacity:1,y:0,duration:.3,immediateRender:false},5.9);
+say('#c2b',6.86);sfx('brush',6.9,.6);
+look(5.25,...L(2,540,920),.95,.5,'power2.inOut');
+
+/* S3 8.2–13.2 1982 */
+pairOut('#c2a','#c2b',8.2);
+travel(8.23,3,{dur:.4,z:1.0});
+blob(3,8.27);
+say('#c3a',8.36);
+popIn('#y3',8.5,'impact',.7);
+fly('#fa3',9.8,{from:{x:0,y:300,rotate:0,scale:.6},float:false,snd:'whoosh'});
+say('#c3b',10.9);
+tl.fromTo('#hp3',{opacity:0,scale:.5},{opacity:1,scale:1,duration:.3,ease:'back.out(2)',immediateRender:false},11.8);sfx('ding',11.8,.6);
+look(8.3,...L(3,540,920),.95,.5,'power2.inOut');
+
+/* S4 13.2–19.1 no hiking, 5 senses */
+pairOut('#c3a','#c3b',13.2);
+travel(13.23,4,{dur:.4,z:1.0});
+blob(4,13.27);
+say('#c4a',13.35);
+popIn('#db4',13.45,'pop',.5);popIn('#bt4',14.25,'pop',.5);
+popIn('#x4a',13.9,'slash',.7);popIn('#x4b',14.7,'slash',.7);
+say('#c4b',15.35);
+tl.fromTo('#wk4',{opacity:0,x:-150},{opacity:1,x:0,duration:1.6,ease:'none',immediateRender:false},15.4);
+['#s4a','#s4b','#s4c','#s4d','#s4e'].forEach((s,i)=>popIn(s,16.6+i*.3,'blip',.5));
+look(13.3,...L(4,540,920),.95,.5,'power2.inOut');
+
+/* S5 19.1–26.35 Qing Li */
+pairOut('#c4a','#c4b',19.1);
+travel(19.13,5,{dur:.4,z:1.0});
+blob(5,19.17);
+say('#c5a',19.25);
+tl.fromTo('#dr5',{opacity:0,y:60},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},19.4);sfx('pop',19.4,.5);
+say('#c5b',20.49);
+pairOut('#c5a','#c5b',22.05);
+say('#c5c',22.09);
+fly('#cl5',22.3,{from:{x:300,y:0,rotate:10,scale:.5},float:false,snd:'whoosh'});
+tl.to('#cl5',{opacity:0,y:-80,duration:.3},24.8);
+say('#c5d',24.96);
+popIn('#vl5',25.0,'blip',.7);
+look(19.2,...L(5,540,920),.95,.5,'power2.inOut');
+
+/* S6 26.35–33.6 NK cells */
+pairOut('#c5c','#c5d',26.35);
+travel(26.38,6,{dur:.4,z:1.0});
+blob(6,26.42);
+say('#c6a',26.5);
+popIn('#nk6',26.6,'pop',.6);tl.to('#nk6',{rotation:180,duration:7,ease:'none'},26.9);
+say('#c6b',27.93);
+popIn('#vr6',28.0,'boing',.5);
+pairOut('#c6a','#c6b',30.28);
+say('#c6c',30.3);
+tl.to('#nk6',{x:180,duration:.35,ease:'power3.in'},30.5);tl.to('#vr6',{scale:0,opacity:0,duration:.25},30.85);sfx('impact',30.85,.8);shake(30.87,12,.3);
+tl.to('#nk6',{x:0,duration:.4},31.2);
+popIn('#up6',30.6,'riser',.4);
+say('#c6d',31.51);
+tl.fromTo('#sb6',{opacity:0,scaleY:0},{opacity:1,scaleY:1,duration:.4,immediateRender:false},31.55);tl.fromTo('#sl6',{opacity:0},{opacity:1,duration:.3,immediateRender:false},31.6);
+tl.to('#sb6',{scaleY:.35,duration:.6,ease:'power3.in'},32.2);sfx('crumble',32.2,.5);sfx('impact',32.8,.6);
+look(26.45,...L(6,540,920),.95,.5,'power2.inOut');
+
+/* S7 33.6–36.6 city */
+pairOut('#c6c','#c6d',33.6);
+travel(33.63,7,{dur:.4,z:1.0});
+blob(7,33.67);
+say('#c7a',33.84);
+fly('#ct7',33.9,{from:{x:0,y:300,rotate:0,scale:.6},float:false,snd:'whoosh'});
+say('#c7b',35.43,{dur:.3});
+stampIn('#nc7',35.45,-8);
+look(33.7,...L(7,540,920),.95,.5,'power2.inOut');
+
+/* S8 36.6–40.0 a week */
+pairOut('#c7a','#c7b',36.6);
+travel(36.63,8,{dur:.4,z:1.0});
+blob(8,36.67);
+say('#c8a',36.82);
+$$('.d8').forEach((el,i)=>{const at=37.1+i*.22;tl.fromTo(el,{opacity:0,y:30},{opacity:1,y:0,duration:.25,ease:'back.out(2)',immediateRender:false},at);tl.to(el,{backgroundColor:'#3FAF6A',color:'#F6F1E7',duration:.15},at+.15);sfx('tick',at,.45);});
+say('#c8b',38.75);
+tl.fromTo('#d8',{opacity:0,scale:.5},{opacity:1,scale:1,duration:.35,ease:'back.out(2)',immediateRender:false},38.8);sfx('ding',38.85,.6);
+look(36.7,...L(8,540,920),.95,.5,'power2.inOut');
+
+/* S9 40.0–44.8 phytoncides */
+pairOut('#c8a','#c8b',40.0);
+travel(40.03,9,{dur:.4,z:1.0});
+blob(9,40.07);
+say('#c9a',40.23);
+popIn('#tr9',40.3,'pop',.6);
+$$('.p9').forEach((el,i)=>{const at=40.9+i*.12;tl.fromTo(el,{opacity:0,y:0,x:0},{opacity:1,y:-160-(i%5)*40,x:((i%7)-3)*60,duration:2.2,ease:'power1.out',immediateRender:false},at);tl.to(el,{opacity:0,duration:.5},at+2.2);if(i%5==0)sfx('blip',at,.3);});
+say('#c9b',42.35);sfx('swish',42.4,.5);
+look(40.1,...L(9,540,920),.95,.5,'power2.inOut');
+
+/* S10 44.8–51.55 try it */
+pairOut('#c9a','#c9b',44.8);
+travel(44.83,10,{dur:.4,z:1.0});
+blob(10,44.87);
+say('#c10a',45.0);
+fly('#pk10',45.2,{from:{x:-300,y:0,rotate:-10,scale:.5},amp:8,snd:'whoosh'});
+say('#c10b',46.28);
+pairOut('#c10a','#c10b',48.22);
+say('#c10c',48.25);
+popIn('#ph10',48.35,'pop',.5);popIn('#pc10',48.4,null);
+tl.to('#ph10',{y:230,duration:.45,ease:'power2.in'},48.9);tl.to('#ph10',{opacity:0,duration:.1},49.3);sfx('swoosh',48.9,.6);
+say('#c10d',49.56);
+tl.set('#tm10',{opacity:1},49.7);count('#tm10',49.7,1.5,v=>{const m=Math.round(20*v);return m+':00';});sfx('riser',49.7,.4);sfx('ding',51.2,.7);
+look(44.9,...L(10,540,920),.95,.5,'power2.inOut');
+
+/* S11 51.55–55.31 CTA */
+pairOut('#c10c','#c10d',51.55);
+tl.to('#badge',{opacity:0,y:-60,duration:.3},51.55);
+look(51.55,...L(9,700,500),.3,.9,'power3.inOut');sfx('whooshbig',51.55,1);
+tl.to('#hudShade',{opacity:1,duration:.5},51.6);
+say('#h1',51.73);
+blob(11,51.85);
+fly('#logo11',52.05,{from:{x:0,y:-300,rotate:-10,scale:.3},amp:12,snd:'gong'});
+look(52.15,...L(11,540,820),.8,1.1,'power3.inOut');
+say('#h2',53.04,{st:.07});shake(53.8,10,.3);sfx('impact',53.85,.8);
+breath(53.9,55.25,.74);
+tl.to({},{duration:.01},DUR-.01);
+/* controls */
+const q=new URLSearchParams(location.search);
+function start(){tl.play(0);}
+tl.eventCallback('onComplete',()=>start());
+window.OPENER={W,H,DURATION:DUR,tl,SFX,ready:false,seek(t){tl.pause(t,false);applyCam();},play:start};
+addEventListener('keydown',e=>{if(/^[rR]$/.test(e.key))start();if(e.code==='Space'){e.preventDefault();tl.paused()?tl.play():tl.pause();}});
+if(q.has('debug')){const dbg=$('#dbg');dbg.style.display='flex';const sc=$('#dScrub'),ck=$('#dClock');let drag=false;
+  gsap.ticker.add(()=>{if(!drag)sc.value=String(tl.time()/DUR*1000);ck.textContent=tl.time().toFixed(2)+'s';$('#dPlay').textContent=tl.paused()?'Play':'Pause';});
+  sc.addEventListener('pointerdown',()=>{drag=true;tl.pause();});addEventListener('pointerup',()=>drag=false);
+  sc.addEventListener('input',()=>{tl.pause();tl.time(sc.value/1000*DUR);});$('#dPlay').onclick=()=>tl.paused()?tl.play():tl.pause();}
+document.fonts.ready.then(()=>{tl.pause(0,false);applyCam();window.OPENER.ready=true;if(q.has('clean'))return;start();});
+</script>
+</body></html>

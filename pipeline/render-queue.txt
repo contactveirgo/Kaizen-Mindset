@@ -1,0 +1,23 @@
+ku|jp_ku.woff2|Kuchisabishii|43.1|23.75|28.8|kuchisabishii-hq-1080p.mp4|kuchisabishii-38s|kuchisabishii
+se|jp_nk.woff2|Seneca nightly review|48.8|26.6|31.7|seneca-review-hq-1080p.mp4|seneca-review-42s|seneca
+rt|jp_rt.woff2|Radio taiso|54.5|32.6|39.2|radio-taiso-hq-1080p.mp4|radio-taiso-47s|radiotaiso
+ic|jp_ic.woff2|Ichigo ichie|41.65|21.3|26.5|ichigo-ichie-hq-1080p.mp4|ichigo-ichie-36s|ichigoichie
+mm|jp_nk.woff2|Marshmallow myth|56.05|30.8|38.5|marshmallow-myth-hq-1080p.mp4|marshmallow-myth-49s|marshmallow
+hp|jp_nk.woff2|Happiness U-curve|51.27|34.9|39.5|happiness-u-curve-hq-1080p.mp4|happiness-u-curve-45s|happinesscurve
+sy|jp_sy.woff2|Shinrin-yoku|55.31|33.6|37.0|shinrin-yoku-hq-1080p.mp4|shinrin-yoku-48s|shinrinyoku
+dd|jp_nk.woff2|Dopamine detox myth|56.08|18.0|22.2|dopamine-detox-hq-1080p.mp4|dopamine-detox-49s|dopaminedetox
+hw|jp_nk.woff2|Hemingway rule|48.14|16.6|22.7|hemingway-rule-hq-1080p.mp4|hemingway-rule-42s|hemingway
+hg|jp_hg.woff2|Hagakure|47.91|30.84|34.7|hagakure-hq-1080p.mp4|hagakure-42s|hagakure
+fv|jp_nk.woff2|Franklin virtues|47.08|28.76|34.2|franklin-virtues-hq-1080p.mp4|franklin-virtues-41s|franklinvirtues
+fq|jp_nk.woff2|Franklin two questions|41.93|17.37|21.35|franklin-questions-hq-1080p.mp4|franklin-questions-36s|franklinquestions
+td|jp_nk.woff2|21-day habit myth|50.17|39.91|41.9|habit-21-days-myth-hq-1080p.mp4|habit-21-days-myth-44s|habit21days
+sh|jp_sh.woff2|Shu-ha-ri|44.32|24.14|29.63|shu-ha-ri-hq-1080p.mp4|shu-ha-ri-39s|shuhari
+yl|jp_nk.woff2|Yale goals myth|46.88|29.28|33.75|yale-goals-myth-hq-1080p.mp4|yale-goals-myth-41s|yalegoals
+fw|jp_nk.woff2|Five whys|53.67|29.13|32.47|five-whys-hq-1080p.mp4|five-whys-47s|fivewhys
+ik|jp_ik.woff2|Ikigai chart myth|51.35|29.03|34.12|ikigai-myth-hq-1080p.mp4|ikigai-myth-45s|ikigai
+bn|jp_nk.woff2|Benedict bells|46.04|27.75|31.87|benedict-bells-hq-1080p.mp4|benedict-bells-40s|benedict
+mu|jp_mu.woff2|Musashi Dokkodo|48.18|28.57|33.75|musashi-dokkodo-hq-1080p.mp4|musashi-dokkodo-42s|musashi
+nw|jp_nw.woff2|Nemawashi|38.58|21.62|26.7|nemawashi-hq-1080p.mp4|nemawashi-34s|nemawashi
+mc|jp_nk.woff2|Midlife crisis|49.69|29.79|39.8|midlife-crisis-hq-1080p.mp4|midlife-crisis-43s|midlifecrisis
+tk|jp_tk.woff2|Takuan unfettered mind|42.2|19.23|27.54|takuan-unfettered-mind-hq-1080p.mp4|takuan-unfettered-mind-37s|takuan
+gm|jp_gm.woff2|Gaman|48.26|24.1|28.06|gaman-hq-1080p.mp4|gaman-42s|gaman

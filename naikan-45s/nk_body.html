@@ -1,0 +1,151 @@
+@font-face{font-family:"KJ";font-weight:900;src:url(data:font/woff2;base64,__JP__) format("woff2")}
+.kh{position:absolute;font-family:"KJ",serif;font-weight:900;opacity:0;white-space:nowrap;line-height:1;text-align:center}
+#badge{position:absolute;left:50%;top:120px;transform:translateX(-50%);padding:14px 34px 10px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:46px;letter-spacing:.05em;white-space:nowrap;opacity:0;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+#badge b{font-weight:400;color:var(--red)}
+.plat{border-top-color:var(--gold);box-shadow:0 -24px 60px rgba(255,194,61,.28)}
+.stamp{position:absolute;opacity:0;padding:10px 34px 4px;border:12px solid var(--red);border-radius:20px;color:var(--red);font-size:110px;letter-spacing:.06em;white-space:nowrap;background:rgba(14,16,22,.55)}
+.pp{position:absolute;opacity:0}
+.lbl{position:absolute;opacity:0;font-size:56px;color:var(--paper);white-space:nowrap}
+.big{position:absolute;opacity:0;text-align:center;white-space:nowrap;line-height:1}
+.pc{position:absolute;opacity:0;width:230px;height:290px;border-radius:22px;background:#F6F1E7;box-shadow:0 12px 0 rgba(0,0,0,.35);text-align:center;font-size:46px;color:#14161E}
+.qc{position:absolute;opacity:0;width:250px;height:390px;border-radius:24px;background:#F6F1E7;box-shadow:0 12px 0 rgba(0,0,0,.35);text-align:center;color:#14161E}
+.qc .n{font-size:110px;line-height:1;margin-top:20px;color:#B71E16}
+.qc svg{width:150px;height:150px;margin-top:10px}
+.ic{position:absolute;opacity:0;width:200px;height:200px}
+.hs{position:absolute;opacity:0;width:70px;height:60px}
+</style>
+</head>
+<body>
+<svg id="filters" style="position:fixed;width:0;height:0"><defs></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="xx" viewBox="0 0 200 200"><path d="M20 20 L180 180 M180 20 L20 180" stroke="#FF3B30" stroke-width="30" stroke-linecap="round"/></symbol>
+  <symbol id="guy" viewBox="0 0 90 170"><circle cx="45" cy="28" r="24" fill="currentColor"/><path d="M45 55 V115 M45 70 L15 100 M45 70 L75 95 M45 115 L22 165 M45 115 L70 165" stroke="currentColor" stroke-width="14" stroke-linecap="round"/></symbol>
+  <symbol id="sit" viewBox="0 0 200 200"><circle cx="100" cy="40" r="30" fill="currentColor"/><path d="M60 80 H140 L150 150 H50Z" fill="currentColor"/><path d="M20 170 C60 140 140 140 180 170 C140 195 60 195 20 170Z" fill="currentColor"/></symbol>
+  <symbol id="hut" viewBox="0 0 70 60"><path d="M5 28 L35 4 L65 28Z" fill="#B71E16"/><rect x="12" y="28" width="46" height="32" fill="#F6F1E7"/><rect x="29" y="40" width="12" height="20" fill="#5B4A2E"/></symbol>
+</defs></svg>
+
+<div id="stage">
+  <div id="world">
+    <div id="bgfx"><div class="grid"></div></div>
+
+    <!-- S1 hook: Christmas dinner + 3 questions -->
+    <div class="blob" data-s="1" data-x="140" data-y="170" style="width:800px;height:800px;background:radial-gradient(circle,#2F8F5B 0,#1B5E3A 75%)"></div>
+    <div class="obj" id="tb1" data-s="1" data-x="190" data-y="620" style="width:700px;height:300px"><svg viewBox="0 0 700 300"><ellipse cx="350" cy="150" rx="340" ry="120" fill="#B71E16"/><ellipse cx="350" cy="140" rx="320" ry="105" fill="#D63A2E"/><ellipse cx="180" cy="140" rx="70" ry="34" fill="#F6F1E7"/><ellipse cx="520" cy="140" rx="70" ry="34" fill="#F6F1E7"/><ellipse cx="350" cy="130" rx="95" ry="48" fill="#C98B4B"/><ellipse cx="350" cy="118" rx="70" ry="30" fill="#E0A866"/><rect x="255" y="40" width="16" height="70" fill="#F6F1E7"/><path d="M263 20 C255 32 255 40 263 42 C271 40 271 32 263 20Z" fill="#FFC23D"/><rect x="430" y="40" width="16" height="70" fill="#F6F1E7"/><path d="M438 20 C430 32 430 40 438 42 C446 40 446 32 438 20Z" fill="#FFC23D"/></svg></div>
+    <div class="big" id="q1" data-s="1" data-x="290" data-y="250" style="width:500px;font-size:300px;color:var(--gold)">3?</div>
+
+    <!-- S2 内観 -->
+    <div class="blob" data-s="2" data-x="140" data-y="170" style="width:800px;height:800px;background:#F1E8D6"></div>
+    <div class="kh" id="kj2" data-s="2" data-x="140" data-y="360" style="width:800px;font-size:260px;color:#B71E16">内観</div>
+    <div class="big" id="pr2" data-s="2" data-x="140" data-y="700" style="width:800px;font-size:64px;color:#8A6A3A;letter-spacing:.1em">NYE · KAHN</div>
+
+    <!-- S3 Yoshimoto 1940s -->
+    <div class="blob" data-s="3" data-x="90" data-y="150" style="width:900px;height:900px;background:#3A2A1F"></div>
+    <div class="big" id="y3" data-s="3" data-x="140" data-y="260" style="width:800px;font-size:150px;color:var(--gold)">1940s</div>
+    <div class="obj" id="bm3" data-s="3" data-x="230" data-y="460" style="width:260px;height:440px"><svg viewBox="0 0 260 440"><circle cx="130" cy="70" r="56" fill="#F1C9A0"/><path d="M74 60 C80 10 180 10 186 60 C160 36 100 36 74 60Z" fill="#2A2A30"/><path d="M40 440 V200 C40 140 220 140 220 200 V440Z" fill="#2A3A5A"/><path d="M110 150 L130 260 L150 150Z" fill="#F6F1E7"/><path d="M124 170 L130 240 L136 170Z" fill="#B71E16"/><rect x="170" y="330" width="80" height="60" rx="8" fill="#5B4A2E"/></svg></div>
+    <div class="obj" id="mk3" data-s="3" data-x="590" data-y="460" style="width:260px;height:440px"><svg viewBox="0 0 260 440"><circle cx="130" cy="70" r="56" fill="#F1C9A0"/><path d="M40 440 V200 C40 140 220 140 220 200 V440Z" fill="#E39B00"/><path d="M40 200 C100 160 200 260 220 440 H170 C150 300 100 220 40 230Z" fill="#B76E00"/><g fill="#5B4A2E"><circle cx="100" cy="190" r="9"/><circle cx="115" cy="205" r="9"/><circle cx="130" cy="210" r="9"/><circle cx="145" cy="205" r="9"/><circle cx="160" cy="190" r="9"/></g></svg></div>
+    <div class="big" id="am3" data-s="3" data-x="490" data-y="620" style="width:100px;font-size:120px;color:var(--paper)">+</div>
+
+    <!-- S4 the old version: dark, no food/water/sleep -->
+    <div class="blob" data-s="4" data-x="90" data-y="150" style="width:900px;height:900px;background:#0B0C10;box-shadow:inset 0 0 120px rgba(255,255,255,.08)"></div>
+    <div class="pp" id="sit4" data-s="4" data-x="410" data-y="250" style="width:260px;height:260px;color:#5B6684"><svg viewBox="0 0 200 200"><use href="#sit"/></svg></div>
+    <div class="ic ic4" data-s="4" data-x="130" data-y="600"><svg viewBox="0 0 200 200"><path d="M20 90 H180 C180 150 140 180 100 180 C60 180 20 150 20 90Z" fill="#F6F1E7"/><path d="M60 80 C60 50 80 40 90 30 M110 80 C110 50 130 40 140 30" stroke="#8A93A8" stroke-width="8" fill="none"/></svg><svg viewBox="0 0 200 200" class="xx" style="position:absolute;left:0;top:0;width:200px;height:200px;opacity:0"><use href="#xx"/></svg></div>
+    <div class="ic ic4" data-s="4" data-x="440" data-y="600"><svg viewBox="0 0 200 200"><path d="M60 30 H140 L130 180 H70Z" fill="#4D7CFE"/><path d="M66 80 H134" stroke="#F6F1E7" stroke-width="8"/></svg><svg viewBox="0 0 200 200" class="xx" style="position:absolute;left:0;top:0;width:200px;height:200px;opacity:0"><use href="#xx"/></svg></div>
+    <div class="ic ic4" data-s="4" data-x="750" data-y="600"><svg viewBox="0 0 200 200"><rect x="10" y="100" width="180" height="50" rx="10" fill="#F6F1E7"/><rect x="10" y="70" width="60" height="40" rx="10" fill="#8A93A8"/><path d="M10 150 V180 M190 150 V180" stroke="#F6F1E7" stroke-width="14"/><text x="140" y="70" font-family="Anton" font-size="50" fill="#8A93A8">Z</text></svg><svg viewBox="0 0 200 200" class="xx" style="position:absolute;left:0;top:0;width:200px;height:200px;opacity:0"><use href="#xx"/></svg></div>
+    <div class="big" id="d4" data-s="4" data-x="140" data-y="520" style="width:800px;font-size:64px;color:#5B6684">DAY 1 · DAY 2 · DAY 3</div>
+
+    <!-- S5 kept reflection, dropped suffering -->
+    <div class="blob" data-s="5" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#FFD56B 0,#E39B00 75%)"></div>
+    <div class="pp" id="sit5" data-s="5" data-x="390" data-y="380" style="width:300px;height:300px;color:#14161E"><svg viewBox="0 0 200 200"><use href="#sit"/></svg></div>
+    <div class="obj" id="rf5" data-s="5" data-x="160" data-y="740" style="width:330px;height:110px;border-radius:55px;background:#2EC4B6;color:#14161E;font-size:50px;text-align:center;line-height:116px">REFLECTION ✓</div>
+    <div class="obj" id="sf5" data-s="5" data-x="570" data-y="740" style="width:330px;height:110px;border-radius:55px;background:#14161E;color:#FF3B30;font-size:50px;text-align:center;line-height:116px">SUFFERING</div>
+
+    <!-- S6 pick one person -->
+    <div class="blob" data-s="6" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div class="pc pc6" data-s="6" data-x="130" data-y="420"><svg viewBox="0 0 90 170" style="width:100px;height:190px;margin-top:20px;color:#FF8FAB"><use href="#guy"/></svg><div>MOM</div></div>
+    <div class="pc pc6" data-s="6" data-x="425" data-y="420"><svg viewBox="0 0 90 170" style="width:100px;height:190px;margin-top:20px;color:#4D7CFE"><use href="#guy"/></svg><div>BROTHER</div></div>
+    <div class="pc pc6" data-s="6" data-x="720" data-y="420"><svg viewBox="0 0 90 170" style="width:100px;height:190px;margin-top:20px;color:#2EC4B6"><use href="#guy"/></svg><div>SPOUSE</div></div>
+
+    <!-- S7 the 3 questions -->
+    <div class="blob" data-s="7" data-x="90" data-y="150" style="width:900px;height:900px;background:#141B33"></div>
+    <div class="qc q7" data-s="7" data-x="115" data-y="420"><div class="n">1</div><svg viewBox="0 0 150 150"><rect x="20" y="60" width="110" height="80" rx="8" fill="#FF3B30"/><rect x="12" y="44" width="126" height="26" rx="6" fill="#D63A2E"/><path d="M75 44 V140" stroke="#FFC23D" stroke-width="14"/><path d="M75 44 C50 10 30 30 75 44 C120 30 100 10 75 44Z" fill="#FFC23D"/></svg><div style="font-size:42px">RECEIVE</div></div>
+    <div class="qc q7" data-s="7" data-x="415" data-y="420"><div class="n">2</div><svg viewBox="0 0 150 150"><path d="M75 135 C20 95 10 60 30 40 C50 20 70 30 75 50 C80 30 100 20 120 40 C140 60 130 95 75 135Z" fill="#FF8FAB"/></svg><div style="font-size:42px">GIVE BACK</div></div>
+    <div class="qc q7" data-s="7" data-x="715" data-y="420"><div class="n">3</div><svg viewBox="0 0 150 150"><path d="M90 10 L40 85 H75 L55 140 L115 60 H80Z" fill="#FFC23D"/></svg><div style="font-size:42px">TROUBLE</div></div>
+
+    <!-- S8 the missing question -->
+    <div class="blob" data-s="8" data-x="90" data-y="150" style="width:900px;height:900px;background:#2A2235"></div>
+    <div class="obj" id="q8" data-s="8" data-x="190" data-y="380" style="width:700px;height:330px;border-radius:24px;background:#F6F1E7;box-shadow:0 12px 0 rgba(0,0,0,.35);color:#14161E;text-align:center"><div style="font-size:90px;color:#8A93A8;margin-top:30px;line-height:1">4?</div><div style="font-size:64px;margin-top:30px;line-height:1.1">WHAT DID THEY<br>DO TO ME?</div></div>
+    <div class="stamp" id="sk8" data-s="8" data-x="300" data-y="760" style="transform:rotate(-8deg)">SKIPPED</div>
+
+    <!-- S9 30 centers, prisons -->
+    <div class="blob" data-s="9" data-x="90" data-y="150" style="width:900px;height:900px;background:#1F3A2E"></div>
+    <div class="big" id="n9" data-s="9" data-x="140" data-y="250" style="width:800px;font-size:150px;color:var(--gold)">~0</div>
+    <div id="hg9" data-s="9" data-x="215" data-y="440" style="position:absolute;width:650px;height:300px"></div>
+    <div class="obj" id="pr9" data-s="9" data-x="340" data-y="420" style="width:400px;height:420px"><svg viewBox="0 0 400 420"><rect x="0" y="0" width="400" height="420" rx="20" fill="#3A3F4E"/><rect x="0" y="0" width="400" height="40" fill="#5B6684"/><rect x="0" y="380" width="400" height="40" fill="#5B6684"/><g fill="#14161E"><rect x="50" y="40" width="22" height="340"/><rect x="130" y="40" width="22" height="340"/><rect x="210" y="40" width="22" height="340"/><rect x="290" y="40" width="22" height="340"/></g></svg></div>
+
+    <!-- S10 try it tonight -->
+    <div class="blob" data-s="10" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#2F8F5B 0,#1B5E3A 75%)"></div>
+    <div class="obj" id="tm10" data-s="10" data-x="370" data-y="270" style="width:340px;height:340px"><svg viewBox="0 0 340 340"><circle cx="170" cy="180" r="150" fill="#F6F1E7" stroke="#14161E" stroke-width="16"/><rect x="140" y="0" width="60" height="30" rx="8" fill="#14161E"/><path id="sw10" d="M170 180 V60" stroke="#FF3B30" stroke-width="14" stroke-linecap="round"/><circle cx="170" cy="180" r="12" fill="#14161E"/></svg></div>
+    <div class="big" id="tt10" data-s="10" data-x="290" data-y="640" style="width:500px;font-size:110px;color:var(--paper)">10:00</div>
+    <div class="pp" id="p10" data-s="10" data-x="470" data-y="770" style="width:120px;height:226px;color:#FF8FAB"><svg viewBox="0 0 90 170"><use href="#guy"/></svg></div>
+
+    <!-- S11 CTA -->
+    <div class="blob" id="sun" data-s="11" data-x="40" data-y="80" style="width:1000px;height:1000px;background:radial-gradient(circle,#FFD56B 0,#FFC23D 55%,#E39B00 100%);box-shadow:0 0 220px 60px rgba(255,194,61,.45)"></div>
+    <div class="obj" id="logo11" data-s="11" data-x="240" data-y="230" style="width:600px;height:600px"><svg viewBox="0 0 600 600"><path d="M60 540 H200 V420 H330 V300 H460 V180 H560 V560 H60Z" fill="#0E1016"/><path d="M120 400 L470 70" stroke="#FF3B30" stroke-width="44" stroke-linecap="round"/><path d="M360 60 H490 V190" stroke="#FF3B30" stroke-width="44" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+
+  <div id="hud">
+    <div id="hudShade"></div>
+    <div id="badge">OLD METHODS THAT STILL WORK <b>#5</b></div>
+    <div class="cap sm" id="c1a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">BEFORE CHRISTMAS DINNER</div>
+    <div class="cap sm" id="c1b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">ASK THESE <span class="hl g"><i></i>3 QUESTIONS</span></div>
+    <div class="cap sm" id="c2a" style="left:50px;top:1180px">IT'S CALLED <span class="hl g"><i></i>NAIKAN</span></div>
+    <div class="cap sm" id="c2b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">IT MEANS <span class="hl t"><i></i>LOOKING INSIDE</span></div>
+    <div class="cap sm" id="c3a" style="left:50px;top:1180px">IN THE <span class="hl g"><i></i>1940s</span></div>
+    <div class="cap sm" id="c3b" style="left:50px;top:1320px;font-size:74px;white-space:nowrap">A BUSINESSMAN &amp; BUDDHIST CLERIC</div>
+    <div class="cap sm" id="c3c" style="left:50px;top:1180px"><span class="hl t"><i></i>ISHIN YOSHIMOTO</span></div>
+    <div class="cap sm" id="c3d" style="left:50px;top:1320px;font-size:92px;white-space:nowrap">BUILT IT FROM A HARSHER ONE</div>
+    <div class="cap sm" id="c4a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">ALONE IN THE DARK</div>
+    <div class="cap sm" id="c4b" style="left:50px;top:1320px">FOR <span class="hl"><i></i>DAYS</span></div>
+    <div class="cap sm" id="c4c" style="left:50px;top:1180px;font-size:84px;white-space:nowrap">NO FOOD. NO WATER. NO SLEEP.</div>
+    <div class="cap sm" id="c5a" style="left:50px;top:1180px">KEPT THE <span class="hl t"><i></i>REFLECTION</span></div>
+    <div class="cap sm" id="c5b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">DROPPED THE <span class="hl"><i></i>SUFFERING</span></div>
+    <div class="cap sm" id="c6a" style="left:50px;top:1180px">PICK <span class="hl g"><i></i>ONE PERSON</span></div>
+    <div class="cap sm" id="c6b" style="left:50px;top:1320px;font-size:92px;white-space:nowrap">MOM. BROTHER. SPOUSE.</div>
+    <div class="cap" id="c6c" style="left:50px;top:1250px">THEN <span class="hl g"><i></i>ASK</span></div>
+    <div class="cap sm" id="c7a" style="left:50px;top:1180px;font-size:88px;white-space:nowrap">1. WHAT DID I <span class="hl g"><i></i>RECEIVE?</span></div>
+    <div class="cap sm" id="c7b" style="left:50px;top:1320px;font-size:88px;white-space:nowrap">2. WHAT DID I <span class="hl t"><i></i>GIVE BACK?</span></div>
+    <div class="cap sm" id="c7c" style="left:50px;top:1180px;font-size:88px;white-space:nowrap">3. WHAT <span class="hl"><i></i>TROUBLE</span> DID I CAUSE?</div>
+    <div class="cap sm" id="c8a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">NOTICE WHAT'S <span class="hl"><i></i>MISSING</span></div>
+    <div class="cap sm" id="c8b" style="left:50px;top:1320px;font-size:88px;white-space:nowrap">WHAT <span class="hl g"><i></i>THEY</span> DID TO YOU</div>
+    <div class="cap sm" id="c9a" style="left:50px;top:1180px;font-size:88px;white-space:nowrap">JAPAN: <span class="hl g"><i></i>~30 NAIKAN CENTERS</span></div>
+    <div class="cap sm" id="c9b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">EVEN USED IN <span class="hl"><i></i>PRISONS</span></div>
+    <div class="cap sm" id="c10a" style="left:50px;top:1180px">TRY IT <span class="hl g"><i></i>TONIGHT</span></div>
+    <div class="cap sm" id="c10b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">10 MINUTES. ONE PERSON.</div>
+    <div class="cap sm" id="c10c" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">THEN WALK INTO <span class="hl g"><i></i>DINNER</span></div>
+    <div class="cap sm" id="h1" style="left:50px;top:1240px;font-size:100px;white-space:nowrap">FOLLOW <span class="hl g"><i></i>UPWARD HABITS</span></div>
+    <div class="cap sm" id="h2" style="left:50px;top:1390px;font-size:88px">FOR MORE OLD METHODS THAT STILL WORK</div>
+  </div>
+  <div class="vig"></div>
+  <div id="flash"></div>
+</div>
+<div id="dbg"><button id="dPlay">Play</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+
+<script>__GSAP__</script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1080,H=1920,DUR=51.5;
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+const SFX=[];const sfx=(k,t,g=1)=>SFX.push([k,+t.toFixed(3),g]);
+const NS_=11;
+const S={};for(let n=1;n<=NS_;n++)S[n]=[(n-1)*1180,-(n-1)*760];
+const home_=n=>[S[n][0]+540,S[n][1]+960];
+const L=(n,x,y)=>[S[n][0]+x,S[n][1]+y];
+const LBL=['3 QUESTIONS','NAIKAN','THE ORIGIN','THE OLD WAY','THE UPGRADE','ONE PERSON','THE QUESTIONS','THE MISSING ONE','TODAY','TONIGHT','UPWARD HABITS'];
+(function(){const bg=$('#bgfx');
+  for(let n=1;n<=NS_;n++){const p=document.createElement('div');p.className='plat'+(n===NS_?' last':'');p.style.left=(S[n][0]-50)+'px';p.style.top=(S[n][1]+1560)+'px';
+    p.innerHTML=`<b>${LBL[n-1]}</b>`;bg.appendChild(p);}
+  for(let i=0;i<100;i++){const d=document.createElement('div');d.className='mote';const s=8+((i*7)%14);
+    d.style.cssText=`left:${-600+((i*733)%15000)}px;top:${-9600+((i*457)%12100)}px;width:${s}px;height:${s}px;background:${['#FFC23D','#FF3B30','#2EC4B6','#F6F1E7'][i%4]};transform:rotate(${i*31}deg)`;bg.prepend(d);}
+})();
+$$('[data-s]').forEach(el=>{const [ox,oy]=S[el.dataset.s];el.style.left=(ox+ +el.dataset.x)+'px';el.style.top=(oy+ +el.dataset.y)+'px';});

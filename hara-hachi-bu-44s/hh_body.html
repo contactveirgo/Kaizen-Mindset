@@ -1,0 +1,171 @@
+@font-face{font-family:"KJ";font-weight:900;src:url(data:font/woff2;base64,__JP__) format("woff2")}
+.kh{position:absolute;font-family:"KJ",serif;font-weight:900;opacity:0;white-space:nowrap;line-height:1;text-align:center}
+#badge{position:absolute;left:50%;top:120px;transform:translateX(-50%);padding:14px 34px 10px;border-radius:999px;background:var(--teal);color:var(--ink);font-size:46px;letter-spacing:.05em;white-space:nowrap;opacity:0;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+#badge b{font-weight:400;color:var(--paper)}
+.plat{border-top-color:var(--teal);box-shadow:0 -24px 60px rgba(46,196,182,.28)}
+.stamp{position:absolute;opacity:0;padding:10px 34px 4px;border:12px solid var(--red);border-radius:20px;color:var(--red);font-size:110px;letter-spacing:.06em;white-space:nowrap;background:rgba(14,16,22,.55)}
+.pp{position:absolute;opacity:0}
+.lbl{position:absolute;opacity:0;font-size:56px;color:var(--paper);white-space:nowrap}
+.big{position:absolute;opacity:0;text-align:center;white-space:nowrap;line-height:1}
+.mt{position:absolute;opacity:0;width:760px;height:96px;border-radius:48px;background:#14161E;border:8px solid #F6F1E7;box-sizing:border-box}
+.mt .f{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:40px;background:#2EC4B6;transform-origin:0 50%;transform:scaleX(0)}
+.mt .m{position:absolute;left:80%;top:-34px;width:8px;height:148px;background:var(--gold);border-radius:4px}
+.mt .ml{position:absolute;left:80%;top:-96px;transform:translateX(-50%);font-size:52px;color:var(--gold);white-space:nowrap}
+.cd{position:absolute;opacity:0;width:112px;height:140px;border-radius:14px;background:#F6F1E7;box-shadow:0 8px 0 rgba(0,0,0,.35);text-align:center;color:#14161E}
+.cd b{display:block;height:36px;background:#B71E16;border-radius:14px 14px 0 0;color:#fff;font-weight:400;font-size:26px;line-height:40px}
+.cd i{font-style:normal;font-size:60px;line-height:96px}
+</style>
+</head>
+<body>
+<svg id="filters" style="position:fixed;width:0;height:0"><defs></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="xx" viewBox="0 0 200 200"><path d="M20 20 L180 180 M180 20 L20 180" stroke="#FF3B30" stroke-width="30" stroke-linecap="round"/></symbol>
+  <symbol id="bowl" viewBox="0 0 300 220"><path d="M20 90 H280 C280 170 220 210 150 210 C80 210 20 170 20 90Z" fill="#B71E16"/><ellipse cx="150" cy="90" rx="130" ry="26" fill="#F6F1E7"/><path d="M60 80 C90 40 210 40 240 80Z" fill="#F6F1E7"/><path d="M190 10 L120 90 M230 20 L150 95" stroke="#C98B4B" stroke-width="10" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<div id="stage">
+  <div id="world">
+    <div id="bgfx"><div class="grid"></div></div>
+
+    <!-- S1 hook: bowl + 3 words -->
+    <div class="blob" data-s="1" data-x="140" data-y="170" style="width:800px;height:800px;background:radial-gradient(circle,#2EC4B6 0,#178F84 72%)"></div>
+    <div class="obj" id="bw1" data-s="1" data-x="320" data-y="560" style="width:440px;height:323px"><svg viewBox="0 0 300 220"><use href="#bowl"/></svg></div>
+    <div class="big" id="w1" data-s="1" data-x="140" data-y="300" style="width:800px;font-size:150px;color:var(--paper)">3 WORDS</div>
+
+    <!-- S2 Christmas plate overload -->
+    <div class="blob" data-s="2" data-x="140" data-y="170" style="width:800px;height:800px;background:radial-gradient(circle,#D63A2E 0,#8C1515 75%)"></div>
+    <div class="obj" id="pl2" data-s="2" data-x="240" data-y="640" style="width:600px;height:200px"><svg viewBox="0 0 600 200"><ellipse cx="300" cy="110" rx="290" ry="80" fill="#F6F1E7"/><ellipse cx="300" cy="100" rx="230" ry="56" fill="#E9DCC0"/></svg></div>
+    <div class="pp fd2" data-s="2" data-x="330" data-y="560" style="width:240px;height:140px;border-radius:120px 120px 40px 40px;background:#C98B4B"></div>
+    <div class="pp fd2" data-s="2" data-x="520" data-y="580" style="width:180px;height:110px;border-radius:30px;background:#F1E5C8;border-top:30px solid #E0A866;box-sizing:border-box"></div>
+    <div class="pp fd2" data-s="2" data-x="420" data-y="470" style="width:200px;height:120px;border-radius:100px 100px 30px 30px;background:#F6F1E7"></div>
+    <div class="pp fd2" data-s="2" data-x="470" data-y="380" style="width:120px;height:110px;border-radius:60px 60px 20px 20px;background:#2F8F5B"></div>
+    <div class="pp fd2" data-s="2" data-x="300" data-y="430" style="width:130px;height:100px;border-radius:20px;background:#8A3A2E"></div>
+
+    <!-- S3 腹八分 + 80% meter -->
+    <div class="blob" data-s="3" data-x="90" data-y="150" style="width:900px;height:900px;background:#F1E8D6"></div>
+    <div class="kh" id="kj3" data-s="3" data-x="140" data-y="270" style="width:800px;font-size:210px;color:#B71E16">腹八分</div>
+    <div class="big" id="pr3" data-s="3" data-x="140" data-y="520" style="width:800px;font-size:60px;color:#8A6A3A;letter-spacing:.08em">HARA · HACHI · BU</div>
+    <div class="mt" id="g3" data-s="3" data-x="160" data-y="800"><div class="f"></div><div class="m"></div><div class="ml">80%</div></div>
+
+    <!-- S4 Confucian teaching, Okinawan elder -->
+    <div class="blob" data-s="4" data-x="90" data-y="150" style="width:900px;height:900px;background:#3A2A1F"></div>
+    <div class="obj" id="sc4" data-s="4" data-x="150" data-y="330" style="width:360px;height:520px"><svg viewBox="0 0 360 520"><rect x="40" y="30" width="280" height="460" fill="#F1E5C8"/><rect x="10" y="0" width="340" height="40" rx="20" fill="#8A6A3A"/><rect x="10" y="480" width="340" height="40" rx="20" fill="#8A6A3A"/><path d="M110 90 V420 M180 90 V380 M250 90 V420" stroke="#2A2A30" stroke-width="14" stroke-dasharray="40 22" stroke-linecap="round"/></svg></div>
+    <div class="obj" id="el4" data-s="4" data-x="590" data-y="380" style="width:280px;height:480px"><svg viewBox="0 0 280 480"><circle cx="130" cy="34" r="30" fill="#E6E6E6"/><circle cx="130" cy="100" r="62" fill="#E8C49A"/><path d="M70 90 C70 40 190 40 190 90 C170 60 90 60 70 90Z" fill="#E6E6E6"/><path d="M100 108 Q108 102 116 108 M144 108 Q152 102 160 108" stroke="#14161E" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M110 132 Q130 146 150 132" stroke="#14161E" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M50 480 V240 C50 180 210 180 210 240 V480Z" fill="#2E6FB8"/><path d="M80 200 L130 300 L180 200" stroke="#F6F1E7" stroke-width="12" fill="none"/><path d="M240 230 V480" stroke="#8A6A3A" stroke-width="14" stroke-linecap="round"/><path d="M210 230 C210 210 240 210 240 230" stroke="#8A6A3A" stroke-width="14" fill="none" stroke-linecap="round"/></svg></div>
+
+    <!-- S5 calories -->
+    <div class="blob" data-s="5" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div class="obj" id="fl5" data-s="5" data-x="430" data-y="300" style="width:220px;height:280px"><svg viewBox="0 0 220 280"><path d="M110 10 C150 70 200 110 200 180 C200 240 160 275 110 275 C60 275 20 240 20 180 C20 130 60 110 70 60 C90 90 100 100 110 10Z" fill="#FF7A1A"/><path d="M110 120 C130 160 160 180 160 215 C160 245 140 262 110 262 C80 262 60 245 60 215 C60 190 80 175 110 120Z" fill="#FFC23D"/></svg></div>
+    <div class="big" id="n5" data-s="5" data-x="140" data-y="640" style="width:800px;font-size:140px;color:var(--gold)">0</div>
+    <div class="lbl" id="k5" data-s="5" data-x="140" data-y="800" style="width:800px;text-align:center">CALORIES A DAY</div>
+
+    <!-- S6 BMI bars -->
+    <div class="blob" data-s="6" data-x="90" data-y="150" style="width:900px;height:900px;background:#141B33"></div>
+    <div class="pp" id="ba6" data-s="6" data-x="250" data-y="470" style="width:220px;height:370px;transform-origin:50% 100%;background:#2EC4B6;border-radius:16px 16px 0 0"></div>
+    <div class="pp" id="bb6" data-s="6" data-x="610" data-y="320" style="width:220px;height:520px;transform-origin:50% 100%;background:#FF3B30;border-radius:16px 16px 0 0"></div>
+    <div class="big" id="va6" data-s="6" data-x="210" data-y="370" style="width:300px;font-size:90px;color:#2EC4B6">18–22</div>
+    <div class="big" id="vb6" data-s="6" data-x="570" data-y="230" style="width:300px;font-size:90px;color:#FF3B30">~26</div>
+    <div class="lbl" id="la6" data-s="6" data-x="210" data-y="860" style="width:300px;text-align:center;font-size:46px">OKINAWA</div>
+    <div class="lbl" id="lb6" data-s="6" data-x="570" data-y="860" style="width:300px;text-align:center;font-size:46px">USA 60+</div>
+
+    <!-- S7 signal lag -->
+    <div class="blob" data-s="7" data-x="90" data-y="150" style="width:900px;height:900px;background:#2A2235"></div>
+    <div class="obj" id="fk7" data-s="7" data-x="170" data-y="330" style="width:160px;height:420px"><svg viewBox="0 0 160 420"><path d="M30 10 V120 M60 10 V120 M100 10 V120 M130 10 V120" stroke="#C9CED9" stroke-width="14" stroke-linecap="round"/><path d="M24 110 C24 170 136 170 136 110" stroke="#C9CED9" stroke-width="14" fill="none"/><rect x="66" y="160" width="28" height="250" rx="14" fill="#C9CED9"/></svg></div>
+    <div class="obj" id="st7" data-s="7" data-x="640" data-y="380" style="width:300px;height:320px"><svg viewBox="0 0 300 320"><path d="M120 20 C120 70 60 80 60 160 C60 260 140 300 210 280 C280 260 290 170 240 140 C200 116 170 140 160 100 C150 60 170 40 170 20Z" fill="#FF8FAB"/></svg></div>
+    <div class="pp" id="sb7" data-s="7" data-x="360" data-y="560" style="width:260px;height:40px;border-radius:20px;background:#14161E;border:5px solid #F6F1E7;box-sizing:border-box;overflow:hidden"><div id="sf7" style="width:100%;height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(0)"></div></div>
+    <div class="lbl" id="sl7" data-s="7" data-x="360" data-y="480" style="font-size:44px;width:260px;text-align:center">"I'M FULL"...</div>
+
+    <!-- S8 overshoot -->
+    <div class="blob" data-s="8" data-x="90" data-y="150" style="width:900px;height:900px;background:#3A1F1F"></div>
+    <div class="mt" id="g8" data-s="8" data-x="160" data-y="560"><div class="f" style="background:#2EC4B6"></div><div class="m"></div><div class="ml">80%</div></div>
+    <div class="big" id="n8" data-s="8" data-x="140" data-y="300" style="width:800px;font-size:150px;color:var(--paper)">0%</div>
+    <div class="stamp" id="os8" data-s="8" data-x="260" data-y="720" style="transform:rotate(-8deg)">OVERSHOT</div>
+
+    <!-- S9 7 days Christmas week -->
+    <div class="blob" data-s="9" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#2EC4B6 0,#178F84 72%)"></div>
+    <div class="cd d9" data-s="9" data-x="135" data-y="480"><b>DEC</b><i>21</i></div>
+    <div class="cd d9" data-s="9" data-x="255" data-y="480"><b>DEC</b><i>22</i></div>
+    <div class="cd d9" data-s="9" data-x="375" data-y="480"><b>DEC</b><i>23</i></div>
+    <div class="cd d9" data-s="9" data-x="495" data-y="480"><b>DEC</b><i>24</i></div>
+    <div class="cd d9" data-s="9" data-x="615" data-y="480" style="box-shadow:0 0 50px rgba(255,194,61,.9),0 8px 0 rgba(0,0,0,.35)"><b>DEC</b><i>25</i></div>
+    <div class="cd d9" data-s="9" data-x="735" data-y="480"><b>DEC</b><i>26</i></div>
+    <div class="cd d9" data-s="9" data-x="855" data-y="480"><b>DEC</b><i>27</i></div>
+    <div class="big" id="t9" data-s="9" data-x="140" data-y="290" style="width:800px;font-size:130px;color:#14161E">7 DAYS</div>
+
+    <!-- S10 stop at 80 -->
+    <div class="blob" data-s="10" data-x="90" data-y="150" style="width:900px;height:900px;background:#1F3A2E"></div>
+    <div class="obj" id="bw10" data-s="10" data-x="380" data-y="270" style="width:320px;height:235px"><svg viewBox="0 0 300 220"><use href="#bowl"/></svg></div>
+    <div class="mt" id="g10" data-s="10" data-x="160" data-y="700"><div class="f"></div><div class="m"></div><div class="ml">STOP</div></div>
+    <div class="big" id="ck10" data-s="10" data-x="600" data-y="560" style="width:120px;font-size:110px;color:var(--gold)">✓</div>
+
+    <!-- S11 push plate, wait 10 -->
+    <div class="blob" data-s="11" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div class="obj" id="pl11" data-s="11" data-x="330" data-y="620" style="width:360px;height:130px"><svg viewBox="0 0 600 200"><ellipse cx="300" cy="110" rx="290" ry="80" fill="#F6F1E7"/><ellipse cx="300" cy="100" rx="230" ry="56" fill="#E9DCC0"/><ellipse cx="260" cy="90" rx="90" ry="34" fill="#C98B4B"/></svg></div>
+    <div class="obj" id="tm11" data-s="11" data-x="600" data-y="300" style="width:280px;height:280px"><svg viewBox="0 0 340 340"><circle cx="170" cy="180" r="150" fill="#F6F1E7" stroke="#14161E" stroke-width="16"/><rect x="140" y="0" width="60" height="30" rx="8" fill="#14161E"/><path id="sw11" d="M170 180 V60" stroke="#FF3B30" stroke-width="14" stroke-linecap="round"/><circle cx="170" cy="180" r="12" fill="#14161E"/></svg></div>
+    <div class="big" id="tt11" data-s="11" data-x="590" data-y="600" style="width:300px;font-size:90px;color:var(--paper)">10 MIN</div>
+
+    <!-- S12 comment -->
+    <div class="blob" data-s="12" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#FFC23D 0,#E39B00 75%)"></div>
+    <div class="obj" id="bu12" data-s="12" data-x="240" data-y="380" style="width:600px;height:380px"><svg viewBox="0 0 600 380"><path d="M40 20 H560 C580 20 590 30 590 50 V260 C590 280 580 290 560 290 H200 L110 370 L130 290 H40 C20 290 10 280 10 260 V50 C10 30 20 20 40 20Z" fill="#14161E"/><text x="300" y="200" text-anchor="middle" font-family="Anton" font-size="130" fill="#2EC4B6">I'M IN</text></svg></div>
+
+    <!-- S13 CTA -->
+    <div class="blob" id="sun" data-s="13" data-x="40" data-y="80" style="width:1000px;height:1000px;background:radial-gradient(circle,#FFD56B 0,#FFC23D 55%,#E39B00 100%);box-shadow:0 0 220px 60px rgba(255,194,61,.45)"></div>
+    <div class="obj" id="logo13" data-s="13" data-x="240" data-y="230" style="width:600px;height:600px"><svg viewBox="0 0 600 600"><path d="M60 540 H200 V420 H330 V300 H460 V180 H560 V560 H60Z" fill="#0E1016"/><path d="M120 400 L470 70" stroke="#FF3B30" stroke-width="44" stroke-linecap="round"/><path d="M360 60 H490 V190" stroke="#FF3B30" stroke-width="44" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+
+  <div id="hud">
+    <div id="hudShade"></div>
+    <div id="badge">7-DAY EXPERIMENT <b>#2</b></div>
+    <div class="cap sm" id="c1a" style="left:50px;top:1180px">OKINAWANS HAVE A</div>
+    <div class="cap sm" id="c1b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap"><span class="hl g"><i></i>3-WORD RULE</span> AT DINNER</div>
+    <div class="cap sm" id="c2a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">TRY IT <span class="hl"><i></i>THIS CHRISTMAS</span></div>
+    <div class="cap sm" id="c2b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">WATCH WHAT HAPPENS</div>
+    <div class="cap sm" id="c3a" style="left:50px;top:1180px"><span class="hl g"><i></i>HARA HACHI BU</span></div>
+    <div class="cap sm" id="c3b" style="left:50px;top:1320px">EAT TO <span class="hl t"><i></i>80% FULL</span></div>
+    <div class="cap sm" id="c4a" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">AN OLD <span class="hl g"><i></i>CONFUCIAN</span> TEACHING</div>
+    <div class="cap sm" id="c4b" style="left:50px;top:1320px;font-size:88px;white-space:nowrap">OKINAWA'S ELDERS <span class="hl t"><i></i>LIVE BY IT</span></div>
+    <div class="cap sm" id="c5a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">TRADITIONALLY, THEY ATE</div>
+    <div class="cap sm" id="c5b" style="left:50px;top:1320px;font-size:92px;white-space:nowrap">ABOUT <span class="hl g"><i></i>1,800–1,900</span> CALORIES</div>
+    <div class="cap sm" id="c6a" style="left:50px;top:1180px">THEIR TYPICAL <span class="hl g"><i></i>BMI?</span></div>
+    <div class="cap sm" id="c6b" style="left:50px;top:1320px">AROUND <span class="hl t"><i></i>18 TO 22</span></div>
+    <div class="cap sm" id="c6c" style="left:50px;top:1180px">AMERICANS OVER 60</div>
+    <div class="cap sm" id="c6d" style="left:50px;top:1320px">ABOUT <span class="hl"><i></i>26</span></div>
+    <div class="cap sm" id="c7a" style="left:50px;top:1180px">HERE'S <span class="hl g"><i></i>THE TRICK</span></div>
+    <div class="cap sm" id="c7b" style="left:50px;top:1320px;font-size:88px;white-space:nowrap">YOUR "FULL" SIGNAL <span class="hl"><i></i>LAGS</span></div>
+    <div class="cap sm" id="c8a" style="left:50px;top:1180px;font-size:88px;white-space:nowrap">BY THE TIME YOU FEEL STUFFED</div>
+    <div class="cap sm" id="c8b" style="left:50px;top:1320px">YOU'VE <span class="hl"><i></i>OVERSHOT</span></div>
+    <div class="cap sm" id="c9a" style="left:50px;top:1180px">THE <span class="hl t"><i></i>EXPERIMENT</span></div>
+    <div class="cap sm" id="c9b" style="left:50px;top:1320px;font-size:92px;white-space:nowrap"><span class="hl g"><i></i>7 DAYS</span>, CHRISTMAS WEEK</div>
+    <div class="cap sm" id="c10a" style="left:50px;top:1180px">AT EVERY MEAL</div>
+    <div class="cap sm" id="c10b" style="left:50px;top:1320px;font-size:88px;white-space:nowrap">STOP WHEN <span class="hl t"><i></i>NO LONGER HUNGRY</span></div>
+    <div class="cap sm" id="c10c" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">NOT WHEN YOU'RE <span class="hl"><i></i>FULL</span></div>
+    <div class="cap sm" id="c11a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">PUSH THE PLATE AWAY</div>
+    <div class="cap sm" id="c11b" style="left:50px;top:1320px">WAIT <span class="hl g"><i></i>10 MINUTES</span></div>
+    <div class="cap sm" id="c11c" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">SEE IF YOU <span class="hl g"><i></i>STILL WANT IT</span></div>
+    <div class="cap" id="c12a" style="left:50px;top:1250px;font-size:120px;white-space:nowrap">COMMENT <span class="hl t"><i></i>"I'M IN"</span></div>
+    <div class="cap sm" id="h1" style="left:50px;top:1240px;font-size:100px;white-space:nowrap">FOLLOW <span class="hl g"><i></i>UPWARD HABITS</span></div>
+    <div class="cap sm" id="h2" style="left:50px;top:1390px;font-size:92px">FOR MORE 7-DAY EXPERIMENTS</div>
+  </div>
+  <div class="vig"></div>
+  <div id="flash"></div>
+</div>
+<div id="dbg"><button id="dPlay">Play</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+
+<script>__GSAP__</script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1080,H=1920,DUR=50.35;
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+const SFX=[];const sfx=(k,t,g=1)=>SFX.push([k,+t.toFixed(3),g]);
+const NS_=13;
+const S={};for(let n=1;n<=NS_;n++)S[n]=[(n-1)*1180,-(n-1)*760];
+const home_=n=>[S[n][0]+540,S[n][1]+960];
+const L=(n,x,y)=>[S[n][0]+x,S[n][1]+y];
+const LBL=['3 WORDS','CHRISTMAS','HARA HACHI BU','THE ORIGIN','THE NUMBERS','BMI','THE TRICK','OVERSHOT','THE EXPERIMENT','80%','WAIT','I\'M IN','UPWARD HABITS'];
+(function(){const bg=$('#bgfx');
+  for(let n=1;n<=NS_;n++){const p=document.createElement('div');p.className='plat'+(n===NS_?' last':'');p.style.left=(S[n][0]-50)+'px';p.style.top=(S[n][1]+1560)+'px';
+    p.innerHTML=`<b>${LBL[n-1]}</b>`;bg.appendChild(p);}
+  for(let i=0;i<100;i++){const d=document.createElement('div');d.className='mote';const s=8+((i*7)%14);
+    d.style.cssText=`left:${-600+((i*733)%15000)}px;top:${-9600+((i*457)%12100)}px;width:${s}px;height:${s}px;background:${['#FFC23D','#FF3B30','#2EC4B6','#F6F1E7'][i%4]};transform:rotate(${i*31}deg)`;bg.prepend(d);}
+})();
+$$('[data-s]').forEach(el=>{const [ox,oy]=S[el.dataset.s];el.style.left=(ox+ +el.dataset.x)+'px';el.style.top=(oy+ +el.dataset.y)+'px';});

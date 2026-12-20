@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<!-- Made with the Bang Motion skill v1.19.0 by Bang Tutorial (https://youtube.com/bangtutorial) - MIT - https://github.com/bangtutorial/bang-motion -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lincoln hot letter</title>
+<style>
+@font-face{font-family:"Anton";src:url(data:font/woff2;base64,__ANTON__) format("woff2")}
+:root{--bg:#0E1016;--ink:#0E1016;--paper:#F6F1E7;--red:#FF3B30;--gold:#FFC23D;--teal:#2EC4B6;--blue:#4D7CFE;--milk:#9FD3FF;--pink:#FF8FAB}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(120% 80% at 50% 30%,#1A1F2E 0,#0E1016 70%);font-family:"Anton",Impact,sans-serif;color:var(--paper)}
+#world{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0;will-change:transform}
+#bgfx{position:absolute;left:0;top:0}
+.grid{position:absolute;left:-3000px;top:-11000px;width:20000px;height:16000px;opacity:.10;background-image:linear-gradient(#8FA3C8 2px,transparent 2px),linear-gradient(90deg,#8FA3C8 2px,transparent 2px);background-size:120px 120px}
+.mote{position:absolute;width:14px;height:14px;border-radius:3px;background:var(--gold);opacity:.35}
+.plat{position:absolute;width:1180px;height:5200px;background:linear-gradient(#232A3D,#141824 30%);border-top:10px solid var(--milk);box-shadow:0 -24px 60px rgba(159,211,255,.3)}
+.plat.last{border-top-color:var(--red);box-shadow:0 -24px 60px rgba(255,59,48,.35)}
+.plat b{position:absolute;left:40px;top:28px;font-weight:400;font-size:84px;color:rgba(246,241,231,.18);letter-spacing:.02em}
+.blob{position:absolute;border-radius:50%;opacity:0}
+.obj{position:absolute;opacity:0;will-change:transform}
+.obj>svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+.cap{position:absolute;width:980px;text-align:center;font-size:150px;line-height:.98;text-transform:uppercase;color:var(--paper);opacity:0;text-shadow:0 10px 0 rgba(0,0,0,.35)}
+.cap.sm{font-size:118px}
+.w{display:inline-block;white-space:nowrap;margin:0 .07em;opacity:0;will-change:transform,opacity}
+.hl{position:relative;display:inline-block;padding:0 .12em;color:var(--ink);z-index:0;text-shadow:none}
+.hl i{position:absolute;inset:.06em 0 .0em 0;border-radius:.08em;transform:scaleX(0);transform-origin:0 50%;z-index:-1;background:var(--red)}
+.hl.g i{background:var(--gold)} .hl.t i{background:var(--teal)} .hl.m i{background:var(--milk)} .hl.r{color:var(--paper)}
+.lbl{position:absolute;font-size:64px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;opacity:0}
+.num{position:absolute;text-align:center;white-space:nowrap}
+.anno{position:absolute;overflow:visible;opacity:0}
+.anno *{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#hud{position:absolute;inset:0;pointer-events:none}
+#hudShade{position:absolute;inset:0;background:linear-gradient(rgba(14,16,22,0) 50%,rgba(14,16,22,.85) 68%,rgba(14,16,22,.9));opacity:0}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(85% 60% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#dbg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:none;gap:12px;align-items:center;padding:10px 16px;border-radius:14px;background:rgba(14,16,22,.9);color:#cfd5e3;font:13px system-ui;z-index:50}
+#dbg input{width:360px}#dbg span{font-variant-numeric:tabular-nums;min-width:6ch}
+#badge{position:absolute;left:50%;top:120px;transform:translateX(-50%);padding:14px 34px 10px;border-radius:999px;background:var(--blue);color:var(--paper);font-size:46px;letter-spacing:.05em;white-space:nowrap;opacity:0;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+#badge b{font-weight:400;color:var(--gold)}
+.plat{border-top-color:var(--blue);box-shadow:0 -24px 60px rgba(77,124,254,.3)}
+.hand{font-family:"Anton";color:#2A2A30}
+</style>
+</head>
+<body>
+<svg id="filters" style="position:fixed;width:0;height:0"><defs></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="abe" viewBox="0 0 400 560"><rect x="110" y="0" width="180" height="190" rx="10" fill="#14161E"/><rect x="70" y="170" width="260" height="40" rx="14" fill="#14161E"/><ellipse cx="200" cy="300" rx="100" ry="115" fill="#E8C49A"/><path d="M100 300 C100 420 150 460 200 460 C250 460 300 420 300 300 C290 380 260 400 200 400 C140 400 110 380 100 300Z" fill="#2A2A30"/><path d="M150 280 L180 290 M250 280 L220 290" stroke="#14161E" stroke-width="10" stroke-linecap="round" class="brow"/><circle cx="165" cy="305" r="9" fill="#14161E"/><circle cx="235" cy="305" r="9" fill="#14161E"/><path d="M175 365 Q200 355 225 365" stroke="#14161E" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M60 560 C60 470 120 450 200 450 C280 450 340 470 340 560Z" fill="#14161E"/><path d="M175 455 L200 520 L225 455Z" fill="#F6F1E7"/></symbol>
+  <symbol id="letter" viewBox="0 0 600 760"><rect width="600" height="760" rx="14" fill="#F1E5C8"/><rect x="18" y="18" width="564" height="724" rx="8" fill="none" stroke="#D8C79E" stroke-width="6"/></symbol>
+  <symbol id="env" viewBox="0 0 700 440"><rect width="700" height="440" rx="20" fill="#E9DCC0"/><path d="M0 20 L350 250 L700 20" fill="none" stroke="#C9B48A" stroke-width="12"/><path d="M0 440 L270 200 M700 440 L430 200" stroke="#C9B48A" stroke-width="8"/></symbol>
+  <symbol id="quill" viewBox="0 0 160 520"><path d="M140 10 C60 60 30 200 60 360 L80 360 C70 220 100 100 150 20Z" fill="#F6F1E7"/><path d="M60 360 L72 500 L84 360Z" fill="#2A2A30"/><path d="M140 10 L70 360" stroke="#C9C0AF" stroke-width="5"/></symbol>
+  <symbol id="guy" viewBox="0 0 90 170"><circle cx="45" cy="28" r="24" fill="#F6F1E7"/><path d="M45 55 V115 M45 70 L15 100 M45 70 L75 95 M45 115 L22 165 M45 115 L70 165" stroke="#F6F1E7" stroke-width="14" stroke-linecap="round"/></symbol>
+  <symbol id="xx" viewBox="0 0 200 200"><path d="M20 20 L180 180 M180 20 L20 180" stroke="#FF3B30" stroke-width="30" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<div id="stage">
+  <div id="world">
+    <div id="bgfx"><div class="grid"></div></div>
+
+    <!-- S1 hook: furious letter -->
+    <div class="blob" data-s="1" data-x="140" data-y="170" style="width:800px;height:800px;background:radial-gradient(circle,#FF3B30 0,#B71E16 72%)"></div>
+    <div class="obj" id="let1" data-s="1" data-x="290" data-y="260" style="width:500px;height:633px"><svg viewBox="0 0 600 760"><use href="#letter"/><g stroke="#B71E16" stroke-width="16" stroke-linecap="round" fill="none"><path d="M70 130 C150 110 250 150 330 120 S470 140 530 120"/><path d="M70 220 C170 240 260 200 360 230 S480 210 530 230"/><path d="M70 310 C140 290 240 330 340 300 S460 320 530 300"/><path d="M70 400 C170 420 270 380 370 410 S470 390 530 410"/><path d="M70 490 C150 470 260 510 350 480"/></g><text x="300" y="660" text-anchor="middle" font-family="Anton" font-size="110" fill="#B71E16">!!!</text></svg></div>
+    <svg class="anno" id="steam1" data-s="1" data-x="300" data-y="110" width="480" height="180" viewBox="0 0 480 180"><path d="M80 170 C40 120 120 90 80 30 M240 170 C200 120 280 90 240 30 M400 170 C360 120 440 90 400 30" stroke="#F6F1E7" stroke-width="16" style="opacity:.7"/></svg>
+
+    <!-- S2 something smarter -->
+    <div class="blob" data-s="2" data-x="140" data-y="170" style="width:800px;height:800px;background:#22304A"></div>
+    <div class="obj" id="bulb2" data-s="2" data-x="370" data-y="270" style="width:340px;height:480px"><svg viewBox="0 0 340 480"><circle cx="170" cy="170" r="150" fill="#FFC23D"/><rect x="110" y="300" width="120" height="110" rx="14" fill="#C9CED9"/><path d="M110 340 H230 M110 375 H230" stroke="#8A93A8" stroke-width="10"/><rect x="135" y="410" width="70" height="40" rx="10" fill="#8A93A8"/><path d="M130 250 L150 160 L170 230 L190 160 L210 250" stroke="#E39B00" stroke-width="12" fill="none" stroke-linejoin="round"/></svg></div>
+    <svg class="anno" id="rays2" data-s="2" data-x="270" data-y="170" width="540" height="420" viewBox="0 0 540 420"><g stroke="#FFC23D" stroke-width="16"><path d="M270 10 V60 M60 120 L100 145 M480 120 L440 145 M20 270 H70 M520 270 H470"/></g></svg>
+
+    <!-- S3 July 1863, Gettysburg -->
+    <div class="blob" data-s="3" data-x="90" data-y="150" style="width:900px;height:900px;background:#2B2A1E"></div>
+    <div class="num" id="yr3" data-s="3" data-x="0" data-y="260" style="width:1080px;font-size:230px;color:var(--gold);opacity:0;text-shadow:0 12px 0 rgba(0,0,0,.4)">1863</div>
+    <div class="obj" id="flag3" data-s="3" data-x="330" data-y="540" style="width:420px;height:420px"><svg viewBox="0 0 420 420"><rect x="40" y="20" width="16" height="400" fill="#C9B48A"/><path id="fl3" d="M56 30 C140 0 220 60 300 30 C340 18 370 22 400 30 V200 C370 190 340 188 300 200 C220 230 140 170 56 200Z" fill="#4D7CFE"/><g fill="#F6F1E7"><circle cx="110" cy="80" r="10"/><circle cx="160" cy="70" r="10"/><circle cx="135" cy="120" r="10"/></g><path d="M200 120 H380 M200 160 H380" stroke="#F6F1E7" stroke-width="12"/></svg></div>
+
+    <!-- S4 Meade lets Lee's army get away -->
+    <div class="blob" data-s="4" data-x="90" data-y="150" style="width:900px;height:900px;background:#1F3A2E"></div>
+    <div class="obj" id="map4" data-s="4" data-x="110" data-y="280" style="width:860px;height:720px"><svg viewBox="0 0 860 720"><rect width="860" height="720" rx="30" fill="#E9DCC0"/><path d="M560 0 C500 150 640 280 560 420 C500 540 600 640 560 720" stroke="#4D7CFE" stroke-width="60" fill="none"/><text x="660" y="380" font-family="Anton" font-size="40" fill="#2B4BB0" transform="rotate(80 660 380)">RIVER</text>
+      <g id="lee4"><rect x="240" y="300" width="130" height="90" rx="14" fill="#5B6684"/><text x="305" y="362" text-anchor="middle" font-family="Anton" font-size="44" fill="#F6F1E7">LEE</text></g>
+      <g id="mea4"><rect x="40" y="420" width="150" height="90" rx="14" fill="#2B4BB0"/><text x="115" y="482" text-anchor="middle" font-family="Anton" font-size="44" fill="#F6F1E7">MEADE</text></g>
+      <path id="arr4" d="M380 340 C500 300 600 300 740 330 M700 290 L750 332 L700 370" stroke="#FF3B30" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round" style="opacity:0"/></svg></div>
+
+    <!-- S5 Lincoln was livid, grabbed a pen -->
+    <div class="blob" data-s="5" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#FF3B30 0,#B71E16 75%)"></div>
+    <div class="obj" id="abe5" data-s="5" data-x="250" data-y="300" style="width:500px;height:700px"><svg viewBox="0 0 400 560"><use href="#abe"/></svg></div>
+    <div class="obj" id="quill5" data-s="5" data-x="740" data-y="330" style="width:140px;height:455px"><svg viewBox="0 0 160 520"><use href="#quill"/></svg></div>
+    <svg class="anno" id="ang5" data-s="5" data-x="160" data-y="260" width="200" height="200" viewBox="0 0 200 200"><path d="M40 60 L80 100 M100 30 L110 90 M150 50 L120 100" stroke="#FFC23D" stroke-width="18"/></svg>
+
+    <!-- S6 the quote -->
+    <div class="blob" data-s="6" data-x="90" data-y="150" style="width:900px;height:900px;background:#2A2235"></div>
+    <div class="obj" id="let6" data-s="6" data-x="200" data-y="260" style="width:680px;height:800px"><svg viewBox="0 0 600 760"><use href="#letter"/></svg>
+      <div class="hand" id="q6a" style="position:absolute;left:60px;top:70px;width:560px;font-size:76px;line-height:1.1;opacity:0">"YOUR GOLDEN OPPORTUNITY IS GONE..."</div>
+      <div class="hand" id="q6b" style="position:absolute;left:60px;top:400px;width:560px;font-size:76px;line-height:1.1;opacity:0;color:#B71E16">"I AM DISTRESSED IMMEASURABLY..."</div>
+      <div class="hand" style="position:absolute;left:300px;top:690px;width:300px;font-size:44px;color:#8A6A00;opacity:.8">— A. LINCOLN</div></div>
+    <div class="obj" id="quill6" data-s="6" data-x="800" data-y="300" style="width:110px;height:357px"><svg viewBox="0 0 160 520"><use href="#quill"/></svg></div>
+
+    <!-- S7 folded, envelope: never sent, or signed -->
+    <div class="blob" data-s="7" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div class="obj" id="let7" data-s="7" data-x="340" data-y="260" style="width:400px;height:507px"><svg viewBox="0 0 600 760"><use href="#letter"/><g stroke="#2A2A30" stroke-width="10" opacity=".5"><path d="M70 130 H530 M70 220 H530 M70 310 H500 M70 400 H530 M70 490 H420"/></g></svg></div>
+    <div class="obj" id="env7" data-s="7" data-x="190" data-y="440" style="width:700px;height:440px"><svg viewBox="0 0 700 440"><use href="#env"/><text x="350" y="120" text-anchor="middle" font-family="Anton" font-size="46" fill="#5B6684">TO GEN. MEADE</text></svg>
+      <div class="hand" id="ns7" style="position:absolute;left:40px;top:270px;width:620px;text-align:center;font-size:60px;white-space:nowrap;color:#B71E16;opacity:0;transform:rotate(-4deg)">"NEVER SENT, OR SIGNED."</div></div>
+
+    <!-- S8 hot letters: hot then cool -->
+    <div class="blob" data-s="8" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#FF8A3D 0,#E8352B 75%)" id="blob8"></div>
+    <div class="obj" id="let8" data-s="8" data-x="330" data-y="330" style="width:420px;height:532px"><svg viewBox="0 0 600 760"><use href="#letter"/><g stroke="#B71E16" stroke-width="16" stroke-linecap="round" fill="none"><path d="M70 130 C150 110 250 150 330 120 S470 140 530 120"/><path d="M70 220 C170 240 260 200 360 230 S480 210 530 230"/><path d="M70 310 C140 290 240 330 340 300 S460 320 530 300"/></g></svg></div>
+    <div class="obj" id="fire8" data-s="8" data-x="380" data-y="190" style="width:320px;height:260px"><svg viewBox="0 0 320 260"><path d="M160 0 C230 60 260 110 240 170 C230 210 200 240 160 240 C120 240 90 210 80 170 C60 110 90 60 160 0Z" fill="#FFC23D"/><path d="M160 80 C200 120 205 150 195 185 C188 205 175 215 160 215 C145 215 132 205 125 185 C115 150 120 120 160 80Z" fill="#FF3B30"/></svg></div>
+    <div class="obj" id="ice8" data-s="8" data-x="700" data-y="260" style="width:200px;height:200px"><svg viewBox="-100 -100 200 200"><g stroke="#9FD3FF" stroke-width="12" stroke-linecap="round" fill="none"><path d="M0 -88 V88 M-76 -44 L76 44 M-76 44 L76 -44 M0 -50 L-20 -70 M0 -50 L20 -70 M0 50 L-20 70 M0 50 L20 70"/></g></svg></div>
+
+    <!-- S9 Meade never saw it; surfaced after Lincoln died -->
+    <div class="blob" data-s="9" data-x="90" data-y="150" style="width:900px;height:900px;background:#2A2235"></div>
+    <div class="obj" id="mea9" data-s="9" data-x="200" data-y="420" style="width:200px;height:378px"><svg viewBox="0 0 90 170"><use href="#guy"/></svg><div class="num" style="left:150px;top:-140px;font-size:180px;color:var(--gold)">?</div></div>
+    <div class="obj" id="box9" data-s="9" data-x="520" data-y="480" style="width:420px;height:360px"><svg viewBox="0 0 420 360"><rect x="10" y="90" width="400" height="260" rx="14" fill="#C98B4B"/><rect x="0" y="50" width="420" height="70" rx="12" fill="#A86B33"/><rect x="110" y="170" width="200" height="90" rx="10" fill="#F6F1E7"/><text x="210" y="208" text-anchor="middle" font-family="Anton" font-size="34" fill="#0E1016">LINCOLN</text><text x="210" y="245" text-anchor="middle" font-family="Anton" font-size="34" fill="#0E1016">PAPERS</text></svg></div>
+    <div class="obj" id="env9" data-s="9" data-x="600" data-y="300" style="width:280px;height:176px"><svg viewBox="0 0 700 440"><use href="#env"/></svg></div>
+
+    <!-- S10 furious at boss, ex, group chat -->
+    <div class="blob" data-s="10" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#FF3B30 0,#B71E16 75%)"></div>
+    <div class="obj" id="ph10" data-s="10" data-x="340" data-y="240" style="width:400px;height:780px"><svg viewBox="0 0 400 780"><rect width="400" height="780" rx="56" fill="#14161E" stroke="#C9CED9" stroke-width="12"/><rect x="26" y="70" width="348" height="640" rx="14" fill="#F6F1E7"/></svg>
+      <div class="bub10" style="position:absolute;left:46px;top:110px;padding:14px 22px;border-radius:24px;background:#5B6684;color:#fff;font-size:44px;opacity:0">YOUR BOSS</div>
+      <div class="bub10" style="position:absolute;left:46px;top:240px;padding:14px 22px;border-radius:24px;background:#FF8FAB;color:#0E1016;font-size:44px;opacity:0">YOUR EX</div>
+      <div class="bub10" style="position:absolute;left:46px;top:370px;padding:14px 22px;border-radius:24px;background:#2EC4B6;color:#0E1016;font-size:44px;opacity:0">GROUP CHAT (47)</div></div>
+
+    <!-- S11 write it all out, don't hit send -->
+    <div class="blob" data-s="11" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div class="obj" id="ph11" data-s="11" data-x="340" data-y="240" style="width:400px;height:780px"><svg viewBox="0 0 400 780"><rect width="400" height="780" rx="56" fill="#14161E" stroke="#C9CED9" stroke-width="12"/><rect x="26" y="70" width="348" height="640" rx="14" fill="#F6F1E7"/><g stroke="#B71E16" stroke-width="12" stroke-linecap="round" class="ln11"><path d="M56 130 H344"/><path d="M56 175 H320"/><path d="M56 220 H344"/><path d="M56 265 H300"/><path d="M56 310 H344"/><path d="M56 355 H330"/><path d="M56 400 H344"/><path d="M56 445 H250"/></g><rect x="220" y="620" width="130" height="66" rx="33" fill="#4D7CFE"/><text x="285" y="666" text-anchor="middle" font-family="Anton" font-size="36" fill="#fff">SEND</text></svg>
+      <svg class="xo" viewBox="0 0 200 200" style="position:absolute;left:190px;top:570px;width:190px;height:190px;opacity:0"><use href="#xx"/></svg></div>
+
+    <!-- S12 sleep on it, future self -->
+    <div class="blob" data-s="12" data-x="90" data-y="150" style="width:900px;height:900px;background:#141B33"></div>
+    <div class="obj" id="moon12" data-s="12" data-x="420" data-y="280" style="width:260px;height:260px"><svg viewBox="0 0 230 230"><path d="M150 10 A110 110 0 1 0 220 150 A90 90 0 1 1 150 10Z" fill="#FFC23D"/></svg></div>
+    <div class="num zz12" data-s="12" data-x="700" data-y="260" style="font-size:110px;color:var(--paper);opacity:0">Z</div>
+    <div class="num zz12" data-s="12" data-x="770" data-y="190" style="font-size:80px;color:var(--paper);opacity:0">z</div>
+    <div class="obj" id="face12" data-s="12" data-x="390" data-y="600" style="width:300px;height:300px"><svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="140" fill="#FFC23D"/><circle cx="105" cy="125" r="16" fill="#0E1016"/><circle cx="195" cy="125" r="16" fill="#0E1016"/><path d="M85 180 Q150 250 215 180" stroke="#0E1016" stroke-width="16" fill="none" stroke-linecap="round"/></svg></div>
+
+    <!-- S13 CTA -->
+    <div class="blob" id="sun" data-s="13" data-x="40" data-y="80" style="width:1000px;height:1000px;background:radial-gradient(circle,#FFD56B 0,#FFC23D 55%,#E39B00 100%);box-shadow:0 0 220px 60px rgba(255,194,61,.45)"></div>
+    <div class="obj" id="logo13" data-s="13" data-x="240" data-y="230" style="width:600px;height:600px"><svg viewBox="0 0 600 600"><path d="M60 540 H200 V420 H330 V300 H460 V180 H560 V560 H60Z" fill="#0E1016"/><path d="M120 400 L470 70" stroke="#FF3B30" stroke-width="44" stroke-linecap="round"/><path d="M360 60 H490 V190" stroke="#FF3B30" stroke-width="44" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+
+  <div id="hud">
+    <div id="hudShade"></div>
+    <div id="badge">DEAD MENTORS <b>#1</b></div>
+    <div class="cap sm" id="c1a" style="left:50px;top:1180px">LINCOLN WROTE A</div>
+    <div class="cap" id="c1b" style="left:50px;top:1320px;font-size:128px"><span class="hl"><i></i>FURIOUS LETTER</span></div>
+    <div class="cap sm" id="c1c" style="left:50px;top:1180px">TO HIS <span class="hl g"><i></i>TOP GENERAL</span></div>
+    <div class="cap sm" id="c2a" style="left:50px;top:1180px;font-size:100px">THEN HE DID SOMETHING</div>
+    <div class="cap" id="c2b" style="left:50px;top:1320px"><span class="hl g"><i></i>SMARTER</span></div>
+    <div class="cap" id="c3a" style="left:50px;top:1180px">JULY <span class="hl g"><i></i>1863</span></div>
+    <div class="cap sm" id="c3b" style="left:50px;top:1180px">THE UNION JUST WON</div>
+    <div class="cap" id="c3c" style="left:50px;top:1320px">AT <span class="hl m"><i></i>GETTYSBURG</span></div>
+    <div class="cap sm" id="c4a" style="left:50px;top:1180px">GENERAL <span class="hl m"><i></i>GEORGE MEADE</span></div>
+    <div class="cap sm" id="c4b" style="left:50px;top:1180px">LET LEE'S ARMY</div>
+    <div class="cap" id="c4c" style="left:50px;top:1320px"><span class="hl"><i></i>GET AWAY</span></div>
+    <div class="cap" id="c5a" style="left:50px;top:1180px">LINCOLN WAS <span class="hl"><i></i>LIVID</span></div>
+    <div class="cap sm" id="c5b" style="left:50px;top:1180px">HE GRABBED A <span class="hl g"><i></i>PEN</span></div>
+    <div class="cap sm" id="c6a" style="left:50px;top:1180px;font-size:88px">"YOUR GOLDEN OPPORTUNITY</div>
+    <div class="cap" id="c6b" style="left:50px;top:1320px"><span class="hl g"><i></i>IS GONE"</span></div>
+    <div class="cap sm" id="c6c" style="left:50px;top:1180px">"I AM DISTRESSED</div>
+    <div class="cap" id="c6d" style="left:50px;top:1320px"><span class="hl"><i></i>IMMEASURABLY"</span></div>
+    <div class="cap sm" id="c7a" style="left:50px;top:1180px">THEN HE FOLDED IT</div>
+    <div class="cap sm" id="c7b" style="left:50px;top:1320px">AND <span class="hl m"><i></i>PUT IT AWAY</span></div>
+    <div class="cap sm" id="c7c" style="left:50px;top:1180px">ON THE ENVELOPE</div>
+    <div class="cap sm" id="c7d" style="left:50px;top:1320px;font-size:96px"><span class="hl"><i></i>"NEVER SENT, OR SIGNED."</span></div>
+    <div class="cap sm" id="c8a" style="left:50px;top:1180px;font-size:100px">HISTORIANS CALL THESE</div>
+    <div class="cap" id="c8b" style="left:50px;top:1320px"><span class="hl"><i></i>HOT LETTERS</span></div>
+    <div class="cap sm" id="c8c" style="left:50px;top:1180px">GET THE <span class="hl"><i></i>ANGER OUT</span></div>
+    <div class="cap sm" id="c8d" style="left:50px;top:1320px">THEN LET IT <span class="hl m"><i></i>COOL OFF</span></div>
+    <div class="cap sm" id="c9a" style="left:50px;top:1180px">MEADE <span class="hl"><i></i>NEVER SAW IT</span></div>
+    <div class="cap sm" id="c9b" style="left:50px;top:1180px">IT SURFACED AFTER</div>
+    <div class="cap sm" id="c9c" style="left:50px;top:1320px"><span class="hl g"><i></i>LINCOLN DIED</span></div>
+    <div class="cap sm" id="c10a" style="left:50px;top:1180px;font-size:84px">NEXT TIME YOU'RE <span class="hl"><i></i>FURIOUS</span></div>
+    <div class="cap sm" id="c10b" style="left:50px;top:1320px;font-size:96px">BOSS, EX, OR GROUP CHAT</div>
+    <div class="cap sm" id="c11a" style="left:50px;top:1180px"><span class="hl g"><i></i>WRITE IT ALL OUT</span></div>
+    <div class="cap sm" id="c11b" style="left:50px;top:1320px">EVERY WORD</div>
+    <div class="cap" id="c11c" style="left:50px;top:1180px">DON'T HIT <span class="hl"><i></i>SEND</span></div>
+    <div class="cap" id="c12a" style="left:50px;top:1180px"><span class="hl m"><i></i>SLEEP ON IT</span></div>
+    <div class="cap sm" id="c12b" style="left:50px;top:1180px">YOUR FUTURE SELF</div>
+    <div class="cap sm" id="c12c" style="left:50px;top:1320px">WILL <span class="hl g"><i></i>THANK YOU</span></div>
+    <div class="cap sm" id="h1" style="left:50px;top:1240px;font-size:100px;white-space:nowrap">FOLLOW <span class="hl g"><i></i>UPWARD HABITS</span></div>
+    <div class="cap sm" id="h2" style="left:50px;top:1390px;font-size:92px">FOR MORE LESSONS FROM DEAD MENTORS</div>
+  </div>
+  <div class="vig"></div>
+  <div id="flash"></div>
+</div>
+<div id="dbg"><button id="dPlay">Play</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+
+<script>__GSAP__</script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1080,H=1920,DUR=50.8;
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+const SFX=[];const sfx=(k,t,g=1)=>SFX.push([k,+t.toFixed(3),g]);
+const NS_=13;
+const S={};for(let n=1;n<=NS_;n++)S[n]=[(n-1)*1180,-(n-1)*760];
+const home_=n=>[S[n][0]+540,S[n][1]+960];
+const L=(n,x,y)=>[S[n][0]+x,S[n][1]+y];
+const LBL=['THE LETTER','SMARTER','GETTYSBURG','THE ESCAPE','LIVID','THE WORDS','NEVER SENT','HOT LETTERS','THE PAPERS','YOUR TURN','DON\'T SEND','SLEEP ON IT','UPWARD HABITS'];
+(function(){const bg=$('#bgfx');
+  for(let n=1;n<=NS_;n++){const p=document.createElement('div');p.className='plat'+(n===NS_?' last':'');p.style.left=(S[n][0]-50)+'px';p.style.top=(S[n][1]+1560)+'px';
+    p.innerHTML=`<b>${LBL[n-1]}</b>`;bg.appendChild(p);}
+  for(let i=0;i<100;i++){const d=document.createElement('div');d.className='mote';const s=8+((i*7)%14);
+    d.style.cssText=`left:${-600+((i*733)%16000)}px;top:${-10400+((i*457)%12900)}px;width:${s}px;height:${s}px;background:${['#9FD3FF','#FF3B30','#FFC23D','#F6F1E7'][i%4]};transform:rotate(${i*31}deg)`;bg.prepend(d);}
+})();
+$$('[data-s]').forEach(el=>{const [ox,oy]=S[el.dataset.s];el.style.left=(ox+ +el.dataset.x)+'px';el.style.top=(oy+ +el.dataset.y)+'px';});
+/* directional motion blur */
+const defs=$('#filters defs');let fc=0;
+function makeBlur(){const id='mb'+(fc++),NS='http://www.w3.org/2000/svg';const f=document.createElementNS(NS,'filter');f.id=id;
+  f.setAttribute('x','-70%');f.setAttribute('y','-70%');f.setAttribute('width','240%');f.setAttribute('height','240%');
+  const g=document.createElementNS(NS,'feGaussianBlur');g.setAttribute('stdDeviation','0 0');f.appendChild(g);defs.appendChild(f);return {url:`url(#${id})`,node:g};}
+function blurTween(tl,targets,at,from,to,dur,{ease='power3.out',ax=1,ay=.08}={}){const b=makeBlur(),o={v:from};tl.set(targets,{filter:b.url},at);
+  tl.to(o,{v:to,duration:dur,ease,onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v*ax).toFixed(2)} ${(o.v*ay).toFixed(2)}`);}},at);tl.set(targets,{filter:'none'},at+dur);}
+const VERT={ax:.1,ay:1},HORZ={ax:1,ay:.1};
+
+/* split captions into words */
+$$('.cap').forEach(el=>{const out=[];el.childNodes.forEach(n=>{if(n.nodeType===3){n.textContent.split(/\s+/).filter(Boolean).forEach(w=>{const s=document.createElement('span');s.className='w';s.textContent=w;out.push(s);});}
+  else{const s=document.createElement('span');s.className='w';s.appendChild(n.cloneNode(true));out.push(s);}});el.textContent='';out.forEach(s=>el.appendChild(s));});
+
+const tl=gsap.timeline({paused:true});const rig=$('#world');
+const words=el=>$$('.w',el);
+const say=(sel,at,{dur=.42,st=.07,mode='pop'}={})=>{const el=$(sel),ws=words(el);tl.set(el,{opacity:1},at);
+  tl.fromTo(ws,{opacity:0,scale:1.6,yPercent:-20},{opacity:1,scale:1,yPercent:0,duration:dur,ease:'back.out(2.2)',stagger:st,immediateRender:false},at);
+  blurTween(tl,el,at,16,0,dur+st*ws.length,VERT);sfx('tick',at,.5);
+  $$('.hl i',el).forEach((h,i)=>{const t=at+st*ws.length+.05+i*.2;tl.fromTo(h,{scaleX:0},{scaleX:1,duration:.3,ease:'power3.out',immediateRender:false},t);sfx('swish',t,.5);});};
+const unsay=(sel,at,{dur=.22}={})=>{const el=$(sel),ws=words(el);tl.to(ws,{opacity:0,scale:.8,yPercent:30,duration:dur,ease:'power2.in',stagger:.015},at);tl.set(el,{opacity:0},at+dur+.15);};
+let fseed=0;
+const fly=(sel,at,{from={x:0,y:500,rotate:10,scale:.9},dur=.8,ease='back.out(1.4)',float=true,amp=18,snd='pop'}={})=>{const els=typeof sel==='string'?$$(sel):[sel];els.forEach(el=>{
+  tl.fromTo(el,{opacity:0,...from},{opacity:1,x:0,y:0,rotate:0,scale:1,duration:dur,ease,immediateRender:false},at);
+  blurTween(tl,el,at,30,0,dur*.6,Math.abs(from.x||0)>Math.abs(from.y||0)?HORZ:VERT);
+  if(float){const k=(fseed++%5);tl.to(el,{y:-amp,rotate:k%2?1.4:-1.4,duration:1.3+k*.11,ease:'sine.inOut',yoyo:true,repeat:-1},at+dur);}});
+  if(snd)sfx(snd,at+.05,.8);};
+const show=(sel,at,d=.35)=>tl.fromTo(sel,{opacity:0,y:20},{opacity:1,y:0,duration:d,ease:'power3.out',immediateRender:false},at);
+const hide=(sel,at,d=.25)=>tl.to(sel,{opacity:0,duration:d},at);
+const draw=(sel,at,dur=.5)=>{const p=$(sel);tl.set(p,{opacity:1},at);const o={v:0};tl.set(p,{clipPath:'inset(0 100% 0 0)'},0);
+  tl.to(o,{v:1,duration:dur,ease:'power2.inOut',onUpdate(){p.style.clipPath=`inset(-40px ${(1-o.v)*100}% -40px -40px)`;}},at);};
+const blob=(n,at)=>tl.fromTo(`.blob[data-s="${n}"]`,{opacity:0,scale:.2},{opacity:1,scale:1,duration:.9,ease:'back.out(1.3)',immediateRender:false},at);
+const count=(sel,at,dur,fn)=>{const el=$(sel),o={v:0};tl.to(o,{v:1,duration:dur,ease:'none',onUpdate(){el.textContent=fn(o.v);}},at);tl.call(()=>{el.textContent=fn(0)},null,0);};
+
+/* camera + shake (deterministic: sine of timeline time) */
+const C={x:540,y:960,z:1},K={a:0};
+function applyCam(){const t=tl.time(),sx=K.a*Math.sin(t*97),sy=K.a*Math.cos(t*83);
+  rig.style.transform=`translate(${540-C.x*C.z+sx}px,${960-C.y*C.z+sy}px) scale(${C.z})`;}
+const look=(at,x,y,z,dur=1.2,ease='sine.inOut')=>tl.to(C,{x,y,z,duration:dur,ease},at);
+const travel=(at,n,{dur=.7,z=1.05}={})=>{const [x,y]=home_(n);tl.to(C,{x,y,z,duration:dur,ease:'expo.inOut'},at);
+  const b=makeBlur();tl.set(rig,{filter:b.url},at);const o={v:0};
+  tl.to(o,{keyframes:[{v:24,duration:dur/2,ease:'power2.in'},{v:0,duration:dur/2,ease:'power2.out'}],onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v).toFixed(2)} ${(o.v*.64).toFixed(2)}`);}},at);
+  tl.set(rig,{filter:'none'},at+dur);sfx('whoosh',at+dur*.15,1);};
+const shake=(at,a=18,d=.45)=>{tl.set(K,{a},at);tl.to(K,{a:0,duration:d,ease:'power2.out'},at);};
+const breath=(a,b,z)=>tl.to(C,{z,duration:b-a,ease:'sine.inOut'},a);
+tl.eventCallback('onUpdate',applyCam);
+
+tl.fromTo('#bgfx .mote',{y:0},{y:-900,rotate:'+=180',duration:DUR,ease:'none'},0);
+tl.to('#bgfx .grid',{x:-120,y:120,duration:DUR,ease:'none'},0);
+const badgeIn=at=>{tl.fromTo('#badge',{opacity:0,y:-80,scale:.7},{opacity:1,y:0,scale:1,duration:.45,ease:'back.out(2)',immediateRender:false},at);sfx('swoosh',at,.6);};
+const stamp=(sel,at,{rot=0,snd='impact',g=1,sh=18}={})=>{tl.fromTo(sel,{opacity:0,scale:2.6,rotate:rot-20},{opacity:1,scale:1,rotate:rot,duration:.22,ease:'power4.in',immediateRender:false},at);sfx(snd,at+.22,g);shake(at+.24,sh,.4);};
+const pairOut=(a,b,at)=>{unsay(a,at);if(b)unsay(b,at);};
+
+/* S1 0–3.0 hook */
+{const [x,y]=home_(1);tl.set(C,{x,y:y-120,z:1.35},0);}
+tl.fromTo('#let1',{opacity:0,scale:3.2,rotate:-14},{opacity:1,scale:1,rotate:-3,duration:.3,ease:'power4.in',immediateRender:false},0.0);
+blurTween(tl,'#let1',0,30,0,.32,VERT);
+sfx('boom',0.28,1);shake(0.31,26,.55);
+tl.fromTo('#flash',{opacity:0},{opacity:.5,duration:.04,immediateRender:false},0.3);tl.to('#flash',{opacity:0,duration:.35},0.34);
+blob(1,0.31);
+say('#c1a',0.12);
+say('#c1b',0.95,{dur:.3});sfx('impact',1.05,.7);
+tl.to('#let1',{x:8,duration:.04,yoyo:true,repeat:15},1.0);
+tl.set('#steam1',{opacity:1},1.1);tl.fromTo('#steam1 path',{y:30,opacity:0},{y:-40,opacity:.8,duration:.6,stagger:.12,repeat:2,immediateRender:false},1.1);sfx('swish',1.1,.5);
+pairOut('#c1a','#c1b',1.8);
+say('#c1c',1.9);
+look(0.35,...home_(1),1.02,.9,'power2.inOut');
+badgeIn(2.4);
+
+/* S2 3.0–4.85 smarter */
+unsay('#c1c',2.95);
+travel(2.98,2,{dur:.4,z:1.06});
+blob(2,3.05);
+say('#c2a',3.13);
+fly('#bulb2',3.4,{from:{x:0,y:300,rotate:0,scale:.2},amp:10,snd:'pop'});
+say('#c2b',3.9,{dur:.3});draw('#rays2',3.95,.3);sfx('ding',4.0,.8);tl.to('#bulb2',{scale:1.12,duration:.12,yoyo:true,repeat:1},4.0);
+
+/* S3 4.85–8.95 1863, Gettysburg */
+pairOut('#c2a','#c2b',4.82);
+travel(4.85,3,{dur:.4,z:1.06});
+blob(3,4.92);
+say('#c3a',4.95);
+stamp('#yr3',5.0,{snd:'impact',g:.8,sh:10});
+unsay('#c3a',6.62);
+say('#c3b',6.73);
+fly('#flag3',6.8,{from:{x:0,y:400,rotate:0,scale:.5},float:false,snd:'whoosh'});
+tl.to('#fl3',{skewY:4,transformOrigin:'0% 50%',duration:.4,yoyo:true,repeat:5,ease:'sine.inOut'},7.2);
+say('#c3c',7.6);sfx('gong',7.7,.4);
+
+/* S4 8.95–12.85 escape */
+pairOut('#c3b','#c3c',8.9);
+travel(8.92,4,{dur:.4,z:1.0});
+blob(4,9.0);
+fly('#map4',9.0,{from:{x:0,y:400,rotate:0,scale:.7},float:false,snd:'page'});
+say('#c4a',9.04);
+tl.fromTo('#mea4',{x:-60},{x:0,duration:.5,ease:'power2.out',immediateRender:false},9.4);sfx('pop',9.5,.6);
+unsay('#c4a',10.3);
+say('#c4b',10.4);
+tl.to('#arr4',{opacity:1,duration:.1},10.6);
+{const p=$('#arr4'),len=900;p.style.strokeDasharray=len;p.style.strokeDashoffset=len;const o={v:0};tl.to(o,{v:1,duration:.8,ease:'power2.inOut',onUpdate(){p.style.strokeDashoffset=len*(1-o.v);}},10.6);}
+tl.to('#lee4',{x:430,duration:1.2,ease:'power2.inOut'},10.8);sfx('whoosh',10.8,.8);
+tl.to('#mea4',{x:40,duration:1.2,ease:'power1.inOut'},10.9);
+say('#c4c',11.6);sfx('boing',11.8,.6);
+look(9.1,...L(4,540,920),.98,.6,'power2.inOut');
+
+/* S5 12.85–15.45 livid, pen */
+pairOut('#c4b','#c4c',12.8);
+travel(12.82,5,{dur:.4,z:1.06});
+blob(5,12.9);
+say('#c5a',12.93,{dur:.3});
+fly('#abe5',12.95,{from:{x:0,y:500,rotate:0,scale:.6},amp:6,snd:'impact'});shake(13.3,16,.4);
+draw('#ang5',13.4,.25);sfx('slash',13.4,.6);
+tl.to('#abe5',{x:6,duration:.05,yoyo:true,repeat:9},13.5);
+unsay('#c5a',14.06);
+say('#c5b',14.16);
+fly('#quill5',14.2,{from:{x:300,y:-400,rotate:40,scale:.6},amp:12,snd:'swoosh'});
+
+/* S6 15.45–20.65 the quote */
+unsay('#c5b',15.4);
+travel(15.42,6,{dur:.4,z:1.06});
+blob(6,15.5);
+fly('#let6',15.5,{from:{x:0,y:500,rotate:5,scale:.7},float:false,snd:'page'});
+fly('#quill6',15.7,{from:{x:300,y:0,rotate:30,scale:.6},float:false,snd:null});
+say('#c6a',15.52,{st:.05});
+tl.fromTo('#q6a',{opacity:0,clipPath:'inset(0 100% 0 0)'},{opacity:1,clipPath:'inset(0 0% 0 0)',duration:1.4,ease:'none',immediateRender:false},15.7);
+for(let i=0;i<6;i++)sfx('brush',15.7+i*.24,.35);
+tl.to('#quill6',{x:-300,y:200,duration:1.4,ease:'none'},15.8);
+say('#c6b',16.6);
+pairOut('#c6a','#c6b',17.78);
+say('#c6c',17.87);
+tl.fromTo('#q6b',{opacity:0,clipPath:'inset(0 100% 0 0)'},{opacity:1,clipPath:'inset(0 0% 0 0)',duration:1.2,ease:'none',immediateRender:false},17.9);
+for(let i=0;i<5;i++)sfx('brush',17.9+i*.24,.35);
+tl.to('#quill6',{x:-200,y:500,duration:1.2,ease:'none'},17.9);
+say('#c6d',18.6);sfx('impact',18.7,.6);shake(18.72,10,.3);
+look(15.6,...L(6,540,900),1.0,.8,'power2.inOut');
+
+/* S7 20.65–26.45 folded, envelope */
+pairOut('#c6c','#c6d',20.6);
+travel(20.62,7,{dur:.4,z:1.06});
+blob(7,20.7);
+say('#c7a',20.71);
+fly('#let7',20.72,{from:{x:0,y:400,rotate:0,scale:.6},float:false,snd:'page'});
+tl.to('#let7',{scaleY:.5,transformOrigin:'50% 0%',duration:.25,ease:'power2.inOut'},21.3);sfx('swish',21.3,.6);
+tl.to('#let7',{scaleY:.25,duration:.25,ease:'power2.inOut'},21.6);sfx('swish',21.6,.6);
+say('#c7b',21.99);
+fly('#env7',22.0,{from:{x:0,y:500,rotate:-6,scale:.7},float:false,snd:'whoosh'});
+tl.to('#let7',{y:300,opacity:0,duration:.35,ease:'power2.in'},22.2);
+pairOut('#c7a','#c7b',23.08);
+say('#c7c',23.17);
+look(23.1,...L(7,540,820),1.12,.7,'power2.inOut');
+say('#c7d',24.74,{st:.05});
+tl.fromTo('#ns7',{opacity:0,clipPath:'inset(0 100% 0 0)'},{opacity:1,clipPath:'inset(0 0% 0 0)',duration:1.0,ease:'none',immediateRender:false},24.8);
+for(let i=0;i<4;i++)sfx('brush',24.8+i*.25,.45);
+sfx('ding',25.9,.6);
+
+/* S8 26.45–32.3 hot letters, cool off */
+pairOut('#c7c','#c7d',26.4);
+travel(26.42,8,{dur:.4,z:1.06});
+blob(8,26.5);
+say('#c8a',26.52);
+fly('#let8',26.6,{from:{x:0,y:400,rotate:-8,scale:.6},amp:8,snd:'page'});
+say('#c8b',27.3,{dur:.3});
+fly('#fire8',27.35,{from:{x:0,y:200,rotate:0,scale:.2},float:false,snd:'boom'});
+tl.to('#fire8',{scaleY:1.15,transformOrigin:'50% 100%',duration:.12,yoyo:true,repeat:20},27.7);
+pairOut('#c8a','#c8b',28.42);
+say('#c8c',28.52);
+unsay('#c8c',30.57);
+say('#c8d',30.67);
+tl.to('#fire8',{opacity:0,scale:.3,duration:.3},30.7);sfx('swish',30.7,.6);
+tl.to('#blob8',{background:'radial-gradient(circle,#4D7CFE 0,#2B4BB0 75%)',duration:.5},30.75);
+fly('#ice8',30.9,{from:{x:0,y:0,rotate:-180,scale:.2},amp:8,snd:'ding'});
+tl.to('#let8',{rotate:0,duration:.5},30.8);
+
+/* S9 32.3–35.95 Meade never saw it */
+unsay('#c8d',32.25);
+travel(32.28,9,{dur:.4,z:1.06});
+blob(9,32.35);
+say('#c9a',32.36);
+fly('#mea9',32.4,{from:{x:-300,y:0,rotate:0,scale:.6},amp:6,snd:'boing'});
+unsay('#c9a',33.5);
+say('#c9b',33.59);
+fly('#box9',33.65,{from:{x:300,y:0,rotate:0,scale:.6},float:false,snd:'impact'});
+tl.fromTo('#env9',{opacity:0,y:200},{opacity:1,y:0,duration:.5,ease:'back.out(2)',immediateRender:false},34.4);sfx('pop',34.5,.7);
+say('#c9c',34.6);
+
+/* S10 35.95–39.65 boss, ex, group chat */
+pairOut('#c9b','#c9c',35.9);
+travel(35.92,10,{dur:.4,z:1.06});
+blob(10,36.0);
+say('#c10a',36.01);look(36.0,...L(10,540,900),.97,.5,'power2.inOut');
+fly('#ph10',36.05,{from:{x:0,y:500,rotate:-10,scale:.6},float:false,snd:'whoosh'});
+say('#c10b',37.9,{st:.09});
+$$('.bub10').forEach((el,i)=>{const at=[37.9,38.66,39.05][i];tl.fromTo(el,{opacity:0,scale:.3,x:-40},{opacity:1,scale:1,x:0,duration:.25,ease:'back.out(3)',immediateRender:false},at);sfx('blip',at,.7);});
+tl.to('#ph10',{x:6,duration:.05,yoyo:true,repeat:7},39.2);sfx('tick2',39.2,.4);
+
+/* S11 39.65–43.15 write it out, don't send */
+pairOut('#c10a','#c10b',39.6);
+travel(39.62,11,{dur:.35,z:1.06});
+blob(11,39.68);
+say('#c11a',39.73);
+tl.set('#ph11',{opacity:1},39.7);
+$$('.ln11 path').forEach((p,i)=>{const at=39.9+i*.2;tl.fromTo(p,{opacity:0,scaleX:0},{opacity:1,scaleX:1,transformOrigin:'0% 50%',duration:.16,ease:'power2.out',immediateRender:false},at);sfx('tick',at,.35);});
+say('#c11b',40.82);
+pairOut('#c11a','#c11b',41.62);
+say('#c11c',41.71,{dur:.3});
+tl.fromTo('#ph11 .xo',{opacity:0,scale:2.2},{opacity:1,scale:1,duration:.2,ease:'power4.in',immediateRender:false},41.9);sfx('slash',41.9,1);sfx('impact',42.1,.8);shake(42.12,16,.4);
+look(41.8,...L(11,600,900),1.1,.5,'power3.out');
+
+/* S12 43.15–46.2 sleep on it */
+unsay('#c11c',43.1);
+travel(43.12,12,{dur:.4,z:1.06});
+blob(12,43.2);
+say('#c12a',43.26);
+fly('#moon12',43.3,{from:{x:0,y:-300,rotate:-60,scale:.3},amp:10,snd:'ding'});
+$$('.zz12').forEach((el,i)=>{tl.fromTo(el,{opacity:0,y:30},{opacity:1,y:-20,duration:.5,ease:'power2.out',immediateRender:false},43.6+i*.25);sfx('pop',43.6+i*.25,.4);});
+unsay('#c12a',44.08);
+say('#c12b',44.18);
+fly('#face12',44.3,{from:{x:0,y:300,rotate:0,scale:.2},amp:10,snd:'boing'});
+say('#c12c',44.9);sfx('ding',45.1,.6);
+
+/* S13 46.2–50.8 follow */
+pairOut('#c12b','#c12c',46.15);
+tl.to('#badge',{opacity:0,y:-60,duration:.3},46.15);
+look(46.15,...L(11,700,500),.3,.9,'power3.inOut');sfx('whooshbig',46.15,1);
+tl.to('#hudShade',{opacity:1,duration:.5},46.2);
+say('#h1',46.28);
+blob(13,46.5);
+fly('#logo13',46.7,{from:{x:0,y:-300,rotate:-10,scale:.3},amp:12,snd:'gong'});
+look(46.8,...L(13,540,820),.8,1.1,'power3.inOut');
+say('#h2',47.68,{st:.07});shake(48.7,10,.3);sfx('impact',48.75,.8);
+breath(48.9,50.75,.74);
+tl.to({},{duration:.01},DUR-.01);
+/* controls */
+const q=new URLSearchParams(location.search);
+function start(){tl.play(0);}
+tl.eventCallback('onComplete',()=>start());
+window.OPENER={W,H,DURATION:DUR,tl,SFX,ready:false,seek(t){tl.pause(t,false);applyCam();},play:start};
+addEventListener('keydown',e=>{if(/^[rR]$/.test(e.key))start();if(e.code==='Space'){e.preventDefault();tl.paused()?tl.play():tl.pause();}});
+if(q.has('debug')){const dbg=$('#dbg');dbg.style.display='flex';const sc=$('#dScrub'),ck=$('#dClock');let drag=false;
+  gsap.ticker.add(()=>{if(!drag)sc.value=String(tl.time()/DUR*1000);ck.textContent=tl.time().toFixed(2)+'s';$('#dPlay').textContent=tl.paused()?'Play':'Pause';});
+  sc.addEventListener('pointerdown',()=>{drag=true;tl.pause();});addEventListener('pointerup',()=>drag=false);
+  sc.addEventListener('input',()=>{tl.pause();tl.time(sc.value/1000*DUR);});$('#dPlay').onclick=()=>tl.paused()?tl.play():tl.pause();}
+document.fonts.ready.then(()=>{tl.pause(0,false);applyCam();window.OPENER.ready=true;if(q.has('clean'))return;start();});
+</script>
+</body></html>

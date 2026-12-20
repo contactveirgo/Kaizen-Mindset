@@ -1,0 +1,132 @@
+@font-face{font-family:"KJ";font-weight:900;src:url(data:font/woff2;base64,__JP__) format("woff2")}
+.kh{position:absolute;font-family:"KJ",serif;font-weight:900;opacity:0;white-space:nowrap;line-height:1;text-align:center}
+#badge{position:absolute;left:50%;top:120px;transform:translateX(-50%);padding:14px 34px 10px;border-radius:999px;background:var(--pink);color:var(--ink);font-size:46px;letter-spacing:.05em;white-space:nowrap;opacity:0;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+#badge b{font-weight:400;color:#A3123F}
+.plat{border-top-color:var(--pink);box-shadow:0 -24px 60px rgba(255,143,171,.3)}
+.stamp{position:absolute;opacity:0;padding:10px 34px 4px;border:12px solid var(--red);border-radius:20px;color:var(--red);font-size:110px;letter-spacing:.06em;white-space:nowrap;background:rgba(14,16,22,.55)}
+.pp{position:absolute;opacity:0}
+.lbl{position:absolute;opacity:0;font-size:56px;color:var(--paper);white-space:nowrap}
+.big{position:absolute;opacity:0;text-align:center;white-space:nowrap;line-height:1}
+.bw{position:absolute;opacity:0;width:200px;height:140px}
+.fm{position:absolute;opacity:0;width:110px;height:200px}
+.wk{position:absolute;width:150px;height:150px;border-radius:20px;background:#F6F1E7;color:#14161E;font-size:46px;text-align:center;line-height:1.1;padding-top:28px;box-sizing:border-box;opacity:0}
+.st6{position:absolute;opacity:0;width:620px;height:120px;border-radius:24px;background:#F1E5C8;color:#14161E;font-size:72px;line-height:128px;text-align:center}
+.bk{position:absolute;width:170px;height:100px;background:#6B6458;opacity:0;clip-path:polygon(0 30%,50% 0,100% 30%,100% 100%,0 100%)}
+</style>
+</head>
+<body>
+<svg id="filters" style="position:fixed;width:0;height:0"><defs></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="xx" viewBox="0 0 200 200"><path d="M20 20 L180 180 M180 20 L20 180" stroke="#FF3B30" stroke-width="30" stroke-linecap="round"/></symbol>
+  <symbol id="guy" viewBox="0 0 90 170"><circle cx="45" cy="28" r="24" fill="currentColor"/><path d="M45 55 V115 M45 70 L15 100 M45 70 L75 95 M45 115 L22 165 M45 115 L70 165" stroke="currentColor" stroke-width="14" stroke-linecap="round"/></symbol>
+  <symbol id="bowl" viewBox="0 0 200 140"><path d="M10 30 H190 C190 100 150 135 100 135 C50 135 10 100 10 30Z" fill="#3A3F4E"/><ellipse cx="100" cy="30" rx="90" ry="18" fill="#5BAF5B"/><ellipse cx="100" cy="30" rx="60" ry="10" fill="#8FD18F"/></symbol>
+</defs></svg>
+
+<div id="stage">
+  <div id="world">
+    <div id="bgfx"><div class="grid"></div></div>
+
+    <!-- S1 hook: fence, carved bird -->
+    <div class="blob" data-s="1" data-x="140" data-y="170" style="width:800px;height:800px;background:radial-gradient(circle,#8A8270 0,#4A4438 75%)"></div>
+    <div class="obj" id="fn1" data-s="1" data-x="140" data-y="300" style="width:800px;height:500px"><svg viewBox="0 0 800 500"><g stroke="#2A2620" stroke-width="16"><path d="M80 0 V500 M300 0 V500 M520 0 V500 M740 0 V500"/></g><g stroke="#C9C2B4" stroke-width="6" fill="none"><path d="M0 80 H800 M0 200 H800 M0 320 H800 M0 440 H800"/><path d="M40 70 l20 20 m0 -20 l-20 20 M190 70 l20 20 m0 -20 l-20 20 M410 70 l20 20 m0 -20 l-20 20 M630 70 l20 20 m0 -20 l-20 20 M120 190 l20 20 m0 -20 l-20 20 M360 190 l20 20 m0 -20 l-20 20 M600 190 l20 20 m0 -20 l-20 20 M200 310 l20 20 m0 -20 l-20 20 M460 310 l20 20 m0 -20 l-20 20 M690 310 l20 20 m0 -20 l-20 20"/></g></svg></div>
+    <div class="obj" id="bd1" data-s="1" data-x="390" data-y="430" style="width:300px;height:220px"><svg viewBox="0 0 300 220"><path d="M30 140 C40 80 110 60 160 80 C190 40 240 40 270 60 C240 70 220 90 215 110 C250 130 260 170 200 185 C140 200 60 190 30 140Z" fill="#E8C27A"/><path d="M160 80 C130 110 110 140 70 150" stroke="#B8883A" stroke-width="8" fill="none"/><circle cx="235" cy="62" r="7" fill="#14161E"/><path d="M268 58 L295 62 L268 70Z" fill="#C98B4B"/><rect x="120" y="185" width="10" height="30" fill="#6B4A2E"/><rect x="170" y="185" width="10" height="30" fill="#6B4A2E"/></svg></div>
+    <div class="kh" id="kj1" data-s="1" data-x="140" data-y="780" style="width:800px;font-size:110px;color:#F6F1E7">我慢</div>
+
+    <!-- S2 1942, 120,000 -->
+    <div class="blob" data-s="2" data-x="90" data-y="150" style="width:900px;height:900px;background:#3A3530"></div>
+    <div class="big" id="y2" data-s="2" data-x="140" data-y="250" style="width:800px;font-size:110px;color:#E8C27A">1942</div>
+    <div id="bk2" data-s="2" data-x="160" data-y="420" style="position:absolute;width:760px;height:200px"></div>
+    <div class="big" id="n2" data-s="2" data-x="140" data-y="680" style="width:800px;font-size:150px;color:var(--paper)">0</div>
+
+    <!-- S3 citizens, suitcase -->
+    <div class="blob" data-s="3" data-x="90" data-y="150" style="width:900px;height:900px;background:#2A3040"></div>
+    <div class="obj" id="fl3" data-s="3" data-x="250" data-y="330" style="width:300px;height:200px"><svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#F6F1E7"/><g fill="#B71E16"><rect y="0" width="300" height="28"/><rect y="57" width="300" height="28"/><rect y="114" width="300" height="28"/><rect y="171" width="300" height="29"/></g><rect width="130" height="114" fill="#22304A"/></svg></div>
+    <div class="obj" id="sc3" data-s="3" data-x="520" data-y="430" style="width:360px;height:330px"><svg viewBox="0 0 360 330"><rect x="120" y="0" width="120" height="60" rx="20" fill="none" stroke="#6B4A2E" stroke-width="20"/><rect x="0" y="50" width="360" height="280" rx="24" fill="#8A6A3A"/><path d="M0 130 H360" stroke="#6B4A2E" stroke-width="10"/><rect x="40" y="170" width="120" height="70" rx="6" fill="#F1E5C8" transform="rotate(-8 100 205)"/></svg></div>
+
+    <!-- S4 scrap to beauty -->
+    <div class="blob" data-s="4" data-x="90" data-y="150" style="width:900px;height:900px;background:#3A2A1F"></div>
+    <div class="obj" id="cr4" data-s="4" data-x="170" data-y="260" style="width:260px;height:180px"><svg viewBox="0 0 260 180"><rect width="260" height="180" fill="#A88A5A"/><g stroke="#6B4A2E" stroke-width="10"><path d="M0 60 H260 M0 120 H260 M10 10 L250 170"/></g></svg></div>
+    <div class="obj" id="sh4" data-s="4" data-x="650" data-y="270" style="width:200px;height:170px"><svg viewBox="0 0 200 170"><path d="M100 160 L20 70 C30 20 170 20 180 70Z" fill="#F1E5C8"/><g stroke="#C9B89A" stroke-width="6"><path d="M100 160 L60 40 M100 160 L100 30 M100 160 L140 40"/></g></svg></div>
+    <div class="obj" id="bd4" data-s="4" data-x="150" data-y="560" style="width:240px;height:180px"><svg viewBox="0 0 300 220"><path d="M30 140 C40 80 110 60 160 80 C190 40 240 40 270 60 C240 70 220 90 215 110 C250 130 260 170 200 185 C140 200 60 190 30 140Z" fill="#E8C27A"/><circle cx="235" cy="62" r="7" fill="#14161E"/><path d="M268 58 L295 62 L268 70Z" fill="#C98B4B"/></svg></div>
+    <div class="obj" id="ch4" data-s="4" data-x="440" data-y="500" style="width:200px;height:280px"><svg viewBox="0 0 200 280"><rect x="20" y="0" width="20" height="280" fill="#8A6A3A"/><rect x="160" y="0" width="20" height="280" fill="#8A6A3A"/><rect x="20" y="20" width="160" height="16" fill="#8A6A3A"/><rect x="20" y="70" width="160" height="16" fill="#8A6A3A"/><rect x="0" y="150" width="200" height="30" rx="6" fill="#A88A5A"/><rect x="160" y="180" width="20" height="100" fill="#8A6A3A"/><rect x="20" y="180" width="20" height="100" fill="#8A6A3A"/></svg></div>
+    <div class="obj" id="br4" data-s="4" data-x="690" data-y="580" style="width:160px;height:160px"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="70" fill="#F1E5C8"/><g fill="#FF8FAB"><circle cx="80" cy="45" r="20"/><circle cx="113" cy="70" r="20"/><circle cx="100" cy="110" r="20"/><circle cx="60" cy="110" r="20"/><circle cx="47" cy="70" r="20"/></g><circle cx="80" cy="80" r="14" fill="#FFC23D"/></svg></div>
+
+    <!-- S5 我慢 -->
+    <div class="blob" data-s="5" data-x="90" data-y="150" style="width:900px;height:900px;background:#F1E5C8"></div>
+    <div class="kh" id="kj5" data-s="5" data-x="140" data-y="300" style="width:800px;font-size:280px;color:#14161E">我慢</div>
+    <div class="big" id="gm5" data-s="5" data-x="140" data-y="650" style="width:800px;font-size:90px;color:#A3123F">GAMAN</div>
+
+    <!-- S6 next small thing -->
+    <div class="blob" data-s="6" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div class="st6" id="s6a" data-s="6" data-x="230" data-y="300">NOT GIVING UP</div>
+    <div class="st6" id="s6b" data-s="6" data-x="230" data-y="450">NOT PRETENDING</div>
+    <div class="st6" id="s6c" data-s="6" data-x="230" data-y="600" style="background:#E8C27A">NEXT SMALL THING</div>
+
+    <!-- S7 Smithsonian -->
+    <div class="blob" data-s="7" data-x="90" data-y="150" style="width:900px;height:900px;background:#2A2235"></div>
+    <div class="obj" id="ms7" data-s="7" data-x="240" data-y="275" style="width:600px;height:330px"><svg viewBox="0 0 600 330"><path d="M300 0 L600 90 H0Z" fill="#C9C2B4"/><rect x="20" y="90" width="560" height="30" fill="#B8B0A0"/><g fill="#E8E3D9"><rect x="60" y="130" width="50" height="160"/><rect x="180" y="130" width="50" height="160"/><rect x="370" y="130" width="50" height="160"/><rect x="490" y="130" width="50" height="160"/></g><rect x="0" y="290" width="600" height="40" fill="#B8B0A0"/></svg></div>
+    <div class="obj" id="fr7" data-s="7" data-x="360" data-y="620" style="width:360px;height:260px"><svg viewBox="0 0 360 260"><rect width="360" height="260" fill="#C98B4B"/><rect x="24" y="24" width="312" height="212" fill="#F6F1E7"/><path d="M90 180 C100 130 150 115 190 130 C210 100 250 100 270 115 C250 122 240 135 236 150 C262 165 268 192 225 200 C180 210 110 205 90 180Z" fill="#E8C27A"/></svg></div>
+    <div class="big" id="yr7" data-s="7" data-x="140" data-y="170" style="width:800px;font-size:70px;color:#E8C27A">2010</div>
+
+    <!-- S8 your hard stretch -->
+    <div class="blob" data-s="8" data-x="90" data-y="150" style="width:900px;height:900px;background:#173A2A"></div>
+    <div class="obj" id="rd8" data-s="8" data-x="140" data-y="300" style="width:800px;height:420px"><svg viewBox="0 0 800 420"><path d="M0 380 C200 380 250 120 400 120 C550 120 600 380 800 380" stroke="#8A8270" stroke-width="20" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="pp" id="k8" data-s="8" data-x="250" data-y="420" style="width:100px;height:190px;color:#F6F1E7"><svg viewBox="0 0 90 170"><use href="#guy"/></svg></div>
+    <div class="obj" id="bd8" data-s="8" data-x="430" data-y="620" style="width:220px;height:160px"><svg viewBox="0 0 300 220"><path d="M30 140 C40 80 110 60 160 80 C190 40 240 40 270 60 C240 70 220 90 215 110 C250 130 260 170 200 185 C140 200 60 190 30 140Z" fill="#E8C27A"/><circle cx="235" cy="62" r="7" fill="#14161E"/><path d="M268 58 L295 62 L268 70Z" fill="#C98B4B"/></svg></div>
+
+    <!-- S9 CTA -->
+    <div class="blob" id="sun" data-s="9" data-x="40" data-y="80" style="width:1000px;height:1000px;background:radial-gradient(circle,#FFD56B 0,#FFC23D 55%,#E39B00 100%);box-shadow:0 0 220px 60px rgba(255,194,61,.45)"></div>
+    <div class="obj" id="logo9" data-s="9" data-x="240" data-y="230" style="width:600px;height:600px"><svg viewBox="0 0 600 600"><path d="M60 540 H200 V420 H330 V300 H460 V180 H560 V560 H60Z" fill="#0E1016"/><path d="M120 400 L470 70" stroke="#FF3B30" stroke-width="44" stroke-linecap="round"/><path d="M360 60 H490 V190" stroke="#FF3B30" stroke-width="44" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+
+  <div id="hud">
+    <div id="hudShade"></div>
+    <div id="badge">BORROWED WORDS <b>#6</b></div>
+    <div class="cap sm" id="c1a" style="left:50px;top:1180px;font-size:88px;white-space:nowrap">LOCKED IN <span class="hl"><i></i>AMERICAN CAMPS</span></div>
+    <div class="cap sm" id="c1b" style="left:50px;top:1320px;font-size:80px;white-space:nowrap">THEY BUILT <span class="hl g"><i></i>BEAUTY FROM SCRAP</span></div>
+    <div class="cap sm" id="c1c" style="left:50px;top:1320px;font-size:90px;white-space:nowrap">THE WORD: <span class="hl g"><i></i>GAMAN</span></div>
+    <div class="cap sm" id="c2a" style="left:50px;top:1180px;font-size:90px;white-space:nowrap">1942: <span class="hl"><i></i>FORCED INTO CAMPS</span></div>
+    <div class="cap sm" id="c2b" style="left:50px;top:1320px;font-size:72px;white-space:nowrap">ABOUT <span class="hl g"><i></i>120,000</span> JAPANESE AMERICANS</div>
+    <div class="cap sm" id="c3a" style="left:50px;top:1180px;font-size:90px;white-space:nowrap">MOST WERE <span class="hl t"><i></i>U.S. CITIZENS</span></div>
+    <div class="cap sm" id="c3b" style="left:50px;top:1320px;font-size:80px;white-space:nowrap">ONLY <span class="hl g"><i></i>WHAT THEY COULD CARRY</span></div>
+    <div class="cap sm" id="c4a" style="left:50px;top:1180px;font-size:84px;white-space:nowrap">SCRAP WOOD. CRATES. SHELLS.</div>
+    <div class="cap sm" id="c4b" style="left:50px;top:1320px;font-size:88px;white-space:nowrap"><span class="hl g"><i></i>CARVED BIRDS</span>. CHAIRS.</div>
+    <div class="cap sm" id="c4c" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">EVEN <span class="hl g"><i></i>JEWELRY</span></div>
+    <div class="cap sm" id="c5a" style="left:50px;top:1180px;font-size:84px;white-space:nowrap">ENDURING <span class="hl"><i></i>THE UNBEARABLE</span></div>
+    <div class="cap sm" id="c5b" style="left:50px;top:1320px;font-size:80px;white-space:nowrap">WITH <span class="hl g"><i></i>PATIENCE AND DIGNITY</span></div>
+    <div class="cap sm" id="c6a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">NOT <span class="hl t"><i></i>GIVING UP</span></div>
+    <div class="cap sm" id="c6b" style="left:50px;top:1320px;font-size:84px;white-space:nowrap">NOT PRETENDING <span class="hl"><i></i>IT'S FINE</span></div>
+    <div class="cap sm" id="c6c" style="left:50px;top:1320px;font-size:80px;white-space:nowrap">THE NEXT SMALL THING, <span class="hl g"><i></i>WELL</span></div>
+    <div class="cap sm" id="c7a" style="left:50px;top:1180px;font-size:90px;white-space:nowrap">2010: <span class="hl t"><i></i>THE SMITHSONIAN</span></div>
+    <div class="cap sm" id="c7b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">SHOWED <span class="hl g"><i></i>THEIR WORK</span></div>
+    <div class="cap sm" id="c7c" style="left:50px;top:1320px;font-size:90px;white-space:nowrap">"THE ART OF <span class="hl g"><i></i>GAMAN</span>"</div>
+    <div class="cap sm" id="c8a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">YOUR <span class="hl"><i></i>HARD STRETCH</span>?</div>
+    <div class="cap sm" id="c8b" style="left:50px;top:1320px;font-size:80px;white-space:nowrap">YOU DON'T HAVE TO <span class="hl t"><i></i>FEEL FINE</span></div>
+    <div class="cap sm" id="c8c" style="left:50px;top:1320px;font-size:80px;white-space:nowrap">MAKE THE NEXT THING <span class="hl g"><i></i>WELL</span></div>
+    <div class="cap sm" id="h1" style="left:50px;top:1240px;font-size:100px;white-space:nowrap">FOLLOW <span class="hl g"><i></i>UPWARD HABITS</span></div>
+    <div class="cap sm" id="h2" style="left:50px;top:1390px;font-size:64px;white-space:nowrap">FOR MORE WORDS ENGLISH DOESN'T HAVE</div>
+  </div>
+  <div class="vig"></div>
+  <div id="flash"></div>
+</div>
+<div id="dbg"><button id="dPlay">Play</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+
+<script>__GSAP__</script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1080,H=1920,DUR=48.26;
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+const SFX=[];const sfx=(k,t,g=1)=>SFX.push([k,+t.toFixed(3),g]);
+const NS_=9;
+const S={};for(let n=1;n<=NS_;n++)S[n]=[(n-1)*1180,-(n-1)*760];
+const home_=n=>[S[n][0]+540,S[n][1]+960];
+const L=(n,x,y)=>[S[n][0]+x,S[n][1]+y];
+const LBL=['GAMAN','1942','CARRY ONLY','FROM SCRAP','THE MEANING','SMALL THINGS','2010','YOUR TURN','UPWARD HABITS'];
+(function(){const bg=$('#bgfx');
+  for(let n=1;n<=NS_;n++){const p=document.createElement('div');p.className='plat'+(n===NS_?' last':'');p.style.left=(S[n][0]-50)+'px';p.style.top=(S[n][1]+1560)+'px';
+    p.innerHTML=`<b>${LBL[n-1]}</b>`;bg.appendChild(p);}
+  for(let i=0;i<100;i++){const d=document.createElement('div');d.className='mote';const s=8+((i*7)%14);
+    d.style.cssText=`left:${-600+((i*733)%15000)}px;top:${-9600+((i*457)%12100)}px;width:${s}px;height:${s}px;background:${['#FFC23D','#FF3B30','#2EC4B6','#F6F1E7'][i%4]};transform:rotate(${i*31}deg)`;bg.prepend(d);}
+})();
+$$('[data-s]').forEach(el=>{const [ox,oy]=S[el.dataset.s];el.style.left=(ox+ +el.dataset.x)+'px';el.style.top=(oy+ +el.dataset.y)+'px';});

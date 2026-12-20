@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<!-- Made with the Bang Motion skill v1.19.0 by Bang Tutorial (https://youtube.com/bangtutorial) - MIT - https://github.com/bangtutorial/bang-motion -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radio taiso</title>
+<style>
+@font-face{font-family:"Anton";src:url(data:font/woff2;base64,__ANTON__) format("woff2")}
+:root{--bg:#0E1016;--ink:#0E1016;--paper:#F6F1E7;--red:#FF3B30;--gold:#FFC23D;--teal:#2EC4B6;--blue:#4D7CFE;--milk:#9FD3FF;--pink:#FF8FAB}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(120% 80% at 50% 30%,#1A1F2E 0,#0E1016 70%);font-family:"Anton",Impact,sans-serif;color:var(--paper)}
+#world{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0;will-change:transform}
+#bgfx{position:absolute;left:0;top:0}
+.grid{position:absolute;left:-3000px;top:-11000px;width:20000px;height:16000px;opacity:.10;background-image:linear-gradient(#8FA3C8 2px,transparent 2px),linear-gradient(90deg,#8FA3C8 2px,transparent 2px);background-size:120px 120px}
+.mote{position:absolute;width:14px;height:14px;border-radius:3px;background:var(--gold);opacity:.35}
+.plat{position:absolute;width:1180px;height:5200px;background:linear-gradient(#232A3D,#141824 30%);border-top:10px solid var(--milk);box-shadow:0 -24px 60px rgba(159,211,255,.3)}
+.plat.last{border-top-color:var(--red);box-shadow:0 -24px 60px rgba(255,59,48,.35)}
+.plat b{position:absolute;left:40px;top:28px;font-weight:400;font-size:84px;color:rgba(246,241,231,.18);letter-spacing:.02em}
+.blob{position:absolute;border-radius:50%;opacity:0}
+.obj{position:absolute;opacity:0;will-change:transform}
+.obj>svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+.cap{position:absolute;width:980px;text-align:center;font-size:150px;line-height:.98;text-transform:uppercase;color:var(--paper);opacity:0;text-shadow:0 10px 0 rgba(0,0,0,.35)}
+.cap.sm{font-size:118px}
+.w{display:inline-block;white-space:nowrap;margin:0 .07em;opacity:0;will-change:transform,opacity}
+.hl{position:relative;display:inline-block;padding:0 .12em;color:var(--ink);z-index:0;text-shadow:none}
+.hl i{position:absolute;inset:.06em 0 .0em 0;border-radius:.08em;transform:scaleX(0);transform-origin:0 50%;z-index:-1;background:var(--red)}
+.hl.g i{background:var(--gold)} .hl.t i{background:var(--teal)} .hl.m i{background:var(--milk)} .hl.r{color:var(--paper)}
+.lbl{position:absolute;font-size:64px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;opacity:0}
+.num{position:absolute;text-align:center;white-space:nowrap}
+.anno{position:absolute;overflow:visible;opacity:0}
+.anno *{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#hud{position:absolute;inset:0;pointer-events:none}
+#hudShade{position:absolute;inset:0;background:linear-gradient(rgba(14,16,22,0) 50%,rgba(14,16,22,.85) 68%,rgba(14,16,22,.9));opacity:0}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(85% 60% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#dbg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:none;gap:12px;align-items:center;padding:10px 16px;border-radius:14px;background:rgba(14,16,22,.9);color:#cfd5e3;font:13px system-ui;z-index:50}
+#dbg input{width:360px}#dbg span{font-variant-numeric:tabular-nums;min-width:6ch}
+@font-face{font-family:"KJ";font-weight:900;src:url(data:font/woff2;base64,__JP__) format("woff2")}
+.kh{position:absolute;font-family:"KJ",serif;font-weight:900;opacity:0;white-space:nowrap;line-height:1;text-align:center}
+#badge{position:absolute;left:50%;top:120px;transform:translateX(-50%);padding:14px 34px 10px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:46px;letter-spacing:.05em;white-space:nowrap;opacity:0;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+#badge b{font-weight:400;color:var(--red)}
+.plat{border-top-color:var(--gold);box-shadow:0 -24px 60px rgba(255,194,61,.28)}
+.stamp{position:absolute;opacity:0;padding:10px 34px 4px;border:12px solid var(--red);border-radius:20px;color:var(--red);font-size:110px;letter-spacing:.06em;white-space:nowrap;background:rgba(14,16,22,.55)}
+.pp{position:absolute;opacity:0}
+.lbl{position:absolute;opacity:0;font-size:56px;color:var(--paper);white-space:nowrap}
+.big{position:absolute;opacity:0;text-align:center;white-space:nowrap;line-height:1}
+.fl{position:absolute;opacity:0;width:300px;height:200px;border-radius:16px;box-shadow:0 10px 0 rgba(0,0,0,.35);overflow:hidden}
+.cr{position:absolute;opacity:0;width:40px;height:76px}
+.ic{position:absolute;opacity:0;width:200px;height:200px}
+</style>
+</head>
+<body>
+<svg id="filters" style="position:fixed;width:0;height:0"><defs></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="xx" viewBox="0 0 200 200"><path d="M20 20 L180 180 M180 20 L20 180" stroke="#FF3B30" stroke-width="30" stroke-linecap="round"/></symbol>
+  <symbol id="radio" viewBox="0 0 400 320"><path d="M40 300 V140 C40 40 360 40 360 140 V300Z" fill="#8A3A2E"/><path d="M70 290 V150 C70 80 330 80 330 150 V290Z" fill="#C98B4B"/><g stroke="#8A3A2E" stroke-width="10"><path d="M110 120 V280 M150 105 V280 M190 100 V280 M230 100 V280 M270 105 V280"/></g><circle cx="120" cy="290" r="16" fill="#FFC23D"/><circle cx="280" cy="290" r="16" fill="#FFC23D"/></symbol>
+  <symbol id="mini" viewBox="0 0 40 76"><circle cx="20" cy="12" r="11" fill="currentColor"/><path d="M20 24 V50 M20 30 L6 42 M20 30 L34 42 M20 50 L10 74 M20 50 L30 74" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<div id="stage">
+  <div id="world">
+    <div id="bgfx"><div class="grid"></div></div>
+
+    <!-- S1 hook: radio, US vs Japan -->
+    <div class="blob" data-s="1" data-x="140" data-y="170" style="width:800px;height:800px;background:radial-gradient(circle,#FFD56B 0,#E39B00 75%)"></div>
+    <div class="obj" id="rd1" data-s="1" data-x="340" data-y="470" style="width:400px;height:320px"><svg viewBox="0 0 400 320"><use href="#radio"/></svg></div>
+    <svg class="anno" id="wv1" data-s="1" data-x="240" data-y="340" width="600" height="180" viewBox="0 0 600 180"><path d="M200 160 Q300 100 400 160 M150 120 Q300 30 450 120 M100 80 Q300 -40 500 80" stroke="#14161E" stroke-width="14"/></svg>
+    <div class="fl" id="us1" data-s="1" data-x="150" data-y="820" style="background:repeating-linear-gradient(#B22234 0 28px,#F6F1E7 28px 56px)"><div style="position:absolute;left:0;top:0;width:130px;height:112px;background:#3C3B6E"></div></div>
+    <div class="fl" id="jp1" data-s="1" data-x="630" data-y="820" style="background:#F6F1E7"><div style="position:absolute;left:90px;top:40px;width:120px;height:120px;border-radius:50%;background:#BC002D"></div></div>
+
+    <!-- S2 ラジオ体操 -->
+    <div class="blob" data-s="2" data-x="140" data-y="170" style="width:800px;height:800px;background:#F1E8D6"></div>
+    <div class="kh" id="kj2" data-s="2" data-x="140" data-y="400" style="width:800px;font-size:140px;color:#B71E16">ラジオ体操</div>
+    <div class="big" id="pr2" data-s="2" data-x="140" data-y="640" style="width:800px;font-size:64px;color:#8A6A3A;letter-spacing:.08em">RAJIO · TAISO</div>
+
+    <!-- S3 MetLife 1925 NY radio -->
+    <div class="blob" data-s="3" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div class="big" id="y3" data-s="3" data-x="140" data-y="250" style="width:800px;font-size:150px;color:var(--gold)">1925</div>
+    <div class="obj" id="tw3" data-s="3" data-x="230" data-y="400" style="width:240px;height:520px"><svg viewBox="0 0 240 520"><path d="M60 520 V140 L120 60 L180 140 V520Z" fill="#C9CED9"/><path d="M120 60 V0" stroke="#C9CED9" stroke-width="10"/><g fill="#FFC23D"><rect x="80" y="170" width="24" height="30"/><rect x="136" y="170" width="24" height="30"/><rect x="80" y="240" width="24" height="30"/><rect x="136" y="240" width="24" height="30"/><rect x="80" y="310" width="24" height="30"/><rect x="136" y="310" width="24" height="30"/><rect x="80" y="380" width="24" height="30"/><rect x="136" y="380" width="24" height="30"/></g></svg></div>
+    <div class="lbl" id="ml3" data-s="3" data-x="560" data-y="420" style="color:#2EC4B6;font-size:80px">METLIFE</div>
+    <div class="obj" id="rd3" data-s="3" data-x="560" data-y="560" style="width:300px;height:240px"><svg viewBox="0 0 400 320"><use href="#radio"/></svg></div>
+    <div class="lbl" id="ny3" data-s="3" data-x="560" data-y="820" style="font-size:52px;width:300px;text-align:center">NEW YORK</div>
+
+    <!-- S4 worker brings it home -->
+    <div class="blob" data-s="4" data-x="90" data-y="150" style="width:900px;height:900px;background:#1F3A2E"></div>
+    <div class="fl" id="us4" data-s="4" data-x="130" data-y="300" style="width:240px;height:160px;background:repeating-linear-gradient(#B22234 0 22px,#F6F1E7 22px 44px)"><div style="position:absolute;left:0;top:0;width:104px;height:88px;background:#3C3B6E"></div></div>
+    <div class="fl" id="jp4" data-s="4" data-x="710" data-y="300" style="width:240px;height:160px;background:#F6F1E7"><div style="position:absolute;left:72px;top:32px;width:96px;height:96px;border-radius:50%;background:#BC002D"></div></div>
+    <svg class="anno" id="arc4" data-s="4" data-x="250" data-y="260" width="580" height="200" viewBox="0 0 580 200"><path d="M10 190 Q290 -60 570 190" stroke="#FFC23D" stroke-width="10" stroke-dasharray="24 18"/></svg>
+    <div class="pp" id="wk4" data-s="4" data-x="440" data-y="560" style="width:200px;height:360px"><svg viewBox="0 0 200 360"><circle cx="100" cy="50" r="42" fill="#F1C9A0"/><path d="M58 40 C60 0 140 0 142 40 C120 20 80 20 58 40Z" fill="#2A2A30"/><path d="M30 360 V160 C30 110 170 110 170 160 V360Z" fill="#2A3A5A"/><path d="M80 120 L100 190 L120 120Z" fill="#F6F1E7"/><rect x="140" y="250" width="70" height="56" rx="8" fill="#5B4A2E"/></svg></div>
+
+    <!-- S5 1928, every morning -->
+    <div class="blob" data-s="5" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#FF8FAB 0,#D94F75 72%)"></div>
+    <div class="big" id="y5" data-s="5" data-x="140" data-y="260" style="width:800px;font-size:170px;color:var(--paper)">1928</div>
+    <div class="obj" id="sn5" data-s="5" data-x="370" data-y="560" style="width:340px;height:260px"><svg viewBox="0 0 340 260"><circle cx="170" cy="200" r="110" fill="#FFC23D"/><g stroke="#FFC23D" stroke-width="16" stroke-linecap="round"><path d="M170 60 V20 M60 110 L30 80 M280 110 L310 80 M20 200 H0 M320 200 H340"/></g><rect x="0" y="200" width="340" height="60" fill="#D94F75"/></svg></div>
+    <div class="lbl" id="ev5" data-s="5" data-x="140" data-y="840" style="width:800px;text-align:center;font-size:60px;color:#14161E">EVERY MORNING, STILL</div>
+
+    <!-- S6 27 million -->
+    <div class="blob" data-s="6" data-x="90" data-y="150" style="width:900px;height:900px;background:#141B33"></div>
+    <div class="big" id="n6" data-s="6" data-x="140" data-y="250" style="width:800px;font-size:130px;color:var(--gold)">0</div>
+    <div id="cw6" data-s="6" data-x="200" data-y="430" style="position:absolute;width:700px;height:420px"></div>
+
+    <!-- S7 13 moves: animated figure -->
+    <div class="blob" data-s="7" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#2EC4B6 0,#178F84 72%)"></div>
+    <div class="pp" id="fg7" data-s="7" data-x="390" data-y="280" style="width:300px;height:560px"><svg viewBox="0 0 300 560" style="overflow:visible"><g id="tor7"><circle cx="150" cy="70" r="50" fill="#F6F1E7"/><path d="M150 125 V320" stroke="#F6F1E7" stroke-width="34" stroke-linecap="round"/><path id="al7" d="M150 160 L60 260" stroke="#F6F1E7" stroke-width="28" stroke-linecap="round"/><path id="ar7" d="M150 160 L240 260" stroke="#F6F1E7" stroke-width="28" stroke-linecap="round"/></g><path d="M150 320 L90 540 M150 320 L210 540" stroke="#F6F1E7" stroke-width="30" stroke-linecap="round"/></svg></div>
+    <div class="big" id="n7" data-s="7" data-x="150" data-y="300" style="width:260px;font-size:120px;color:#14161E">13</div>
+    <div class="lbl" id="m7" data-s="7" data-x="150" data-y="430" style="width:260px;text-align:center;color:#14161E;font-size:50px">MOVES</div>
+    <div class="big" id="t7" data-s="7" data-x="650" data-y="300" style="width:260px;font-size:120px;color:#14161E">3:00</div>
+
+    <!-- S8 no gym, schools & companies -->
+    <div class="blob" data-s="8" data-x="90" data-y="150" style="width:900px;height:900px;background:#2A2235"></div>
+    <div class="ic" id="db8" data-s="8" data-x="440" data-y="280"><svg viewBox="0 0 200 200"><rect x="20" y="60" width="30" height="80" rx="8" fill="#8A93A8"/><rect x="150" y="60" width="30" height="80" rx="8" fill="#8A93A8"/><rect x="50" y="90" width="100" height="20" fill="#C9CED9"/></svg><svg viewBox="0 0 200 200" style="position:absolute;left:0;top:0;width:200px;height:200px"><use href="#xx"/></svg></div>
+    <div class="obj" id="sc8" data-s="8" data-x="170" data-y="560" style="width:320px;height:300px"><svg viewBox="0 0 320 300"><path d="M20 110 L160 20 L300 110Z" fill="#B71E16"/><rect x="40" y="110" width="240" height="190" fill="#F1E5C8"/><circle cx="160" cy="80" r="20" fill="#F6F1E7"/><g fill="#4D7CFE"><rect x="70" y="140" width="40" height="40"/><rect x="140" y="140" width="40" height="40"/><rect x="210" y="140" width="40" height="40"/></g><rect x="135" y="220" width="50" height="80" fill="#5B4A2E"/></svg></div>
+    <div class="obj" id="of8" data-s="8" data-x="610" data-y="500" style="width:260px;height:360px"><svg viewBox="0 0 260 360"><rect x="20" y="0" width="220" height="360" fill="#5B6684"/><g fill="#FFC23D"><rect x="50" y="30" width="50" height="40"/><rect x="160" y="30" width="50" height="40"/><rect x="50" y="100" width="50" height="40"/><rect x="160" y="100" width="50" height="40"/><rect x="50" y="170" width="50" height="40"/><rect x="160" y="170" width="50" height="40"/><rect x="50" y="240" width="50" height="40"/><rect x="160" y="240" width="50" height="40"/></g></svg></div>
+
+    <!-- S9 stiff back, travel -->
+    <div class="blob" data-s="9" data-x="90" data-y="150" style="width:900px;height:900px;background:#3A2A1F"></div>
+    <div class="obj" id="sk9" data-s="9" data-x="200" data-y="520" style="width:260px;height:320px"><svg viewBox="0 0 260 320"><rect x="30" y="60" width="200" height="250" rx="26" fill="#4D7CFE"/><path d="M90 60 V20 H170 V60" stroke="#2A2A30" stroke-width="16" fill="none"/><path d="M30 140 H230 M30 220 H230" stroke="#2E4FB0" stroke-width="10"/></svg></div>
+    <div class="pp" id="bk9" data-s="9" data-x="560" data-y="320" style="width:300px;height:520px"><svg viewBox="0 0 300 520"><circle cx="190" cy="60" r="48" fill="#F6F1E7"/><path d="M180 110 C160 200 150 260 140 320" stroke="#F6F1E7" stroke-width="32" fill="none" stroke-linecap="round"/><path d="M170 160 L240 240 M170 160 L100 230" stroke="#F6F1E7" stroke-width="26" stroke-linecap="round"/><path d="M140 320 L90 510 M140 320 L200 510" stroke="#F6F1E7" stroke-width="28" stroke-linecap="round"/><path id="zap9" d="M70 220 L120 250 L90 270 L140 300" stroke="#FF3B30" stroke-width="14" fill="none" stroke-linejoin="round" opacity="0"/></svg></div>
+
+    <!-- S10 tomorrow, 3 minutes -->
+    <div class="blob" data-s="10" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#FFC23D 0,#E39B00 75%)"></div>
+    <div class="obj" id="tm10" data-s="10" data-x="370" data-y="270" style="width:340px;height:340px"><svg viewBox="0 0 340 340"><circle cx="170" cy="180" r="150" fill="#F6F1E7" stroke="#14161E" stroke-width="16"/><rect x="140" y="0" width="60" height="30" rx="8" fill="#14161E"/><path id="sw10" d="M170 180 V60" stroke="#FF3B30" stroke-width="14" stroke-linecap="round"/><circle cx="170" cy="180" r="12" fill="#14161E"/></svg></div>
+    <div class="big" id="tt10" data-s="10" data-x="290" data-y="650" style="width:500px;font-size:120px;color:#14161E">3:00</div>
+
+    <!-- S11 CTA -->
+    <div class="blob" id="sun" data-s="11" data-x="40" data-y="80" style="width:1000px;height:1000px;background:radial-gradient(circle,#FFD56B 0,#FFC23D 55%,#E39B00 100%);box-shadow:0 0 220px 60px rgba(255,194,61,.45)"></div>
+    <div class="obj" id="logo11" data-s="11" data-x="240" data-y="230" style="width:600px;height:600px"><svg viewBox="0 0 600 600"><path d="M60 540 H200 V420 H330 V300 H460 V180 H560 V560 H60Z" fill="#0E1016"/><path d="M120 400 L470 70" stroke="#FF3B30" stroke-width="44" stroke-linecap="round"/><path d="M360 60 H490 V190" stroke="#FF3B30" stroke-width="44" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+
+  <div id="hud">
+    <div id="hudShade"></div>
+    <div id="badge">OLD METHODS THAT STILL WORK <b>#6</b></div>
+    <div class="cap sm" id="c1a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">AMERICA INVENTED THIS</div>
+    <div class="cap sm" id="c1b" style="left:50px;top:1320px;font-size:92px;white-space:nowrap"><span class="hl g"><i></i>3-MINUTE</span> MORNING ROUTINE</div>
+    <div class="cap sm" id="c1c" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">JAPAN <span class="hl"><i></i>NEVER STOPPED</span></div>
+    <div class="cap sm" id="c2a" style="left:50px;top:1180px"><span class="hl g"><i></i>RAJIO TAISO</span></div>
+    <div class="cap sm" id="c2b" style="left:50px;top:1320px">"RADIO EXERCISES"</div>
+    <div class="cap sm" id="c3a" style="left:50px;top:1180px">IN <span class="hl g"><i></i>1925</span></div>
+    <div class="cap sm" id="c3b" style="left:50px;top:1320px;font-size:84px;white-space:nowrap"><span class="hl t"><i></i>METLIFE</span>, AN AMERICAN INSURER</div>
+    <div class="cap sm" id="c3c" style="left:50px;top:1180px;font-size:82px;white-space:nowrap">BROADCAST MORNING EXERCISES</div>
+    <div class="cap sm" id="c3d" style="left:50px;top:1320px">ON <span class="hl"><i></i>NEW YORK RADIO</span></div>
+    <div class="cap sm" id="c4a" style="left:50px;top:1180px;font-size:84px;white-space:nowrap">A JAPANESE INSURANCE WORKER</div>
+    <div class="cap sm" id="c4b" style="left:50px;top:1320px">BROUGHT IT <span class="hl g"><i></i>HOME</span></div>
+    <div class="cap sm" id="c5a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">JAPAN'S VERSION: <span class="hl g"><i></i>1928</span></div>
+    <div class="cap sm" id="c5b" style="left:50px;top:1320px;font-size:92px;white-space:nowrap">STILL AIRS <span class="hl t"><i></i>EVERY MORNING</span></div>
+    <div class="cap sm" id="c6a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">TODAY: <span class="hl g"><i></i>~27 MILLION</span> PEOPLE</div>
+    <div class="cap sm" id="c6b" style="left:50px;top:1320px"><span class="hl t"><i></i>2+ TIMES</span> A WEEK</div>
+    <div class="cap sm" id="c7a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap"><span class="hl g"><i></i>13 MOVES</span>, ~3 MINUTES</div>
+    <div class="cap sm" id="c7b" style="left:50px;top:1320px;font-size:92px;white-space:nowrap">ARM SWINGS. SIDE BENDS.</div>
+    <div class="cap sm" id="c7c" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">TWISTS. DEEP BREATHS.</div>
+    <div class="cap sm" id="c8a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">NO GYM. NO EQUIPMENT.</div>
+    <div class="cap sm" id="c8b" style="left:50px;top:1320px;font-size:88px;white-space:nowrap"><span class="hl g"><i></i>SCHOOLS &amp; COMPANIES</span> USE IT</div>
+    <div class="cap sm" id="c9a" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">PERFECT FOR A <span class="hl"><i></i>STIFF BACK</span></div>
+    <div class="cap sm" id="c9b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">AFTER HOLIDAY TRAVEL</div>
+    <div class="cap sm" id="c10a" style="left:50px;top:1180px">TRY IT <span class="hl g"><i></i>TOMORROW</span></div>
+    <div class="cap sm" id="c10b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">3 MINUTES. <span class="hl t"><i></i>JUST MOVE.</span></div>
+    <div class="cap sm" id="h1" style="left:50px;top:1240px;font-size:100px;white-space:nowrap">FOLLOW <span class="hl g"><i></i>UPWARD HABITS</span></div>
+    <div class="cap sm" id="h2" style="left:50px;top:1390px;font-size:88px">FOR MORE OLD METHODS THAT STILL WORK</div>
+  </div>
+  <div class="vig"></div>
+  <div id="flash"></div>
+</div>
+<div id="dbg"><button id="dPlay">Play</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+
+<script>__GSAP__</script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1080,H=1920,DUR=54.5;
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+const SFX=[];const sfx=(k,t,g=1)=>SFX.push([k,+t.toFixed(3),g]);
+const NS_=11;
+const S={};for(let n=1;n<=NS_;n++)S[n]=[(n-1)*1180,-(n-1)*760];
+const home_=n=>[S[n][0]+540,S[n][1]+960];
+const L=(n,x,y)=>[S[n][0]+x,S[n][1]+y];
+const LBL=['3 MINUTES','RAJIO TAISO','1925','THE TRIP','1928','27 MILLION','13 MOVES','NO GYM','STIFF BACK','TOMORROW','UPWARD HABITS'];
+(function(){const bg=$('#bgfx');
+  for(let n=1;n<=NS_;n++){const p=document.createElement('div');p.className='plat'+(n===NS_?' last':'');p.style.left=(S[n][0]-50)+'px';p.style.top=(S[n][1]+1560)+'px';
+    p.innerHTML=`<b>${LBL[n-1]}</b>`;bg.appendChild(p);}
+  for(let i=0;i<100;i++){const d=document.createElement('div');d.className='mote';const s=8+((i*7)%14);
+    d.style.cssText=`left:${-600+((i*733)%15000)}px;top:${-9600+((i*457)%12100)}px;width:${s}px;height:${s}px;background:${['#FFC23D','#FF3B30','#2EC4B6','#F6F1E7'][i%4]};transform:rotate(${i*31}deg)`;bg.prepend(d);}
+})();
+$$('[data-s]').forEach(el=>{const [ox,oy]=S[el.dataset.s];el.style.left=(ox+ +el.dataset.x)+'px';el.style.top=(oy+ +el.dataset.y)+'px';});
+/* directional motion blur */
+const defs=$('#filters defs');let fc=0;
+function makeBlur(){const id='mb'+(fc++),NS='http://www.w3.org/2000/svg';const f=document.createElementNS(NS,'filter');f.id=id;
+  f.setAttribute('x','-70%');f.setAttribute('y','-70%');f.setAttribute('width','240%');f.setAttribute('height','240%');
+  const g=document.createElementNS(NS,'feGaussianBlur');g.setAttribute('stdDeviation','0 0');f.appendChild(g);defs.appendChild(f);return {url:`url(#${id})`,node:g};}
+function blurTween(tl,targets,at,from,to,dur,{ease='power3.out',ax=1,ay=.08}={}){const b=makeBlur(),o={v:from};tl.set(targets,{filter:b.url},at);
+  tl.to(o,{v:to,duration:dur,ease,onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v*ax).toFixed(2)} ${(o.v*ay).toFixed(2)}`);}},at);tl.set(targets,{filter:'none'},at+dur);}
+const VERT={ax:.1,ay:1},HORZ={ax:1,ay:.1};
+
+/* split captions into words */
+$$('.cap').forEach(el=>{const out=[];el.childNodes.forEach(n=>{if(n.nodeType===3){n.textContent.split(/\s+/).filter(Boolean).forEach(w=>{const s=document.createElement('span');s.className='w';s.textContent=w;out.push(s);});}
+  else{const s=document.createElement('span');s.className='w';s.appendChild(n.cloneNode(true));out.push(s);}});el.textContent='';out.forEach(s=>el.appendChild(s));});
+
+const tl=gsap.timeline({paused:true});const rig=$('#world');
+const words=el=>$$('.w',el);
+const say=(sel,at,{dur=.42,st=.07,mode='pop'}={})=>{const el=$(sel),ws=words(el);tl.set(el,{opacity:1},at);
+  tl.fromTo(ws,{opacity:0,scale:1.6,yPercent:-20},{opacity:1,scale:1,yPercent:0,duration:dur,ease:'back.out(2.2)',stagger:st,immediateRender:false},at);
+  blurTween(tl,el,at,16,0,dur+st*ws.length,VERT);sfx('tick',at,.5);
+  $$('.hl i',el).forEach((h,i)=>{const t=at+st*ws.length+.05+i*.2;tl.fromTo(h,{scaleX:0},{scaleX:1,duration:.3,ease:'power3.out',immediateRender:false},t);sfx('swish',t,.5);});};
+const unsay=(sel,at,{dur=.22}={})=>{const el=$(sel),ws=words(el);tl.to(ws,{opacity:0,scale:.8,yPercent:30,duration:dur,ease:'power2.in',stagger:.015},at);tl.set(el,{opacity:0},at+dur+.15);};
+let fseed=0;
+const fly=(sel,at,{from={x:0,y:500,rotate:10,scale:.9},dur=.8,ease='back.out(1.4)',float=true,amp=18,snd='pop'}={})=>{const els=typeof sel==='string'?$$(sel):[sel];els.forEach(el=>{
+  tl.fromTo(el,{opacity:0,...from},{opacity:1,x:0,y:0,rotate:0,scale:1,duration:dur,ease,immediateRender:false},at);
+  blurTween(tl,el,at,30,0,dur*.6,Math.abs(from.x||0)>Math.abs(from.y||0)?HORZ:VERT);
+  if(float){const k=(fseed++%5);tl.to(el,{y:-amp,rotate:k%2?1.4:-1.4,duration:1.3+k*.11,ease:'sine.inOut',yoyo:true,repeat:-1},at+dur);}});
+  if(snd)sfx(snd,at+.05,.8);};
+const show=(sel,at,d=.35)=>tl.fromTo(sel,{opacity:0,y:20},{opacity:1,y:0,duration:d,ease:'power3.out',immediateRender:false},at);
+const hide=(sel,at,d=.25)=>tl.to(sel,{opacity:0,duration:d},at);
+const draw=(sel,at,dur=.5)=>{const p=$(sel);tl.set(p,{opacity:1},at);const o={v:0};tl.set(p,{clipPath:'inset(0 100% 0 0)'},0);
+  tl.to(o,{v:1,duration:dur,ease:'power2.inOut',onUpdate(){p.style.clipPath=`inset(-40px ${(1-o.v)*100}% -40px -40px)`;}},at);};
+const blob=(n,at)=>tl.fromTo(`.blob[data-s="${n}"]`,{opacity:0,scale:.2},{opacity:1,scale:1,duration:.9,ease:'back.out(1.3)',immediateRender:false},at);
+const count=(sel,at,dur,fn)=>{const el=$(sel),o={v:0};tl.to(o,{v:1,duration:dur,ease:'none',onUpdate(){el.textContent=fn(o.v);}},at);tl.call(()=>{el.textContent=fn(0)},null,0);};
+
+/* camera + shake (deterministic: sine of timeline time) */
+const C={x:540,y:960,z:1},K={a:0};
+function applyCam(){const t=tl.time(),sx=K.a*Math.sin(t*97),sy=K.a*Math.cos(t*83);
+  rig.style.transform=`translate(${540-C.x*C.z+sx}px,${960-C.y*C.z+sy}px) scale(${C.z})`;}
+const look=(at,x,y,z,dur=1.2,ease='sine.inOut')=>tl.to(C,{x,y,z,duration:dur,ease},at);
+const travel=(at,n,{dur=.7,z=1.05}={})=>{const [x,y]=home_(n);tl.to(C,{x,y,z,duration:dur,ease:'expo.inOut'},at);
+  const b=makeBlur();tl.set(rig,{filter:b.url},at);const o={v:0};
+  tl.to(o,{keyframes:[{v:24,duration:dur/2,ease:'power2.in'},{v:0,duration:dur/2,ease:'power2.out'}],onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v).toFixed(2)} ${(o.v*.64).toFixed(2)}`);}},at);
+  tl.set(rig,{filter:'none'},at+dur);sfx('whoosh',at+dur*.15,1);};
+const shake=(at,a=18,d=.45)=>{tl.set(K,{a},at);tl.to(K,{a:0,duration:d,ease:'power2.out'},at);};
+const breath=(a,b,z)=>tl.to(C,{z,duration:b-a,ease:'sine.inOut'},a);
+tl.eventCallback('onUpdate',applyCam);
+
+tl.fromTo('#bgfx .mote',{y:0},{y:-900,rotate:'+=180',duration:DUR,ease:'none'},0);
+tl.to('#bgfx .grid',{x:-120,y:120,duration:DUR,ease:'none'},0);
+const badgeIn=at=>{tl.fromTo('#badge',{opacity:0,y:-80,scale:.7},{opacity:1,y:0,scale:1,duration:.45,ease:'back.out(2)',immediateRender:false},at);sfx('swoosh',at,.6);};
+const pairOut=(a,b,at)=>{unsay(a,at);if(b)unsay(b,at);};
+const popIn=(sel,at,snd='pop',g=.6)=>{tl.fromTo(sel,{opacity:0,scale:.3},{opacity:1,scale:1,duration:.3,ease:'back.out(3)',immediateRender:false},at);if(snd)sfx(snd,at,g);};
+const pops=(sel,at,st=.12,snd='pop',g=.45)=>{$$(sel).forEach((el,i)=>popIn(el,at+i*st,snd,g));};
+{const w=$('#cw6'),CC=['#F6F1E7','#FFC23D','#2EC4B6','#FF8FAB','#4D7CFE'];for(let i=0;i<36;i++){const d=document.createElement('div');d.className='cr c6';d.style.left=(i%12)*58+'px';d.style.top=Math.floor(i/12)*120+'px';d.style.color=CC[i%5];d.innerHTML='<svg viewBox="0 0 40 76" style="width:40px;height:76px"><use href="#mini"/></svg>';w.appendChild(d);}}
+const SO='150 160';
+
+/* S1 0–5.15 hook */
+{const [x,y]=home_(1);tl.set(C,{x,y:y-60,z:1.3},0);}
+tl.fromTo('#rd1',{opacity:0,scale:3,rotate:-8},{opacity:1,scale:1,rotate:0,duration:.28,ease:'power4.in',immediateRender:false},0);
+blurTween(tl,'#rd1',0,30,0,.3,VERT);
+sfx('boom',0.27,1);shake(0.3,24,.5);blob(1,0.3);
+tl.fromTo('#flash',{opacity:0},{opacity:.45,duration:.04,immediateRender:false},0.28);tl.to('#flash',{opacity:0,duration:.35},0.32);
+say('#c1a',0.12);
+tl.set('#wv1',{opacity:1},0.6);tl.fromTo('#wv1',{scale:.8},{scale:1.08,duration:.4,yoyo:true,repeat:5,ease:'sine.inOut',immediateRender:false},0.6);
+popIn('#us1',1.0,'pop',.5);
+say('#c1b',1.6);
+look(0.3,...L(1,540,860),1.0,1.2,'power2.inOut');
+badgeIn(2.2);
+pairOut('#c1a','#c1b',3.14);
+say('#c1c',3.17);
+popIn('#jp1',3.3,'ding',.7);tl.to('#us1',{opacity:.35,duration:.3},3.4);
+tl.to('#jp1',{y:-20,duration:.2,yoyo:true,repeat:3},3.8);
+
+/* S2 5.15–8.85 rajio taiso */
+unsay('#c1c',5.15);
+travel(5.18,2,{dur:.4,z:1.05});
+blob(2,5.22);
+say('#c2a',5.36);
+tl.fromTo('#kj2',{opacity:0,y:-60,scale:.6},{opacity:1,y:0,scale:1,duration:.45,ease:'back.out(2)',immediateRender:false},5.4);sfx('gong',5.45,.6);
+tl.fromTo('#pr2',{opacity:0,y:30},{opacity:1,y:0,duration:.4,immediateRender:false},5.85);
+say('#c2b',7.06);sfx('ding',7.1,.5);
+look(5.25,...L(2,540,930),.95,.5,'power2.inOut');
+
+/* S3 8.85–17.1 MetLife */
+pairOut('#c2a','#c2b',8.85);
+travel(8.88,3,{dur:.4,z:1.0});
+blob(3,8.92);
+say('#c3a',9.11);
+popIn('#y3',9.25,'impact',.7);
+say('#c3b',10.52);
+fly('#tw3',10.6,{from:{x:0,y:400,rotate:0,scale:.7},float:false,snd:'whoosh'});
+tl.fromTo('#ml3',{opacity:0,x:40},{opacity:1,x:0,duration:.3,immediateRender:false},11.0);sfx('tick2',11.0,.5);
+pairOut('#c3a','#c3b',13.4);
+say('#c3c',13.43);
+popIn('#rd3',13.6,'pop',.6);
+tl.to('#rd3',{scale:1.06,duration:.25,yoyo:true,repeat:5,ease:'sine.inOut'},14.0);
+say('#c3d',15.4);
+tl.fromTo('#ny3',{opacity:0},{opacity:1,duration:.3,immediateRender:false},15.45);sfx('ding',15.5,.5);
+look(8.95,...L(3,540,920),.95,.5,'power2.inOut');
+
+/* S4 17.1–22.35 brought it home */
+pairOut('#c3c','#c3d',17.1);
+travel(17.13,4,{dur:.4,z:1.0});
+blob(4,17.17);
+say('#c4a',17.35);
+popIn('#us4',17.5,'pop',.5);
+tl.fromTo('#wk4',{opacity:0,y:60},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},17.8);sfx('swoosh',17.8,.5);
+say('#c4b',20.66);
+draw('#arc4',20.7,.7);sfx('whooshbig',20.7,.5);
+popIn('#jp4',21.3,'ding',.7);
+look(17.2,...L(4,540,920),.95,.5,'power2.inOut');
+
+/* S5 22.35–27.7 1928 */
+pairOut('#c4a','#c4b',22.35);
+travel(22.38,5,{dur:.4,z:1.0});
+blob(5,22.42);
+say('#c5a',22.6);
+tl.fromTo('#y5',{opacity:0,scale:2.4},{opacity:1,scale:1,duration:.25,ease:'power4.in',immediateRender:false},23.6);sfx('impact',23.85,.9);shake(23.87,12,.3);
+say('#c5b',25.6);
+tl.fromTo('#sn5',{opacity:0,y:120},{opacity:1,y:0,duration:.8,ease:'power2.out',immediateRender:false},25.65);sfx('riser',25.65,.4);
+tl.fromTo('#ev5',{opacity:0},{opacity:1,duration:.3,immediateRender:false},26.3);
+look(22.45,...L(5,540,920),.95,.5,'power2.inOut');
+
+/* S6 27.7–32.6 27 million */
+pairOut('#c5a','#c5b',27.7);
+travel(27.73,6,{dur:.4,z:1.0});
+blob(6,27.77);
+say('#c6a',28.46);
+tl.set('#n6',{opacity:1},28.5);count('#n6',28.5,1.4,v=>Math.round(27000000*v).toLocaleString('en-US'));sfx('riser',28.5,.4);sfx('impact',29.9,.8);
+$$('.c6').forEach((el,i)=>{const at=28.6+i*.035;tl.fromTo(el,{opacity:0,y:30},{opacity:1,y:0,duration:.2,immediateRender:false},at);if(i%6==0)sfx('tick',at,.35);});
+say('#c6b',30.91);
+tl.to('.c6',{y:-16,duration:.2,yoyo:true,repeat:1,stagger:.02},31.0);
+look(27.8,...L(6,540,920),.95,.5,'power2.inOut');
+
+/* S7 32.6–39.2 13 moves */
+pairOut('#c6a','#c6b',32.6);
+travel(32.63,7,{dur:.4,z:1.0});
+blob(7,32.67);
+say('#c7a',32.87);
+popIn('#n7',33.0,'pop',.6);tl.fromTo('#m7',{opacity:0},{opacity:1,duration:.3,immediateRender:false},33.1);popIn('#t7',33.6,'tick2',.6);
+tl.fromTo('#fg7',{opacity:0,y:60},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},33.2);
+say('#c7b',35.41,{st:.3});
+tl.to('#al7',{rotation:110,svgOrigin:SO,duration:.3,yoyo:true,repeat:3,ease:'sine.inOut'},35.45);tl.to('#ar7',{rotation:-110,svgOrigin:SO,duration:.3,yoyo:true,repeat:3,ease:'sine.inOut'},35.45);[35.45,35.75,36.05,36.35].forEach(t=>sfx('swish',t,.35));
+tl.to('#tor7',{rotation:18,svgOrigin:'150 320',duration:.35,yoyo:true,repeat:1,ease:'sine.inOut'},36.6);sfx('swoosh',36.6,.4);
+pairOut('#c7a','#c7b',37.25);
+say('#c7c',37.28,{st:.3});
+tl.to('#fg7',{scaleX:.7,duration:.3,yoyo:true,repeat:1,ease:'sine.inOut'},37.35);sfx('whoosh',37.35,.4);
+tl.to('#fg7',{scale:1.08,duration:.5,yoyo:true,repeat:1,ease:'sine.inOut'},38.0);
+look(32.7,...L(7,540,920),.95,.5,'power2.inOut');
+
+/* S8 39.2–44.05 no gym */
+pairOut('#c7c',null,39.2);
+travel(39.23,8,{dur:.4,z:1.0});
+blob(8,39.27);
+say('#c8a',39.46,{st:.25});
+popIn('#db8',39.6,'slash',.7);
+say('#c8b',41.23);
+fly('#sc8',41.3,{from:{x:-300,y:0,rotate:0,scale:.6},float:false,snd:'whoosh'});
+fly('#of8',41.7,{from:{x:300,y:0,rotate:0,scale:.6},float:false,snd:'whoosh'});
+look(39.3,...L(8,540,920),.95,.5,'power2.inOut');
+
+/* S9 44.05–47.3 stiff back */
+pairOut('#c8a','#c8b',44.05);
+travel(44.08,9,{dur:.4,z:1.0});
+blob(9,44.12);
+say('#c9a',44.27);
+tl.fromTo('#bk9',{opacity:0},{opacity:1,duration:.3,immediateRender:false},44.4);
+tl.to('#zap9',{opacity:1,duration:.05,yoyo:true,repeat:6},44.9);sfx('impact',44.95,.6);
+say('#c9b',45.7);
+fly('#sk9',45.75,{from:{x:-300,y:0,rotate:-10,scale:.6},float:false,snd:'pop'});
+look(44.15,...L(9,540,920),.95,.5,'power2.inOut');
+
+/* S10 47.3–50.75 tomorrow */
+pairOut('#c9a','#c9b',47.3);
+travel(47.33,10,{dur:.4,z:1.0});
+blob(10,47.37);
+say('#c10a',47.53);
+popIn('#tm10',47.65,'click',.7);
+say('#c10b',48.89,{st:.2});
+tl.fromTo('#tt10',{opacity:0},{opacity:1,duration:.3,immediateRender:false},48.95);
+tl.to('#sw10',{rotation:360,svgOrigin:'170 180',duration:1.6,ease:'none'},49.0);[49.2,49.6,50.0].forEach(t=>sfx('tick',t,.4));
+look(47.4,...L(10,540,920),.95,.5,'power2.inOut');
+
+/* S11 50.75–54.5 CTA */
+pairOut('#c10a','#c10b',50.75);
+tl.to('#badge',{opacity:0,y:-60,duration:.3},50.75);
+look(50.75,...L(9,700,500),.3,.9,'power3.inOut');sfx('whooshbig',50.75,1);
+tl.to('#hudShade',{opacity:1,duration:.5},50.8);
+say('#h1',50.93);
+blob(11,51.05);
+fly('#logo11',51.25,{from:{x:0,y:-300,rotate:-10,scale:.3},amp:12,snd:'gong'});
+look(51.35,...L(11,540,820),.8,1.1,'power3.inOut');
+say('#h2',52.23,{st:.07});shake(53.0,10,.3);sfx('impact',53.05,.8);
+breath(53.1,54.45,.74);
+tl.to({},{duration:.01},DUR-.01);
+/* controls */
+const q=new URLSearchParams(location.search);
+function start(){tl.play(0);}
+tl.eventCallback('onComplete',()=>start());
+window.OPENER={W,H,DURATION:DUR,tl,SFX,ready:false,seek(t){tl.pause(t,false);applyCam();},play:start};
+addEventListener('keydown',e=>{if(/^[rR]$/.test(e.key))start();if(e.code==='Space'){e.preventDefault();tl.paused()?tl.play():tl.pause();}});
+if(q.has('debug')){const dbg=$('#dbg');dbg.style.display='flex';const sc=$('#dScrub'),ck=$('#dClock');let drag=false;
+  gsap.ticker.add(()=>{if(!drag)sc.value=String(tl.time()/DUR*1000);ck.textContent=tl.time().toFixed(2)+'s';$('#dPlay').textContent=tl.paused()?'Play':'Pause';});
+  sc.addEventListener('pointerdown',()=>{drag=true;tl.pause();});addEventListener('pointerup',()=>drag=false);
+  sc.addEventListener('input',()=>{tl.pause();tl.time(sc.value/1000*DUR);});$('#dPlay').onclick=()=>tl.paused()?tl.play():tl.pause();}
+document.fonts.ready.then(()=>{tl.pause(0,false);applyCam();window.OPENER.ready=true;if(q.has('clean'))return;start();});
+</script>
+</body></html>

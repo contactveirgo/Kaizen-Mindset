@@ -1,0 +1,147 @@
+#badge{position:absolute;left:50%;top:120px;transform:translateX(-50%);padding:14px 34px 10px;border-radius:999px;background:var(--red);color:var(--paper);font-size:46px;letter-spacing:.05em;white-space:nowrap;opacity:0;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+#badge b{font-weight:400;color:var(--gold)}
+.plat{border-top-color:var(--red);box-shadow:0 -24px 60px rgba(255,59,48,.28)}
+.stamp{position:absolute;opacity:0;padding:10px 34px 4px;border:12px solid var(--red);border-radius:20px;color:var(--red);font-size:110px;letter-spacing:.06em;white-space:nowrap;background:rgba(14,16,22,.55)}
+.pp{position:absolute;opacity:0}
+.lbl{position:absolute;opacity:0;font-size:56px;color:var(--paper);white-space:nowrap}
+.big{position:absolute;opacity:0;text-align:center;white-space:nowrap;line-height:1}
+.mw{position:absolute;opacity:0;width:110px;height:100px;border-radius:30px;background:linear-gradient(#FFFFFF,#E9E4DA);box-shadow:inset 0 -12px 0 rgba(0,0,0,.08),0 8px 0 rgba(0,0,0,.3)}
+.kd{position:absolute;opacity:0;width:36px;height:68px}
+.bar{position:absolute;opacity:0;width:200px;bottom:auto;transform-origin:50% 100%;border-radius:16px 16px 0 0}
+</style>
+</head>
+<body>
+<svg id="filters" style="position:fixed;width:0;height:0"><defs></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="xx" viewBox="0 0 200 200"><path d="M20 20 L180 180 M180 20 L20 180" stroke="#FF3B30" stroke-width="30" stroke-linecap="round"/></symbol>
+  <symbol id="mini" viewBox="0 0 40 76"><circle cx="20" cy="12" r="11" fill="currentColor"/><path d="M20 24 V50 M20 30 L6 42 M20 30 L34 42 M20 50 L10 74 M20 50 L30 74" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></symbol>
+  <symbol id="kid" viewBox="0 0 90 140"><circle cx="45" cy="26" r="22" fill="currentColor"/><path d="M45 50 V95 M45 62 L18 86 M45 62 L72 80 M45 95 L26 135 M45 95 L66 135" stroke="currentColor" stroke-width="13" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<div id="stage">
+  <div id="world">
+    <div id="bgfx"><div class="grid"></div></div>
+
+    <!-- S1 hook + not so fast -->
+    <div class="blob" data-s="1" data-x="140" data-y="170" style="width:800px;height:800px;background:radial-gradient(circle,#FF8FAB 0,#D94F75 72%)"></div>
+    <div class="obj" id="pl1" data-s="1" data-x="290" data-y="640" style="width:500px;height:170px"><svg viewBox="0 0 500 170"><ellipse cx="250" cy="90" rx="240" ry="70" fill="#F6F1E7"/><ellipse cx="250" cy="80" rx="190" ry="48" fill="#E9E4DA"/></svg></div>
+    <div class="mw" id="m1" data-s="1" data-x="440" data-y="560" style="width:200px;height:170px;border-radius:50px"></div>
+    <div class="big" id="eq1" data-s="1" data-x="140"  data-y="290" style="width:800px;font-size:66px;color:#14161E;text-align:center;white-space:nowrap">SELF-CONTROL = FUTURE</div>
+    <div class="stamp" id="ns1" data-s="1" data-x="220" data-y="420" style="transform:rotate(-8deg);border-color:var(--gold);color:var(--gold)">NOT SO FAST</div>
+
+    <!-- S2 original Stanford: 1 now or 2 -->
+    <div class="blob" data-s="2" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div class="pp" id="kd2" data-s="2" data-x="200" data-y="420" style="width:200px;height:310px;color:#FFC23D"><svg viewBox="0 0 90 140"><use href="#kid"/></svg></div>
+    <div class="obj" id="tb2" data-s="2" data-x="150" data-y="720" style="width:780px;height:60px;border-radius:14px;background:#8A6A3A"></div>
+    <div class="mw" id="m2a" data-s="2" data-x="460" data-y="620"></div>
+    <div class="mw" id="m2b" data-s="2" data-x="700" data-y="620"></div>
+    <div class="mw" id="m2c" data-s="2" data-x="820" data-y="620"></div>
+    <div class="big" id="nw2" data-s="2" data-x="410" data-y="480" style="width:210px;font-size:64px;color:var(--paper)">NOW</div>
+    <div class="big" id="wt2" data-s="2" data-x="690" data-y="480" style="width:260px;font-size:64px;color:var(--gold)">WAIT</div>
+
+    <!-- S3 waited -> better teens -->
+    <div class="blob" data-s="3" data-x="90" data-y="150" style="width:900px;height:900px;background:#1F3A2E"></div>
+    <div class="obj" id="gr3" data-s="3" data-x="190" data-y="330" style="width:700px;height:520px"><svg viewBox="0 0 700 520"><path d="M40 20 V480 H680" stroke="#8A93A8" stroke-width="12" fill="none" stroke-linecap="round"/><path id="ln3" d="M60 440 C200 420 300 330 420 250 C520 180 600 120 660 60" stroke="#FFC23D" stroke-width="18" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="obj" id="cp3" data-s="3" data-x="740" data-y="260" style="width:200px;height:150px"><svg viewBox="0 0 200 150"><path d="M10 50 L100 10 L190 50 L100 90Z" fill="#14161E"/><path d="M50 70 V120 C50 140 150 140 150 120 V70 L100 90Z" fill="#14161E"/><path d="M170 58 V110" stroke="#FFC23D" stroke-width="8"/><circle cx="170" cy="115" r="10" fill="#FFC23D"/></svg></div>
+    <div class="big" id="ws3" data-s="3" data-x="140" data-y="860" style="width:800px;font-size:70px;color:var(--gold)">WAIT = SUCCESS?</div>
+
+    <!-- S4 Stanford's own preschool -->
+    <div class="blob" data-s="4" data-x="90" data-y="150" style="width:900px;height:900px;background:#3A2A1F"></div>
+    <div class="obj" id="ca4" data-s="4" data-x="230" data-y="420" style="width:620px;height:400px"><svg viewBox="0 0 620 400"><rect x="40" y="180" width="540" height="220" fill="#E9C99A"/><path d="M20 190 L310 80 L600 190Z" fill="#B71E16"/><rect x="270" y="0" width="80" height="140" fill="#E9C99A"/><path d="M260 10 L310 -40 L360 10Z" fill="#B71E16"/><g fill="#5B4A2E"><path d="M90 260 A30 30 0 0 1 150 260 V340 H90Z"/><path d="M190 260 A30 30 0 0 1 250 260 V340 H190Z"/><path d="M370 260 A30 30 0 0 1 430 260 V340 H370Z"/><path d="M470 260 A30 30 0 0 1 530 260 V340 H470Z"/></g><rect x="280" y="290" width="60" height="110" fill="#5B4A2E"/></svg></div>
+    <div class="lbl" id="cl4" data-s="4" data-x="140" data-y="850" style="width:800px;text-align:center;color:var(--gold)">ONE CAMPUS PRESCHOOL</div>
+    <div class="obj" id="mg4" data-s="4" data-x="640" data-y="300" style="width:220px;height:220px"><svg viewBox="0 0 220 220"><circle cx="90" cy="90" r="66" fill="rgba(111,160,255,.35)" stroke="#F6F1E7" stroke-width="18"/><path d="M140 140 L205 205" stroke="#F6F1E7" stroke-width="26" stroke-linecap="round"/></svg></div>
+
+    <!-- S5 2018: 900+ kids across US -->
+    <div class="blob" data-s="5" data-x="90" data-y="150" style="width:900px;height:900px;background:#141B33"></div>
+    <div class="big" id="n5" data-s="5" data-x="140" data-y="250" style="width:800px;font-size:150px;color:var(--gold)">0</div>
+    <div id="kw5" data-s="5" data-x="190" data-y="440" style="position:absolute;width:700px;height:420px"></div>
+
+    <!-- S6 bars: half, then shrank 2/3 -->
+    <div class="blob" data-s="6" data-x="90" data-y="150" style="width:900px;height:900px;background:#2A2235"></div>
+    <div class="bar" id="ba6" data-s="6" data-x="230" data-y="340" style="height:500px;background:#8A93A8"></div>
+    <div class="bar" id="bb6" data-s="6" data-x="640" data-y="590" style="height:250px;background:var(--red)"></div>
+    <div class="lbl" id="la6" data-s="6" data-x="180" data-y="860" style="width:300px;text-align:center;font-size:44px">ORIGINAL</div>
+    <div class="lbl" id="lb6" data-s="6" data-x="590" data-y="860" style="width:300px;text-align:center;font-size:44px">2018</div>
+    <div class="big" id="h6" data-s="6" data-x="590" data-y="480" style="width:300px;font-size:80px;color:var(--red)">½</div>
+
+    <!-- S7 not magic; life around the kid -->
+    <div class="blob" data-s="7" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#2EC4B6 0,#178F84 72%)"></div>
+    <div class="obj" id="wd7" data-s="7" data-x="200" data-y="360" style="width:260px;height:260px"><svg viewBox="0 0 260 260"><path d="M40 220 L180 80" stroke="#14161E" stroke-width="22" stroke-linecap="round"/><path d="M180 80 L200 40 L212 78 L250 84 L216 104 L224 142 L196 116 L160 132 L172 96 L144 72Z" fill="#FFC23D"/></svg><svg viewBox="0 0 200 200" style="position:absolute;left:20px;top:20px;width:220px;height:220px"><use href="#xx"/></svg></div>
+    <div class="obj" id="hm7" data-s="7" data-x="560" data-y="330" style="width:360px;height:420px"><svg viewBox="0 0 360 420"><path d="M20 170 L180 30 L340 170Z" fill="#B71E16"/><rect x="50" y="170" width="260" height="230" fill="#F1E5C8"/><rect x="80" y="210" width="60" height="60" fill="#4D7CFE"/><rect x="220" y="210" width="60" height="60" fill="#4D7CFE"/><circle cx="180" cy="120" r="24" fill="#FFC23D"/></svg>
+      <svg viewBox="0 0 90 140" style="position:absolute;left:150px;top:280px;width:70px;height:110px;color:#FF8FAB"><use href="#kid"/></svg></div>
+
+    <!-- S8 isn't destiny; surroundings -->
+    <div class="blob" data-s="8" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div class="pp" id="k8" data-s="8" data-x="470" data-y="470" style="width:140px;height:218px;color:#FFC23D"><svg viewBox="0 0 90 140"><use href="#kid"/></svg></div>
+    <div class="pp" id="rg8" data-s="8" data-x="290" data-y="320" style="width:500px;height:500px;border-radius:50%;border:16px dashed #2EC4B6;box-sizing:border-box"></div>
+    <div class="stamp" id="nd8" data-s="8" data-x="230" data-y="300" style="transform:rotate(-8deg);font-size:84px">NOT DESTINY</div>
+
+    <!-- S9 change environment -->
+    <div class="blob" data-s="9" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#FFC23D 0,#E39B00 75%)"></div>
+    <div class="obj" id="dr9" data-s="9" data-x="600" data-y="330" style="width:260px;height:480px"><svg viewBox="0 0 260 480"><rect width="260" height="480" rx="10" fill="#5B4A2E"/><rect x="20" y="20" width="220" height="460" fill="#14161E"/></svg></div>
+    <div class="mw" id="m9" data-s="9" data-x="280" data-y="640" style="width:160px;height:140px;border-radius:44px"></div>
+    <div class="pp" id="hd9" data-s="9" data-x="120" data-y="620" style="width:170px;height:140px"><svg viewBox="0 0 170 140"><path d="M10 60 H110 C130 60 130 90 110 90 H60 V120 H10Z" fill="#F1C9A0"/><path d="M110 60 C150 60 160 40 160 30 C160 10 120 10 110 30" fill="#F1C9A0"/></svg></div>
+
+    <!-- S10 CTA -->
+    <div class="blob" id="sun" data-s="10" data-x="40" data-y="80" style="width:1000px;height:1000px;background:radial-gradient(circle,#FFD56B 0,#FFC23D 55%,#E39B00 100%);box-shadow:0 0 220px 60px rgba(255,194,61,.45)"></div>
+    <div class="obj" id="logo10" data-s="10" data-x="240" data-y="230" style="width:600px;height:600px"><svg viewBox="0 0 600 600"><path d="M60 540 H200 V420 H330 V300 H460 V180 H560 V560 H60Z" fill="#0E1016"/><path d="M120 400 L470 70" stroke="#FF3B30" stroke-width="44" stroke-linecap="round"/><path d="M360 60 H490 V190" stroke="#FF3B30" stroke-width="44" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+
+  <div id="hud">
+    <div id="hudShade"></div>
+    <div id="badge">SOLD A MYTH <b>#5</b></div>
+    <div class="cap sm" id="c1a" style="left:50px;top:1180px;font-size:88px;white-space:nowrap">THE MARSHMALLOW TEST SAID</div>
+    <div class="cap sm" id="c1b" style="left:50px;top:1320px;font-size:70px;white-space:nowrap">SELF-CONTROL <span class="hl g"><i></i>DECIDES YOUR FUTURE</span></div>
+    <div class="cap sm" id="c2a" style="left:50px;top:1180px">A <span class="hl"><i></i>2018</span> REDO SAID</div>
+    <div class="cap" id="c2b" style="left:50px;top:1320px;font-size:120px;white-space:nowrap"><span class="hl"><i></i>NOT SO FAST</span></div>
+    <div class="cap sm" id="c3a" style="left:50px;top:1180px;font-size:80px;white-space:nowrap">THE ORIGINAL <span class="hl t"><i></i>STANFORD</span> STUDIES</div>
+    <div class="cap sm" id="c3b" style="left:50px;top:1320px;font-size:92px;white-space:nowrap">1 MARSHMALLOW <span class="hl"><i></i>NOW</span></div>
+    <div class="cap sm" id="c3c" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">OR WAIT, AND GET <span class="hl g"><i></i>2</span></div>
+    <div class="cap sm" id="c4a" style="left:50px;top:1180px">KIDS WHO WAITED</div>
+    <div class="cap sm" id="c4b" style="left:50px;top:1320px">DID BETTER <span class="hl g"><i></i>AS TEENS</span></div>
+    <div class="cap sm" id="c4c" style="left:50px;top:1180px">THE STORY BECAME:</div>
+    <div class="cap sm" id="c4d" style="left:50px;top:1320px;font-size:86px;white-space:nowrap">TEACH KIDS TO WAIT = <span class="hl g"><i></i>SUCCESS</span></div>
+    <div class="cap sm" id="c5a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">BUT THOSE KIDS CAME FROM</div>
+    <div class="cap sm" id="c5b" style="left:50px;top:1320px;font-size:88px;white-space:nowrap">KIDS OF <span class="hl"><i></i>STANFORD</span> STAFF</div>
+    <div class="cap sm" id="c6a" style="left:50px;top:1180px">IN <span class="hl"><i></i>2018</span></div>
+    <div class="cap sm" id="c6b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">RESEARCHERS RETESTED IT</div>
+    <div class="cap sm" id="c6c" style="left:50px;top:1180px">WITH <span class="hl g"><i></i>900+ KIDS</span></div>
+    <div class="cap sm" id="c6d" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">FROM ACROSS THE U.S.</div>
+    <div class="cap sm" id="c7a" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">THE LINK: <span class="hl"><i></i>HALF AS STRONG</span></div>
+    <div class="cap sm" id="c7b" style="left:50px;top:1320px;font-size:80px;white-space:nowrap">AFTER FAMILY &amp; EARLY SKILLS...</div>
+    <div class="cap sm" id="c7c" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">IT SHRANK <span class="hl"><i></i>BY ~2/3</span></div>
+    <div class="cap sm" id="c8a" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">WAITING WASN'T <span class="hl"><i></i>THE MAGIC</span></div>
+    <div class="cap sm" id="c8b" style="left:50px;top:1320px;font-size:72px;white-space:nowrap">A LOT OF IT: <span class="hl t"><i></i>THE LIFE AROUND THE KID</span></div>
+    <div class="cap sm" id="c9a" style="left:50px;top:1180px">THE TAKEAWAY</div>
+    <div class="cap sm" id="c9b" style="left:50px;top:1320px;font-size:88px;white-space:nowrap">SELF-CONTROL <span class="hl"><i></i>ISN'T DESTINY</span></div>
+    <div class="cap sm" id="c9c" style="left:50px;top:1180px;font-size:85px;white-space:nowrap">YOUR SURROUNDINGS <span class="hl t"><i></i>SHAPE IT</span></div>
+    <div class="cap sm" id="c10a" style="left:50px;top:1180px">WANT MORE OF IT?</div>
+    <div class="cap sm" id="c10b" style="left:50px;top:1320px;font-size:88px;white-space:nowrap"><span class="hl g"><i></i>CHANGE YOUR ENVIRONMENT</span></div>
+    <div class="cap sm" id="c10c" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">KEEP IT <span class="hl"><i></i>OUT OF THE ROOM</span></div>
+    <div class="cap sm" id="h1" style="left:50px;top:1240px;font-size:100px;white-space:nowrap">FOLLOW <span class="hl g"><i></i>UPWARD HABITS</span></div>
+    <div class="cap sm" id="h2" style="left:50px;top:1390px;font-size:80px;white-space:nowrap">FOR MORE MYTHS YOU WERE SOLD</div>
+  </div>
+  <div class="vig"></div>
+  <div id="flash"></div>
+</div>
+<div id="dbg"><button id="dPlay">Play</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+
+<script>__GSAP__</script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1080,H=1920,DUR=56.05;
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+const SFX=[];const sfx=(k,t,g=1)=>SFX.push([k,+t.toFixed(3),g]);
+const NS_=10;
+const S={};for(let n=1;n<=NS_;n++)S[n]=[(n-1)*1180,-(n-1)*760];
+const home_=n=>[S[n][0]+540,S[n][1]+960];
+const L=(n,x,y)=>[S[n][0]+x,S[n][1]+y];
+const LBL=['THE CLAIM','THE TEST','THE STORY','THE CATCH','2018','THE NUMBERS','THE REAL REASON','NOT DESTINY','YOUR MOVE','UPWARD HABITS'];
+(function(){const bg=$('#bgfx');
+  for(let n=1;n<=NS_;n++){const p=document.createElement('div');p.className='plat'+(n===NS_?' last':'');p.style.left=(S[n][0]-50)+'px';p.style.top=(S[n][1]+1560)+'px';
+    p.innerHTML=`<b>${LBL[n-1]}</b>`;bg.appendChild(p);}
+  for(let i=0;i<100;i++){const d=document.createElement('div');d.className='mote';const s=8+((i*7)%14);
+    d.style.cssText=`left:${-600+((i*733)%15000)}px;top:${-9600+((i*457)%12100)}px;width:${s}px;height:${s}px;background:${['#FFC23D','#FF3B30','#2EC4B6','#F6F1E7'][i%4]};transform:rotate(${i*31}deg)`;bg.prepend(d);}
+})();
+$$('[data-s]').forEach(el=>{const [ox,oy]=S[el.dataset.s];el.style.left=(ox+ +el.dataset.x)+'px';el.style.top=(oy+ +el.dataset.y)+'px';});

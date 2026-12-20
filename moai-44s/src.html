@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<!-- Made with the Bang Motion skill v1.19.0 by Bang Tutorial (https://youtube.com/bangtutorial) - MIT - https://github.com/bangtutorial/bang-motion -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moai</title>
+<style>
+@font-face{font-family:"Anton";src:url(data:font/woff2;base64,__ANTON__) format("woff2")}
+:root{--bg:#0E1016;--ink:#0E1016;--paper:#F6F1E7;--red:#FF3B30;--gold:#FFC23D;--teal:#2EC4B6;--blue:#4D7CFE;--milk:#9FD3FF;--pink:#FF8FAB}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(120% 80% at 50% 30%,#1A1F2E 0,#0E1016 70%);font-family:"Anton",Impact,sans-serif;color:var(--paper)}
+#world{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0;will-change:transform}
+#bgfx{position:absolute;left:0;top:0}
+.grid{position:absolute;left:-3000px;top:-11000px;width:20000px;height:16000px;opacity:.10;background-image:linear-gradient(#8FA3C8 2px,transparent 2px),linear-gradient(90deg,#8FA3C8 2px,transparent 2px);background-size:120px 120px}
+.mote{position:absolute;width:14px;height:14px;border-radius:3px;background:var(--gold);opacity:.35}
+.plat{position:absolute;width:1180px;height:5200px;background:linear-gradient(#232A3D,#141824 30%);border-top:10px solid var(--milk);box-shadow:0 -24px 60px rgba(159,211,255,.3)}
+.plat.last{border-top-color:var(--red);box-shadow:0 -24px 60px rgba(255,59,48,.35)}
+.plat b{position:absolute;left:40px;top:28px;font-weight:400;font-size:84px;color:rgba(246,241,231,.18);letter-spacing:.02em}
+.blob{position:absolute;border-radius:50%;opacity:0}
+.obj{position:absolute;opacity:0;will-change:transform}
+.obj>svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+.cap{position:absolute;width:980px;text-align:center;font-size:150px;line-height:.98;text-transform:uppercase;color:var(--paper);opacity:0;text-shadow:0 10px 0 rgba(0,0,0,.35)}
+.cap.sm{font-size:118px}
+.w{display:inline-block;white-space:nowrap;margin:0 .07em;opacity:0;will-change:transform,opacity}
+.hl{position:relative;display:inline-block;padding:0 .12em;color:var(--ink);z-index:0;text-shadow:none}
+.hl i{position:absolute;inset:.06em 0 .0em 0;border-radius:.08em;transform:scaleX(0);transform-origin:0 50%;z-index:-1;background:var(--red)}
+.hl.g i{background:var(--gold)} .hl.t i{background:var(--teal)} .hl.m i{background:var(--milk)} .hl.r{color:var(--paper)}
+.lbl{position:absolute;font-size:64px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;opacity:0}
+.num{position:absolute;text-align:center;white-space:nowrap}
+.anno{position:absolute;overflow:visible;opacity:0}
+.anno *{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#hud{position:absolute;inset:0;pointer-events:none}
+#hudShade{position:absolute;inset:0;background:linear-gradient(rgba(14,16,22,0) 50%,rgba(14,16,22,.85) 68%,rgba(14,16,22,.9));opacity:0}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(85% 60% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#dbg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:none;gap:12px;align-items:center;padding:10px 16px;border-radius:14px;background:rgba(14,16,22,.9);color:#cfd5e3;font:13px system-ui;z-index:50}
+#dbg input{width:360px}#dbg span{font-variant-numeric:tabular-nums;min-width:6ch}
+@font-face{font-family:"KJ";font-weight:900;src:url(data:font/woff2;base64,__JP__) format("woff2")}
+.kj{position:absolute;font-family:"KJ",serif;font-weight:900;writing-mode:vertical-rl;opacity:0;white-space:nowrap;line-height:1}
+#badge{position:absolute;left:50%;top:120px;transform:translateX(-50%);padding:14px 34px 10px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:46px;letter-spacing:.05em;white-space:nowrap;opacity:0;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+#badge b{font-weight:400;color:var(--red)}
+.plat{border-top-color:var(--gold);box-shadow:0 -24px 60px rgba(255,194,61,.28)}
+.pp{position:absolute;opacity:0}
+.cd{position:absolute;opacity:0;background:#F6F1E7;border-radius:22px;color:#14161E;font-size:76px;padding:24px 34px 16px;white-space:nowrap;box-shadow:0 12px 0 rgba(0,0,0,.35)}
+.cd b{font-weight:400;color:#178F84;margin-right:18px}
+.day{position:absolute;top:110px;width:110px;height:150px;border-radius:16px;background:#F6F1E7;color:#14161E;font-size:40px;text-align:center;padding-top:12px;box-sizing:border-box}
+.day i{position:absolute;left:20px;top:60px;width:70px;height:70px;opacity:0}
+</style>
+</head>
+<body>
+<svg id="filters" style="position:fixed;width:0;height:0"><defs></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="kid" viewBox="0 0 120 220"><circle cx="60" cy="40" r="34" fill="#F1C9A0"/><path d="M26 34 C30 4 90 4 94 34 C80 20 40 20 26 34Z" fill="#2A2A30"/><rect x="28" y="80" width="64" height="80" rx="26" fill="currentColor"/><path d="M42 160 V210 M78 160 V210" stroke="#2A2A30" stroke-width="18" stroke-linecap="round"/></symbol>
+  <symbol id="elder" viewBox="0 0 120 220"><circle cx="60" cy="40" r="34" fill="#F1C9A0"/><path d="M26 34 C30 4 90 4 94 34 C80 20 40 20 26 34Z" fill="#E6E6E6"/><rect x="28" y="80" width="64" height="80" rx="26" fill="currentColor"/><path d="M42 160 V210 M78 160 V210" stroke="#2A2A30" stroke-width="18" stroke-linecap="round"/><path d="M104 110 V210 M104 110 C104 96 90 96 88 106" stroke="#8A6A3A" stroke-width="10" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="coin" viewBox="0 0 90 90"><circle cx="45" cy="45" r="42" fill="#FFC23D"/><circle cx="45" cy="45" r="32" fill="none" stroke="#E39B00" stroke-width="6"/></symbol>
+  <symbol id="house" viewBox="0 0 160 150"><path d="M10 70 L80 10 L150 70Z" fill="#B71E16"/><rect x="28" y="66" width="104" height="80" fill="#F6F1E7"/><rect x="66" y="96" width="30" height="50" fill="#8A6A3A"/></symbol>
+  <symbol id="cup" viewBox="0 0 120 100"><path d="M10 20 H110 L98 90 C96 96 90 100 84 100 H36 C30 100 24 96 22 90Z" fill="#2EC4B6"/><path d="M40 8 C35 0 50 -2 45 -10 M70 8 C65 0 80 -2 75 -10" stroke="#F6F1E7" stroke-width="6" fill="none"/></symbol>
+</defs></svg>
+
+<div id="stage">
+  <div id="world">
+    <div id="bgfx"><div class="grid"></div></div>
+
+    <!-- S1 hook: five friends, 90 years -->
+    <div class="blob" data-s="1" data-x="140" data-y="170" style="width:800px;height:800px;background:radial-gradient(circle,#2EC4B6 0,#178F84 72%)"></div>
+    <div class="pp k1" data-s="1" data-x="190" data-y="520" style="width:130px;height:238px;color:#FF3B30"><svg viewBox="0 0 120 220"><use href="#kid"/></svg></div>
+    <div class="pp k1" data-s="1" data-x="330" data-y="520" style="width:130px;height:238px;color:#4D7CFE"><svg viewBox="0 0 120 220"><use href="#kid"/></svg></div>
+    <div class="pp k1" data-s="1" data-x="470" data-y="520" style="width:130px;height:238px;color:#FFC23D"><svg viewBox="0 0 120 220"><use href="#kid"/></svg></div>
+    <div class="pp k1" data-s="1" data-x="610" data-y="520" style="width:130px;height:238px;color:#FF8FAB"><svg viewBox="0 0 120 220"><use href="#kid"/></svg></div>
+    <div class="pp k1" data-s="1" data-x="750" data-y="520" style="width:130px;height:238px;color:#8E6BDB"><svg viewBox="0 0 120 220"><use href="#kid"/></svg></div>
+    <div class="pp e1" data-s="1" data-x="190" data-y="520" style="width:130px;height:238px;color:#FF3B30"><svg viewBox="0 0 120 220"><use href="#elder"/></svg></div>
+    <div class="pp e1" data-s="1" data-x="330" data-y="520" style="width:130px;height:238px;color:#4D7CFE"><svg viewBox="0 0 120 220"><use href="#elder"/></svg></div>
+    <div class="pp e1" data-s="1" data-x="470" data-y="520" style="width:130px;height:238px;color:#FFC23D"><svg viewBox="0 0 120 220"><use href="#elder"/></svg></div>
+    <div class="pp e1" data-s="1" data-x="610" data-y="520" style="width:130px;height:238px;color:#FF8FAB"><svg viewBox="0 0 120 220"><use href="#elder"/></svg></div>
+    <div class="pp e1" data-s="1" data-x="750" data-y="520" style="width:130px;height:238px;color:#8E6BDB"><svg viewBox="0 0 120 220"><use href="#elder"/></svg></div>
+    <div class="num" id="n1" data-s="1" data-x="140" data-y="270" style="width:800px;font-size:200px;color:var(--paper);opacity:0;line-height:1;text-shadow:0 12px 0 rgba(0,0,0,.3)">0 YRS</div>
+
+    <!-- S2 how they build them: circle network -->
+    <div class="blob" data-s="2" data-x="140" data-y="170" style="width:800px;height:800px;background:#22304A"></div>
+    <svg class="anno" id="net2" data-s="2" data-x="240" data-y="300" width="600" height="560" viewBox="0 0 600 560"><g stroke="#FFC23D" stroke-width="10" fill="none" stroke-linecap="round"><path d="M300 70 L520 230 L440 490 L160 490 L80 230Z M300 70 L440 490 M300 70 L160 490 M80 230 L520 230 M80 230 L440 490 M520 230 L160 490"/></g></svg>
+    <div class="pp n2" data-s="2" data-x="485" data-y="285" style="width:110px;height:202px;color:#FF3B30"><svg viewBox="0 0 120 220"><use href="#kid"/></svg></div>
+    <div class="pp n2" data-s="2" data-x="705" data-y="445" style="width:110px;height:202px;color:#4D7CFE"><svg viewBox="0 0 120 220"><use href="#kid"/></svg></div>
+    <div class="pp n2" data-s="2" data-x="625" data-y="705" style="width:110px;height:202px;color:#FFC23D"><svg viewBox="0 0 120 220"><use href="#kid"/></svg></div>
+    <div class="pp n2" data-s="2" data-x="345" data-y="705" style="width:110px;height:202px;color:#FF8FAB"><svg viewBox="0 0 120 220"><use href="#kid"/></svg></div>
+    <div class="pp n2" data-s="2" data-x="265" data-y="445" style="width:110px;height:202px;color:#8E6BDB"><svg viewBox="0 0 120 220"><use href="#kid"/></svg></div>
+
+    <!-- S3 moai 模合 -->
+    <div class="blob" data-s="3" data-x="140" data-y="170" style="width:800px;height:800px;background:#F1E8D6"></div>
+    <div class="kj" id="kj3" data-s="3" data-x="450" data-y="290" style="font-size:230px;color:#B71E16">模合</div>
+    <div class="num" id="pr3" data-s="3" data-x="140" data-y="985" style="width:800px;font-size:64px;color:var(--gold);opacity:0;letter-spacing:.12em">MOH · EYE</div>
+
+    <!-- S4 village money pool -->
+    <div class="blob" data-s="4" data-x="90" data-y="150" style="width:900px;height:900px;background:#2B2A1E"></div>
+    <div class="obj" id="pot4" data-s="4" data-x="400" data-y="520" style="width:280px;height:240px"><svg viewBox="0 0 280 240"><ellipse cx="140" cy="40" rx="130" ry="30" fill="#5B4A2E"/><path d="M14 40 C14 180 60 236 140 236 C220 236 266 180 266 40Z" fill="#8A6A3A"/><ellipse cx="140" cy="40" rx="110" ry="20" fill="#2A2A30"/></svg></div>
+    <div class="obj h4" data-s="4" data-x="160" data-y="280" style="width:160px;height:150px"><svg viewBox="0 0 160 150"><use href="#house"/></svg></div>
+    <div class="obj h4" data-s="4" data-x="460" data-y="230" style="width:160px;height:150px"><svg viewBox="0 0 160 150"><use href="#house"/></svg></div>
+    <div class="obj h4" data-s="4" data-x="760" data-y="280" style="width:160px;height:150px"><svg viewBox="0 0 160 150"><use href="#house"/></svg></div>
+    <div class="obj h4" data-s="4" data-x="140" data-y="640" style="width:160px;height:150px"><svg viewBox="0 0 160 150"><use href="#house"/></svg></div>
+    <div class="obj h4" data-s="4" data-x="780" data-y="640" style="width:160px;height:150px"><svg viewBox="0 0 160 150"><use href="#house"/></svg></div>
+    <div class="pp c4" data-s="4" data-x="215" data-y="430" style="width:60px;height:60px"><svg viewBox="0 0 90 90"><use href="#coin"/></svg></div>
+    <div class="pp c4" data-s="4" data-x="510" data-y="380" style="width:60px;height:60px"><svg viewBox="0 0 90 90"><use href="#coin"/></svg></div>
+    <div class="pp c4" data-s="4" data-x="810" data-y="430" style="width:60px;height:60px"><svg viewBox="0 0 90 90"><use href="#coin"/></svg></div>
+    <div class="pp c4" data-s="4" data-x="300" data-y="680" style="width:60px;height:60px"><svg viewBox="0 0 90 90"><use href="#coin"/></svg></div>
+    <div class="pp c4" data-s="4" data-x="720" data-y="680" style="width:60px;height:60px"><svg viewBox="0 0 90 90"><use href="#coin"/></svg></div>
+    <div class="pp" id="hp4" data-s="4" data-x="490" data-y="820" style="width:100px;height:183px;color:#2EC4B6"><svg viewBox="0 0 120 220"><use href="#kid"/></svg></div>
+
+    <!-- S5 something bigger: heart -->
+    <div class="blob" data-s="5" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#FF8FAB 0,#D94F75 75%)"></div>
+    <div class="obj" id="ht5" data-s="5" data-x="290" data-y="330" style="width:500px;height:460px"><svg viewBox="0 0 500 460"><path d="M250 440 C80 320 10 230 10 140 C10 60 70 10 140 10 C190 10 230 40 250 80 C270 40 310 10 360 10 C430 10 490 60 490 140 C490 230 420 320 250 440Z" fill="#FF3B30"/><path d="M90 120 C100 80 130 60 160 60" stroke="#F6F1E7" stroke-width="18" fill="none" stroke-linecap="round" opacity=".6"/></svg></div>
+
+    <!-- S6 five kids, for life -->
+    <div class="blob" data-s="6" data-x="90" data-y="150" style="width:900px;height:900px;background:#1F3A2E"></div>
+    <div class="num" id="n6" data-s="6" data-x="140" data-y="260" style="width:800px;font-size:180px;color:var(--gold);opacity:0;line-height:1">×5</div>
+    <div class="pp k6" data-s="6" data-x="190" data-y="520" style="width:130px;height:238px;color:#FF3B30"><svg viewBox="0 0 120 220"><use href="#kid"/></svg></div>
+    <div class="pp k6" data-s="6" data-x="330" data-y="520" style="width:130px;height:238px;color:#4D7CFE"><svg viewBox="0 0 120 220"><use href="#kid"/></svg></div>
+    <div class="pp k6" data-s="6" data-x="470" data-y="520" style="width:130px;height:238px;color:#FFC23D"><svg viewBox="0 0 120 220"><use href="#kid"/></svg></div>
+    <div class="pp k6" data-s="6" data-x="610" data-y="520" style="width:130px;height:238px;color:#FF8FAB"><svg viewBox="0 0 120 220"><use href="#kid"/></svg></div>
+    <div class="pp k6" data-s="6" data-x="750" data-y="520" style="width:130px;height:238px;color:#8E6BDB"><svg viewBox="0 0 120 220"><use href="#kid"/></svg></div>
+    <svg class="anno" id="rope6" data-s="6" data-x="200" data-y="600" width="680" height="60" viewBox="0 0 680 60"><path d="M10 30 H670" stroke="#FFC23D" stroke-width="14" stroke-linecap="round" stroke-dasharray="2 26"/></svg>
+    <div class="obj" id="inf6" data-s="6" data-x="390" data-y="800" style="width:300px;height:150px"><svg viewBox="0 0 300 150"><path d="M150 75 C110 20 30 20 30 75 C30 130 110 130 150 75 C190 20 270 20 270 75 C270 130 190 130 150 75Z" stroke="#FFC23D" stroke-width="22" fill="none"/></svg></div>
+
+    <!-- S7 every week, every day, tea gossip advice -->
+    <div class="blob" data-s="7" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div class="obj" id="wk7" data-s="7" data-x="130" data-y="330" style="width:820px;height:300px">
+      <div class="day" style="left:0">MON<i class="ck7"><svg viewBox="0 0 70 70"><path d="M8 38 L28 58 L62 12" stroke="#2EC4B6" stroke-width="12" fill="none" stroke-linecap="round"/></svg></i></div>
+      <div class="day" style="left:118px">TUE<i class="ck7"><svg viewBox="0 0 70 70"><path d="M8 38 L28 58 L62 12" stroke="#2EC4B6" stroke-width="12" fill="none" stroke-linecap="round"/></svg></i></div>
+      <div class="day" style="left:236px">WED<i class="ck7"><svg viewBox="0 0 70 70"><path d="M8 38 L28 58 L62 12" stroke="#2EC4B6" stroke-width="12" fill="none" stroke-linecap="round"/></svg></i></div>
+      <div class="day" style="left:354px">THU<i class="ck7"><svg viewBox="0 0 70 70"><path d="M8 38 L28 58 L62 12" stroke="#2EC4B6" stroke-width="12" fill="none" stroke-linecap="round"/></svg></i></div>
+      <div class="day" style="left:472px">FRI<i class="ck7"><svg viewBox="0 0 70 70"><path d="M8 38 L28 58 L62 12" stroke="#2EC4B6" stroke-width="12" fill="none" stroke-linecap="round"/></svg></i></div>
+      <div class="day" style="left:590px">SAT<i class="ck7"><svg viewBox="0 0 70 70"><path d="M8 38 L28 58 L62 12" stroke="#2EC4B6" stroke-width="12" fill="none" stroke-linecap="round"/></svg></i></div>
+      <div class="day" style="left:708px">SUN<i class="ck7"><svg viewBox="0 0 70 70"><path d="M8 38 L28 58 L62 12" stroke="#2EC4B6" stroke-width="12" fill="none" stroke-linecap="round"/></svg></i></div></div>
+    <div class="pp cu7" data-s="7" data-x="220" data-y="720" style="width:160px;height:133px"><svg viewBox="0 -12 120 112"><use href="#cup"/></svg></div>
+    <div class="pp cu7" data-s="7" data-x="460" data-y="720" style="width:160px;height:133px"><svg viewBox="0 -12 120 112"><use href="#cup"/></svg></div>
+    <div class="pp cu7" data-s="7" data-x="700" data-y="720" style="width:160px;height:133px"><svg viewBox="0 -12 120 112"><use href="#cup"/></svg></div>
+
+    <!-- S8 the group shows up: umbrella -->
+    <div class="blob" data-s="8" data-x="90" data-y="150" style="width:900px;height:900px;background:#2A2235"></div>
+    <svg class="anno" id="rain8" data-s="8" data-x="150" data-y="250" width="780" height="500" viewBox="0 0 780 500"><g stroke="#9FD3FF" stroke-width="8" stroke-linecap="round" opacity=".7"><path d="M60 20 L40 80 M200 60 L180 120 M340 10 L320 70 M480 50 L460 110 M620 20 L600 80 M740 70 L720 130 M120 200 L100 260 M680 220 L660 280 M60 340 L40 400 M740 360 L720 420"/></g></svg>
+    <div class="pp" id="sad8" data-s="8" data-x="475" data-y="560" style="width:130px;height:238px;color:#5B6684"><svg viewBox="0 0 120 220"><use href="#elder"/></svg></div>
+    <div class="obj" id="umb8" data-s="8" data-x="330" data-y="330" style="width:420px;height:260px"><svg viewBox="0 0 420 260"><path d="M10 160 C10 60 110 10 210 10 C310 10 410 60 410 160 C380 140 340 140 310 160 C280 140 240 140 210 160 C180 140 140 140 110 160 C80 140 40 140 10 160Z" fill="#FFC23D"/><path d="M210 160 V250" stroke="#2A2A30" stroke-width="10"/></svg></div>
+    <div class="pp f8" data-s="8" data-x="200" data-y="600" style="width:110px;height:202px;color:#FF3B30"><svg viewBox="0 0 120 220"><use href="#elder"/></svg></div>
+    <div class="pp f8" data-s="8" data-x="320" data-y="640" style="width:110px;height:202px;color:#4D7CFE"><svg viewBox="0 0 120 220"><use href="#elder"/></svg></div>
+    <div class="pp f8" data-s="8" data-x="650" data-y="640" style="width:110px;height:202px;color:#FF8FAB"><svg viewBox="0 0 120 220"><use href="#elder"/></svg></div>
+    <div class="pp f8" data-s="8" data-x="770" data-y="600" style="width:110px;height:202px;color:#8E6BDB"><svg viewBox="0 0 120 220"><use href="#elder"/></svg></div>
+
+    <!-- S9 combined age 450+ -->
+    <div class="blob" data-s="9" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#FFC23D 0,#E39B00 75%)"></div>
+    <div class="num" id="n9" data-s="9" data-x="140" data-y="270" style="width:800px;font-size:260px;color:#14161E;opacity:0;line-height:1">0</div>
+    <div class="num" id="l9" data-s="9" data-x="140" data-y="540" style="width:800px;font-size:60px;color:#14161E;opacity:0">YEARS, COMBINED</div>
+    <div class="pp e9" data-s="9" data-x="230" data-y="650" style="width:110px;height:202px;color:#FF3B30"><svg viewBox="0 0 120 220"><use href="#elder"/></svg></div>
+    <div class="pp e9" data-s="9" data-x="360" data-y="650" style="width:110px;height:202px;color:#4D7CFE"><svg viewBox="0 0 120 220"><use href="#elder"/></svg></div>
+    <div class="pp e9" data-s="9" data-x="490" data-y="650" style="width:110px;height:202px;color:#2EC4B6"><svg viewBox="0 0 120 220"><use href="#elder"/></svg></div>
+    <div class="pp e9" data-s="9" data-x="620" data-y="650" style="width:110px;height:202px;color:#FF8FAB"><svg viewBox="0 0 120 220"><use href="#elder"/></svg></div>
+    <div class="pp e9" data-s="9" data-x="750" data-y="650" style="width:110px;height:202px;color:#8E6BDB"><svg viewBox="0 0 120 220"><use href="#elder"/></svg></div>
+
+    <!-- S10 half are in one; centenarians -->
+    <div class="blob" data-s="10" data-x="90" data-y="150" style="width:900px;height:900px;background:#141B33"></div>
+    <div class="obj" id="pie10" data-s="10" data-x="190" data-y="330" style="width:340px;height:340px;border-radius:50%;background:#2A2F45"><div id="pf10" style="position:absolute;inset:0;border-radius:50%;background:conic-gradient(#2EC4B6 0deg,#2EC4B6 0deg,transparent 0deg)"></div><div class="num" style="left:0;width:340px;top:110px;font-size:110px;color:#F6F1E7;line-height:1" id="pn10">0%</div></div>
+    <div class="obj" id="cake10" data-s="10" data-x="580" data-y="380" style="width:320px;height:300px"><svg viewBox="0 0 320 300"><rect x="30" y="150" width="260" height="140" rx="20" fill="#FF8FAB"/><path d="M30 190 C70 220 110 160 160 190 C210 220 250 160 290 190" stroke="#F6F1E7" stroke-width="16" fill="none"/><g fill="#FFC23D"><rect x="80" y="90" width="18" height="60"/><rect x="150" y="80" width="18" height="70"/><rect x="220" y="90" width="18" height="60"/></g><g fill="#FF3B30"><path d="M89 60 C100 75 100 85 89 88 C78 85 78 75 89 60Z"/><path d="M159 50 C170 65 170 75 159 78 C148 75 148 65 159 50Z"/><path d="M229 60 C240 75 240 85 229 88 C218 85 218 75 229 60Z"/></g></svg>
+      <div class="num" style="left:0;width:320px;top:208px;font-size:70px;color:#14161E;line-height:1">100+</div></div>
+
+    <!-- S11 can't go back; start one now -->
+    <div class="blob" data-s="11" data-x="90" data-y="150" style="width:900px;height:900px;background:#2B2A1E"></div>
+    <div class="pp" id="kd11" data-s="11" data-x="260" data-y="430" style="width:160px;height:293px;color:#FFC23D"><svg viewBox="0 0 120 220"><use href="#kid"/></svg></div>
+    <svg class="anno" id="x11" data-s="11" data-x="230" data-y="470" width="220" height="220" viewBox="0 0 200 200"><path d="M20 20 L180 180 M180 20 L20 180" stroke="#FF3B30" stroke-width="30" stroke-linecap="round"/></svg>
+    <div class="obj" id="ph11" data-s="11" data-x="580" data-y="330" style="width:260px;height:480px"><svg viewBox="0 0 260 480"><rect width="260" height="480" rx="40" fill="#14161E" stroke="#C9CED9" stroke-width="10"/><rect x="18" y="50" width="224" height="380" rx="12" fill="#F6F1E7"/><rect x="36" y="80" width="188" height="70" rx="14" fill="#2EC4B6"/><text x="130" y="128" text-anchor="middle" font-family="Anton" font-size="34" fill="#0E1016">NEW GROUP</text><g fill="#4D7CFE"><circle cx="70" cy="210" r="26"/><circle cx="130" cy="210" r="26" fill="#FF8FAB"/><circle cx="190" cy="210" r="26" fill="#FFC23D"/><circle cx="100" cy="280" r="26" fill="#8E6BDB"/><circle cx="160" cy="280" r="26" fill="#FF3B30"/></g></svg></div>
+
+    <!-- S12 how to start: three cards -->
+    <div class="blob" data-s="12" data-x="90" data-y="150" style="width:900px;height:900px;background:#1F3A2E"></div>
+    <div class="cd" id="cd12a" data-s="12" data-x="150" data-y="300"><b>1</b>4–5 PEOPLE</div>
+    <div class="cd" id="cd12b" data-s="12" data-x="190" data-y="500"><b>2</b>ONE STANDING DAY</div>
+    <div class="cd" id="cd12c" data-s="12" data-x="150" data-y="700"><b style="color:#FF3B30">3</b>NEVER CANCEL</div>
+
+    <!-- S13 CTA -->
+    <div class="blob" id="sun" data-s="13" data-x="40" data-y="80" style="width:1000px;height:1000px;background:radial-gradient(circle,#FFD56B 0,#FFC23D 55%,#E39B00 100%);box-shadow:0 0 220px 60px rgba(255,194,61,.45)"></div>
+    <div class="obj" id="logo13" data-s="13" data-x="240" data-y="230" style="width:600px;height:600px"><svg viewBox="0 0 600 600"><path d="M60 540 H200 V420 H330 V300 H460 V180 H560 V560 H60Z" fill="#0E1016"/><path d="M120 400 L470 70" stroke="#FF3B30" stroke-width="44" stroke-linecap="round"/><path d="M360 60 H490 V190" stroke="#FF3B30" stroke-width="44" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+
+  <div id="hud">
+    <div id="hudShade"></div>
+    <div id="badge">OLD METHODS THAT STILL WORK <b>#3</b></div>
+    <div class="cap sm" id="c1a" style="left:50px;top:1180px;font-size:92px">IN OKINAWA, FRIEND GROUPS</div>
+    <div class="cap" id="c1b" style="left:50px;top:1320px">LAST <span class="hl g"><i></i>90 YEARS</span></div>
+    <div class="cap sm" id="c2a" style="left:50px;top:1180px">HERE'S HOW</div>
+    <div class="cap sm" id="c2b" style="left:50px;top:1320px">THEY <span class="hl g"><i></i>BUILD THEM</span></div>
+    <div class="cap sm" id="c3a" style="left:50px;top:1180px">IT'S CALLED A</div>
+    <div class="cap" id="c3b" style="left:50px;top:1320px"><span class="hl g"><i></i>MOAI</span></div>
+    <div class="cap sm" id="c4a" style="left:50px;top:1180px">CENTURIES AGO</div>
+    <div class="cap sm" id="c4b" style="left:50px;top:1320px;font-size:100px">A VILLAGE <span class="hl g"><i></i>MONEY POOL</span></div>
+    <div class="cap sm" id="c4c" style="left:50px;top:1180px">NEIGHBORS CHIPPED IN</div>
+    <div class="cap sm" id="c4d" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">FOR <span class="hl t"><i></i>WHOEVER NEEDED IT</span></div>
+    <div class="cap sm" id="c5a" style="left:50px;top:1180px">THEN IT BECAME</div>
+    <div class="cap" id="c5b" style="left:50px;top:1320px;font-size:128px"><span class="hl"><i></i>SOMETHING BIGGER</span></div>
+    <div class="cap sm" id="c6a" style="left:50px;top:1180px">ABOUT <span class="hl g"><i></i>5 YOUNG KIDS</span></div>
+    <div class="cap sm" id="c6b" style="left:50px;top:1320px">PUT TOGETHER</div>
+    <div class="cap sm" id="c6c" style="left:50px;top:1180px;font-size:100px">COMMIT TO EACH OTHER</div>
+    <div class="cap" id="c6d" style="left:50px;top:1320px"><span class="hl g"><i></i>FOR LIFE</span></div>
+    <div class="cap sm" id="c7a" style="left:50px;top:1180px">THEY MEET <span class="hl t"><i></i>EVERY WEEK</span></div>
+    <div class="cap sm" id="c7b" style="left:50px;top:1320px">SOMETIMES EVERY DAY</div>
+    <div class="cap sm" id="c7c" style="left:50px;top:1180px">TEA. GOSSIP. ADVICE.</div>
+    <div class="cap sm" id="c8a" style="left:50px;top:1180px">MONEY RUNS SHORT?</div>
+    <div class="cap sm" id="c8b" style="left:50px;top:1320px;font-size:96px">SOMEONE LOSES A SPOUSE?</div>
+    <div class="cap sm" id="c8c" style="left:50px;top:1180px">THE GROUP <span class="hl g"><i></i>SHOWS UP</span></div>
+    <div class="cap sm" id="c9a" style="left:50px;top:1180px">ONE WOMAN'S GROUP</div>
+    <div class="cap sm" id="c9b" style="left:50px;top:1320px">COMBINED AGE <span class="hl g"><i></i>450+</span></div>
+    <div class="cap sm" id="c10a" style="left:50px;top:1180px;font-size:92px">ABOUT HALF OF OKINAWANS</div>
+    <div class="cap sm" id="c10b" style="left:50px;top:1320px">ARE <span class="hl t"><i></i>IN ONE</span></div>
+    <div class="cap sm" id="c10c" style="left:50px;top:1180px;font-size:90px">ONE OF THE HIGHEST RATES</div>
+    <div class="cap sm" id="c10d" style="left:50px;top:1320px">OF <span class="hl g"><i></i>100-YEAR-OLDS</span></div>
+    <div class="cap sm" id="c11a" style="left:50px;top:1180px">YOU CAN'T GO BACK</div>
+    <div class="cap sm" id="c11b" style="left:50px;top:1320px">TO <span class="hl"><i></i>CHILDHOOD</span></div>
+    <div class="cap sm" id="c11c" style="left:50px;top:1180px">BUT YOU CAN</div>
+    <div class="cap sm" id="c11d" style="left:50px;top:1320px"><span class="hl t"><i></i>START ONE NOW</span></div>
+    <div class="cap sm" id="c12a" style="left:50px;top:1180px">PICK <span class="hl g"><i></i>4 OR 5</span> PEOPLE</div>
+    <div class="cap sm" id="c12b" style="left:50px;top:1320px;font-size:100px">SET ONE <span class="hl t"><i></i>STANDING DAY</span></div>
+    <div class="cap" id="c12c" style="left:50px;top:1180px;font-size:118px;white-space:nowrap">AND <span class="hl"><i></i>DON'T CANCEL</span></div>
+    <div class="cap sm" id="h1" style="left:50px;top:1240px;font-size:100px;white-space:nowrap">FOLLOW <span class="hl g"><i></i>UPWARD HABITS</span></div>
+    <div class="cap sm" id="h2" style="left:50px;top:1390px;font-size:84px">NEXT: WHY YOUR WILLPOWER DOESN'T RUN OUT</div>
+  </div>
+  <div class="vig"></div>
+  <div id="flash"></div>
+</div>
+<div id="dbg"><button id="dPlay">Play</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+
+<script>__GSAP__</script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1080,H=1920,DUR=51.0;
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+const SFX=[];const sfx=(k,t,g=1)=>SFX.push([k,+t.toFixed(3),g]);
+const NS_=13;
+const S={};for(let n=1;n<=NS_;n++)S[n]=[(n-1)*1180,-(n-1)*760];
+const home_=n=>[S[n][0]+540,S[n][1]+960];
+const L=(n,x,y)=>[S[n][0]+x,S[n][1]+y];
+const LBL=['90 YEARS','HOW','MOAI','MONEY POOL','BIGGER','FOR LIFE','EVERY WEEK','SHOWING UP','450+','100+','START NOW','THE RULES','UPWARD HABITS'];
+(function(){const bg=$('#bgfx');
+  for(let n=1;n<=NS_;n++){const p=document.createElement('div');p.className='plat'+(n===NS_?' last':'');p.style.left=(S[n][0]-50)+'px';p.style.top=(S[n][1]+1560)+'px';
+    p.innerHTML=`<b>${LBL[n-1]}</b>`;bg.appendChild(p);}
+  for(let i=0;i<100;i++){const d=document.createElement('div');d.className='mote';const s=8+((i*7)%14);
+    d.style.cssText=`left:${-600+((i*733)%16000)}px;top:${-10400+((i*457)%12900)}px;width:${s}px;height:${s}px;background:${['#2EC4B6','#FF3B30','#FFC23D','#F6F1E7'][i%4]};transform:rotate(${i*31}deg)`;bg.prepend(d);}
+})();
+$$('[data-s]').forEach(el=>{const [ox,oy]=S[el.dataset.s];el.style.left=(ox+ +el.dataset.x)+'px';el.style.top=(oy+ +el.dataset.y)+'px';});
+/* directional motion blur */
+const defs=$('#filters defs');let fc=0;
+function makeBlur(){const id='mb'+(fc++),NS='http://www.w3.org/2000/svg';const f=document.createElementNS(NS,'filter');f.id=id;
+  f.setAttribute('x','-70%');f.setAttribute('y','-70%');f.setAttribute('width','240%');f.setAttribute('height','240%');
+  const g=document.createElementNS(NS,'feGaussianBlur');g.setAttribute('stdDeviation','0 0');f.appendChild(g);defs.appendChild(f);return {url:`url(#${id})`,node:g};}
+function blurTween(tl,targets,at,from,to,dur,{ease='power3.out',ax=1,ay=.08}={}){const b=makeBlur(),o={v:from};tl.set(targets,{filter:b.url},at);
+  tl.to(o,{v:to,duration:dur,ease,onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v*ax).toFixed(2)} ${(o.v*ay).toFixed(2)}`);}},at);tl.set(targets,{filter:'none'},at+dur);}
+const VERT={ax:.1,ay:1},HORZ={ax:1,ay:.1};
+
+/* split captions into words */
+$$('.cap').forEach(el=>{const out=[];el.childNodes.forEach(n=>{if(n.nodeType===3){n.textContent.split(/\s+/).filter(Boolean).forEach(w=>{const s=document.createElement('span');s.className='w';s.textContent=w;out.push(s);});}
+  else{const s=document.createElement('span');s.className='w';s.appendChild(n.cloneNode(true));out.push(s);}});el.textContent='';out.forEach(s=>el.appendChild(s));});
+
+const tl=gsap.timeline({paused:true});const rig=$('#world');
+const words=el=>$$('.w',el);
+const say=(sel,at,{dur=.42,st=.07,mode='pop'}={})=>{const el=$(sel),ws=words(el);tl.set(el,{opacity:1},at);
+  tl.fromTo(ws,{opacity:0,scale:1.6,yPercent:-20},{opacity:1,scale:1,yPercent:0,duration:dur,ease:'back.out(2.2)',stagger:st,immediateRender:false},at);
+  blurTween(tl,el,at,16,0,dur+st*ws.length,VERT);sfx('tick',at,.5);
+  $$('.hl i',el).forEach((h,i)=>{const t=at+st*ws.length+.05+i*.2;tl.fromTo(h,{scaleX:0},{scaleX:1,duration:.3,ease:'power3.out',immediateRender:false},t);sfx('swish',t,.5);});};
+const unsay=(sel,at,{dur=.22}={})=>{const el=$(sel),ws=words(el);tl.to(ws,{opacity:0,scale:.8,yPercent:30,duration:dur,ease:'power2.in',stagger:.015},at);tl.set(el,{opacity:0},at+dur+.15);};
+let fseed=0;
+const fly=(sel,at,{from={x:0,y:500,rotate:10,scale:.9},dur=.8,ease='back.out(1.4)',float=true,amp=18,snd='pop'}={})=>{const els=typeof sel==='string'?$$(sel):[sel];els.forEach(el=>{
+  tl.fromTo(el,{opacity:0,...from},{opacity:1,x:0,y:0,rotate:0,scale:1,duration:dur,ease,immediateRender:false},at);
+  blurTween(tl,el,at,30,0,dur*.6,Math.abs(from.x||0)>Math.abs(from.y||0)?HORZ:VERT);
+  if(float){const k=(fseed++%5);tl.to(el,{y:-amp,rotate:k%2?1.4:-1.4,duration:1.3+k*.11,ease:'sine.inOut',yoyo:true,repeat:-1},at+dur);}});
+  if(snd)sfx(snd,at+.05,.8);};
+const show=(sel,at,d=.35)=>tl.fromTo(sel,{opacity:0,y:20},{opacity:1,y:0,duration:d,ease:'power3.out',immediateRender:false},at);
+const hide=(sel,at,d=.25)=>tl.to(sel,{opacity:0,duration:d},at);
+const draw=(sel,at,dur=.5)=>{const p=$(sel);tl.set(p,{opacity:1},at);const o={v:0};tl.set(p,{clipPath:'inset(0 100% 0 0)'},0);
+  tl.to(o,{v:1,duration:dur,ease:'power2.inOut',onUpdate(){p.style.clipPath=`inset(-40px ${(1-o.v)*100}% -40px -40px)`;}},at);};
+const blob=(n,at)=>tl.fromTo(`.blob[data-s="${n}"]`,{opacity:0,scale:.2},{opacity:1,scale:1,duration:.9,ease:'back.out(1.3)',immediateRender:false},at);
+const count=(sel,at,dur,fn)=>{const el=$(sel),o={v:0};tl.to(o,{v:1,duration:dur,ease:'none',onUpdate(){el.textContent=fn(o.v);}},at);tl.call(()=>{el.textContent=fn(0)},null,0);};
+
+/* camera + shake (deterministic: sine of timeline time) */
+const C={x:540,y:960,z:1},K={a:0};
+function applyCam(){const t=tl.time(),sx=K.a*Math.sin(t*97),sy=K.a*Math.cos(t*83);
+  rig.style.transform=`translate(${540-C.x*C.z+sx}px,${960-C.y*C.z+sy}px) scale(${C.z})`;}
+const look=(at,x,y,z,dur=1.2,ease='sine.inOut')=>tl.to(C,{x,y,z,duration:dur,ease},at);
+const travel=(at,n,{dur=.7,z=1.05}={})=>{const [x,y]=home_(n);tl.to(C,{x,y,z,duration:dur,ease:'expo.inOut'},at);
+  const b=makeBlur();tl.set(rig,{filter:b.url},at);const o={v:0};
+  tl.to(o,{keyframes:[{v:24,duration:dur/2,ease:'power2.in'},{v:0,duration:dur/2,ease:'power2.out'}],onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v).toFixed(2)} ${(o.v*.64).toFixed(2)}`);}},at);
+  tl.set(rig,{filter:'none'},at+dur);sfx('whoosh',at+dur*.15,1);};
+const shake=(at,a=18,d=.45)=>{tl.set(K,{a},at);tl.to(K,{a:0,duration:d,ease:'power2.out'},at);};
+const breath=(a,b,z)=>tl.to(C,{z,duration:b-a,ease:'sine.inOut'},a);
+tl.eventCallback('onUpdate',applyCam);
+
+tl.fromTo('#bgfx .mote',{y:0},{y:-900,rotate:'+=180',duration:DUR,ease:'none'},0);
+tl.to('#bgfx .grid',{x:-120,y:120,duration:DUR,ease:'none'},0);
+const badgeIn=at=>{tl.fromTo('#badge',{opacity:0,y:-80,scale:.7},{opacity:1,y:0,scale:1,duration:.45,ease:'back.out(2)',immediateRender:false},at);sfx('swoosh',at,.6);};
+const pairOut=(a,b,at)=>{unsay(a,at);if(b)unsay(b,at);};
+const pops=(sel,at,st=.1,snd='pop',g=.5)=>{$$(sel).forEach((el,i)=>{tl.fromTo(el,{opacity:0,scale:.3,y:60},{opacity:1,scale:1,y:0,duration:.3,ease:'back.out(2.5)',immediateRender:false},at+i*st);if(snd)sfx(snd,at+i*st,g);});};
+
+/* S1 0–3.05 hook */
+{const [x,y]=home_(1);tl.set(C,{x,y:y-60,z:1.3},0);}
+$$('.k1').forEach((el,i)=>{tl.fromTo(el,{opacity:0,y:-500,scale:1.4},{opacity:1,y:0,scale:1,duration:.26,ease:'power4.in',immediateRender:false},i*.04);});
+sfx('boom',0.3,1);shake(0.33,24,.5);blob(1,0.3);
+tl.fromTo('#flash',{opacity:0},{opacity:.45,duration:.04,immediateRender:false},0.3);tl.to('#flash',{opacity:0,duration:.35},0.34);
+say('#c1a',0.12);
+tl.set('#n1',{opacity:1},0.9);tl.fromTo('#n1',{scale:.4},{scale:1,duration:.3,ease:'back.out(2)',immediateRender:false},0.9);
+count('#n1',0.95,1.2,v=>Math.round(90*v)+' YRS');tl.set('#n1',{textContent:'0 YRS'},0);
+for(let i=0;i<8;i++)sfx('tick2',0.95+i*.15,.4);
+tl.to('.k1',{opacity:0,duration:.5,stagger:.08},1.3);tl.fromTo('.e1',{opacity:0},{opacity:1,duration:.5,stagger:.08,immediateRender:false},1.3);sfx('riser',1.0,.5);
+say('#c1b',2.0,{dur:.3});sfx('impact',2.15,.9);shake(2.18,14,.35);tl.to('#n1',{scale:1.15,duration:.12,yoyo:true,repeat:1},2.15);
+look(0.4,...L(1,540,880),1.0,1.4,'power2.inOut');
+badgeIn(2.5);
+
+/* S2 3.05–4.72 how */
+pairOut('#c1a','#c1b',3.0);
+travel(3.05,2,{dur:.4,z:1.05});
+blob(2,3.1);
+say('#c2a',3.18);
+pops('.n2',3.25,.08,'pop',.45);
+draw('#net2',3.6,.6);sfx('swish',3.6,.6);
+say('#c2b',3.8);
+
+/* S3 4.72–6.2 moai */
+pairOut('#c2a','#c2b',4.68);
+travel(4.72,3,{dur:.4,z:1.05});
+blob(3,4.78);
+say('#c3a',4.83);
+look(4.8,...L(3,540,930),.95,.5,'power2.inOut');
+tl.fromTo('#kj3',{opacity:0,y:-60,scale:.6},{opacity:1,y:0,scale:1,duration:.5,ease:'back.out(2)',immediateRender:false},5.0);sfx('gong',5.05,.6);
+say('#c3b',5.3,{dur:.3});
+tl.fromTo('#pr3',{opacity:0,y:30},{opacity:1,y:0,duration:.5,immediateRender:false},5.5);
+
+/* S4 6.2–12.3 money pool */
+pairOut('#c3a','#c3b',6.15);
+travel(6.2,4,{dur:.4,z:1.0});
+blob(4,6.25);
+say('#c4a',6.31);
+pops('.h4',6.4,.12,'pop',.45);
+fly('#pot4',6.9,{from:{x:0,y:400,rotate:0,scale:.5},float:false,snd:'boing'});
+say('#c4b',7.23);
+pairOut('#c4a','#c4b',8.84);
+say('#c4c',8.89);
+$$('.c4').forEach((el,i)=>{const at=9.0+i*.12;const tx=510-(+el.dataset.x),ty=540-(+el.dataset.y);
+  tl.fromTo(el,{opacity:0,scale:.3,x:0,y:0},{opacity:1,scale:1,duration:.15,immediateRender:false},at);
+  tl.to(el,{x:tx,y:ty,duration:.45,ease:'power2.in'},at+.15);tl.to(el,{opacity:0,duration:.05},at+.6);sfx('tick',at+.6,.5);});
+tl.to('#pot4',{scale:1.08,duration:.1,yoyo:true,repeat:3},9.6);
+say('#c4d',10.01);
+tl.fromTo('#hp4',{opacity:0,y:60},{opacity:1,y:0,duration:.35,ease:'back.out(2)',immediateRender:false},10.1);
+{const el=$$('.c4')[1];tl.set(el,{x:0,y:160,opacity:1,scale:1.2},10.5);tl.to(el,{y:400,duration:.4,ease:'power2.in'},10.5);tl.to(el,{opacity:0,duration:.1},10.9);}
+sfx('ding',10.9,.7);
+look(6.3,...L(4,540,920),.95,.5,'power2.inOut');
+
+/* S5 12.3–14.2 something bigger */
+pairOut('#c4c','#c4d',12.25);
+travel(12.3,5,{dur:.4,z:1.05});
+blob(5,12.36);
+say('#c5a',12.41);
+fly('#ht5',12.45,{from:{x:0,y:300,rotate:0,scale:.2},amp:10,snd:'pop'});
+say('#c5b',13.0,{dur:.3});sfx('boom',13.1,.8);shake(13.12,14,.35);
+tl.to('#ht5',{scale:1.18,duration:.12,yoyo:true,repeat:3},13.1);
+
+/* S6 14.2–19.12 five kids for life */
+pairOut('#c5a','#c5b',14.15);
+travel(14.2,6,{dur:.4,z:1.0});
+blob(6,14.26);
+say('#c6a',14.31);
+tl.fromTo('#n6',{opacity:0,scale:.3},{opacity:1,scale:1,duration:.3,ease:'back.out(3)',immediateRender:false},14.5);sfx('impact',14.55,.6);
+pops('.k6',14.7,.1,'pop',.45);
+say('#c6b',15.3);
+pairOut('#c6a','#c6b',16.48);
+say('#c6c',16.54);
+draw('#rope6',16.9,.5);sfx('swish',16.9,.6);
+tl.to('.k6',{y:-20,duration:.2,yoyo:true,repeat:1,stagger:.08},17.2);
+say('#c6d',18.08,{dur:.3});
+tl.fromTo('#inf6',{opacity:0,scale:.2,rotate:-90},{opacity:1,scale:1,rotate:0,duration:.4,ease:'back.out(2)',immediateRender:false},18.1);sfx('ding',18.15,.8);
+look(14.3,...L(6,540,920),.95,.5,'power2.inOut');
+
+/* S7 19.12–23.6 every week */
+pairOut('#c6c','#c6d',19.07);
+travel(19.12,7,{dur:.4,z:1.0});
+blob(7,19.18);
+fly('#wk7',19.15,{from:{x:0,y:400,rotate:0,scale:.7},float:false,snd:'page'});
+say('#c7a',19.23);
+{const cks=$$('.ck7');tl.fromTo(cks[0],{opacity:0,scale:.2},{opacity:1,scale:1,duration:.2,ease:'back.out(3)',immediateRender:false},19.8);sfx('ding',19.8,.5);
+ cks.slice(1).forEach((el,i)=>{tl.fromTo(el,{opacity:0,scale:.2},{opacity:1,scale:1,duration:.2,ease:'back.out(3)',immediateRender:false},20.7+i*.12);sfx('tick',20.7+i*.12,.45);});}
+say('#c7b',20.55);
+pairOut('#c7a','#c7b',21.88);
+say('#c7c',21.93,{st:.45});
+pops('.cu7',21.95,.45,'pop',.6);
+look(19.2,...L(7,540,920),.95,.5,'power2.inOut');
+
+/* S8 23.6–27.63 shows up */
+unsay('#c7c',23.55);
+travel(23.6,8,{dur:.4,z:1.0});
+blob(8,23.66);
+tl.set('#rain8',{opacity:1},23.62);tl.fromTo('#rain8 g',{y:-40},{y:40,duration:.4,repeat:7,ease:'none',immediateRender:false},23.62);
+tl.fromTo('#sad8',{opacity:0,y:60},{opacity:1,y:0,duration:.35,immediateRender:false},23.7);sfx('swish',23.7,.4);
+say('#c8a',23.71);
+say('#c8b',24.88);
+pairOut('#c8a','#c8b',26.24);
+say('#c8c',26.29);
+fly('#umb8',26.35,{from:{x:0,y:-500,rotate:-20,scale:.6},float:false,snd:'whoosh'});
+pops('.f8',26.5,.1,'pop',.5);
+tl.to('#rain8',{opacity:0,duration:.4},26.7);tl.to('#sad8',{color:'#2EC4B6',duration:.4},26.8);sfx('ding',27.0,.7);
+look(23.7,...L(8,540,920),.95,.5,'power2.inOut');
+
+/* S9 27.63–31.95 450+ */
+pairOut('#c8c',null,27.58);
+travel(27.63,9,{dur:.4,z:1.0});
+blob(9,27.7);
+say('#c9a',27.74);
+pops('.e9',27.9,.12,'pop',.45);
+say('#c9b',28.73);
+tl.set('#n9',{opacity:1},28.8);count('#n9',28.8,1.1,v=>v>=1?'450+':String(Math.round(450*v)));tl.set('#n9',{textContent:'0'},0);
+for(let i=0;i<8;i++)sfx('tick2',28.8+i*.14,.4);
+tl.fromTo('#l9',{opacity:0},{opacity:1,duration:.3,immediateRender:false},29.0);
+sfx('impact',29.95,.9);shake(29.98,16,.35);tl.to('#n9',{scale:1.15,duration:.12,yoyo:true,repeat:1},29.95);
+look(27.7,...L(9,540,920),.95,.5,'power2.inOut');
+
+/* S10 31.95–38.85 half; centenarians */
+pairOut('#c9a','#c9b',31.9);
+travel(31.95,10,{dur:.4,z:1.0});
+blob(10,32.0);
+say('#c10a',32.07);
+fly('#pie10',32.1,{from:{x:-300,y:200,rotate:0,scale:.5},float:false,snd:'pop'});
+{const o={v:0};tl.to(o,{v:1,duration:1.0,ease:'power2.out',onUpdate(){$('#pf10').style.background=`conic-gradient(#2EC4B6 0deg,#2EC4B6 ${180*o.v}deg,transparent ${180*o.v}deg)`;$('#pn10').textContent=Math.round(50*o.v)+'%';}},32.5);
+ tl.call(()=>{$('#pf10').style.background='conic-gradient(#2EC4B6 0deg,#2EC4B6 0deg,transparent 0deg)';$('#pn10').textContent='0%';},null,0);}
+sfx('riser',32.5,.4);
+say('#c10b',33.0);sfx('ding',33.5,.6);
+pairOut('#c10a','#c10b',34.0);
+say('#c10c',34.06);
+fly('#cake10',34.3,{from:{x:300,y:200,rotate:10,scale:.5},amp:8,snd:'whoosh'});
+say('#c10d',35.02);sfx('impact',35.1,.8);shake(35.12,12,.3);
+tl.to('#cake10',{scale:1.12,duration:.12,yoyo:true,repeat:1},35.1);
+look(32.05,...L(10,540,920),.95,.5,'power2.inOut');
+
+/* S11 38.85–42.1 start one now */
+pairOut('#c10c','#c10d',38.8);
+travel(38.85,11,{dur:.4,z:1.0});
+blob(11,38.9);
+say('#c11a',38.97);
+tl.fromTo('#kd11',{opacity:0,y:60},{opacity:1,y:0,duration:.35,ease:'back.out(2)',immediateRender:false},39.0);sfx('pop',39.0,.5);
+say('#c11b',39.71);
+draw('#x11',39.85,.25);sfx('slash',39.85,.9);tl.to('#kd11',{opacity:.35,duration:.3},40.0);
+pairOut('#c11a','#c11b',40.56);
+say('#c11c',40.62);
+fly('#ph11',40.7,{from:{x:300,y:300,rotate:15,scale:.5},amp:8,snd:'whoosh'});
+say('#c11d',41.05);sfx('ding',41.2,.7);
+look(38.95,...L(11,540,920),.95,.5,'power2.inOut');
+
+/* S12 42.1–46.4 three rules */
+pairOut('#c11c','#c11d',42.05);
+travel(42.1,12,{dur:.4,z:1.0});
+blob(12,42.15);
+say('#c12a',42.2);
+fly('#cd12a',42.25,{from:{x:-600,y:0,rotate:-6,scale:.8},float:false,snd:'whoosh'});
+say('#c12b',43.67);
+fly('#cd12b',43.7,{from:{x:600,y:0,rotate:6,scale:.8},float:false,snd:'whoosh'});
+pairOut('#c12a','#c12b',45.0);
+say('#c12c',45.06,{dur:.3});
+tl.fromTo('#cd12c',{opacity:0,scale:2.4,rotate:-12},{opacity:1,scale:1,rotate:-3,duration:.22,ease:'power4.in',immediateRender:false},45.1);sfx('impact',45.32,1);shake(45.35,18,.4);
+look(42.2,...L(12,540,920),.95,.5,'power2.inOut');
+
+/* S13 46.4–51.0 CTA */
+unsay('#c12c',46.35);
+tl.to('#badge',{opacity:0,y:-60,duration:.3},46.35);
+look(46.35,...L(11,700,500),.3,.9,'power3.inOut');sfx('whooshbig',46.35,1);
+tl.to('#hudShade',{opacity:1,duration:.5},46.4);
+say('#h1',46.53);
+blob(13,46.8);
+fly('#logo13',47.0,{from:{x:0,y:-300,rotate:-10,scale:.3},amp:12,snd:'gong'});
+look(47.1,...L(13,540,820),.8,1.1,'power3.inOut');
+say('#h2',47.96,{st:.07});shake(49.0,10,.3);sfx('impact',49.05,.8);
+breath(49.2,50.95,.74);
+tl.to({},{duration:.01},DUR-.01);
+/* controls */
+const q=new URLSearchParams(location.search);
+function start(){tl.play(0);}
+tl.eventCallback('onComplete',()=>start());
+window.OPENER={W,H,DURATION:DUR,tl,SFX,ready:false,seek(t){tl.pause(t,false);applyCam();},play:start};
+addEventListener('keydown',e=>{if(/^[rR]$/.test(e.key))start();if(e.code==='Space'){e.preventDefault();tl.paused()?tl.play():tl.pause();}});
+if(q.has('debug')){const dbg=$('#dbg');dbg.style.display='flex';const sc=$('#dScrub'),ck=$('#dClock');let drag=false;
+  gsap.ticker.add(()=>{if(!drag)sc.value=String(tl.time()/DUR*1000);ck.textContent=tl.time().toFixed(2)+'s';$('#dPlay').textContent=tl.paused()?'Play':'Pause';});
+  sc.addEventListener('pointerdown',()=>{drag=true;tl.pause();});addEventListener('pointerup',()=>drag=false);
+  sc.addEventListener('input',()=>{tl.pause();tl.time(sc.value/1000*DUR);});$('#dPlay').onclick=()=>tl.paused()?tl.play():tl.pause();}
+document.fonts.ready.then(()=>{tl.pause(0,false);applyCam();window.OPENER.ready=true;if(q.has('clean'))return;start();});
+</script>
+</body></html>

@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<!-- Made with the Bang Motion skill v1.19.0 by Bang Tutorial (https://youtube.com/bangtutorial) - MIT - https://github.com/bangtutorial/bang-motion -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marshmallow myth</title>
+<style>
+@font-face{font-family:"Anton";src:url(data:font/woff2;base64,__ANTON__) format("woff2")}
+:root{--bg:#0E1016;--ink:#0E1016;--paper:#F6F1E7;--red:#FF3B30;--gold:#FFC23D;--teal:#2EC4B6;--blue:#4D7CFE;--milk:#9FD3FF;--pink:#FF8FAB}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(120% 80% at 50% 30%,#1A1F2E 0,#0E1016 70%);font-family:"Anton",Impact,sans-serif;color:var(--paper)}
+#world{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0;will-change:transform}
+#bgfx{position:absolute;left:0;top:0}
+.grid{position:absolute;left:-3000px;top:-11000px;width:20000px;height:16000px;opacity:.10;background-image:linear-gradient(#8FA3C8 2px,transparent 2px),linear-gradient(90deg,#8FA3C8 2px,transparent 2px);background-size:120px 120px}
+.mote{position:absolute;width:14px;height:14px;border-radius:3px;background:var(--gold);opacity:.35}
+.plat{position:absolute;width:1180px;height:5200px;background:linear-gradient(#232A3D,#141824 30%);border-top:10px solid var(--milk);box-shadow:0 -24px 60px rgba(159,211,255,.3)}
+.plat.last{border-top-color:var(--red);box-shadow:0 -24px 60px rgba(255,59,48,.35)}
+.plat b{position:absolute;left:40px;top:28px;font-weight:400;font-size:84px;color:rgba(246,241,231,.18);letter-spacing:.02em}
+.blob{position:absolute;border-radius:50%;opacity:0}
+.obj{position:absolute;opacity:0;will-change:transform}
+.obj>svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+.cap{position:absolute;width:980px;text-align:center;font-size:150px;line-height:.98;text-transform:uppercase;color:var(--paper);opacity:0;text-shadow:0 10px 0 rgba(0,0,0,.35)}
+.cap.sm{font-size:118px}
+.w{display:inline-block;white-space:nowrap;margin:0 .07em;opacity:0;will-change:transform,opacity}
+.hl{position:relative;display:inline-block;padding:0 .12em;color:var(--ink);z-index:0;text-shadow:none}
+.hl i{position:absolute;inset:.06em 0 .0em 0;border-radius:.08em;transform:scaleX(0);transform-origin:0 50%;z-index:-1;background:var(--red)}
+.hl.g i{background:var(--gold)} .hl.t i{background:var(--teal)} .hl.m i{background:var(--milk)} .hl.r{color:var(--paper)}
+.lbl{position:absolute;font-size:64px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;opacity:0}
+.num{position:absolute;text-align:center;white-space:nowrap}
+.anno{position:absolute;overflow:visible;opacity:0}
+.anno *{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#hud{position:absolute;inset:0;pointer-events:none}
+#hudShade{position:absolute;inset:0;background:linear-gradient(rgba(14,16,22,0) 50%,rgba(14,16,22,.85) 68%,rgba(14,16,22,.9));opacity:0}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(85% 60% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#dbg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:none;gap:12px;align-items:center;padding:10px 16px;border-radius:14px;background:rgba(14,16,22,.9);color:#cfd5e3;font:13px system-ui;z-index:50}
+#dbg input{width:360px}#dbg span{font-variant-numeric:tabular-nums;min-width:6ch}
+#badge{position:absolute;left:50%;top:120px;transform:translateX(-50%);padding:14px 34px 10px;border-radius:999px;background:var(--red);color:var(--paper);font-size:46px;letter-spacing:.05em;white-space:nowrap;opacity:0;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+#badge b{font-weight:400;color:var(--gold)}
+.plat{border-top-color:var(--red);box-shadow:0 -24px 60px rgba(255,59,48,.28)}
+.stamp{position:absolute;opacity:0;padding:10px 34px 4px;border:12px solid var(--red);border-radius:20px;color:var(--red);font-size:110px;letter-spacing:.06em;white-space:nowrap;background:rgba(14,16,22,.55)}
+.pp{position:absolute;opacity:0}
+.lbl{position:absolute;opacity:0;font-size:56px;color:var(--paper);white-space:nowrap}
+.big{position:absolute;opacity:0;text-align:center;white-space:nowrap;line-height:1}
+.mw{position:absolute;opacity:0;width:110px;height:100px;border-radius:30px;background:linear-gradient(#FFFFFF,#E9E4DA);box-shadow:inset 0 -12px 0 rgba(0,0,0,.08),0 8px 0 rgba(0,0,0,.3)}
+.kd{position:absolute;opacity:0;width:36px;height:68px}
+.bar{position:absolute;opacity:0;width:200px;bottom:auto;transform-origin:50% 100%;border-radius:16px 16px 0 0}
+</style>
+</head>
+<body>
+<svg id="filters" style="position:fixed;width:0;height:0"><defs></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="xx" viewBox="0 0 200 200"><path d="M20 20 L180 180 M180 20 L20 180" stroke="#FF3B30" stroke-width="30" stroke-linecap="round"/></symbol>
+  <symbol id="mini" viewBox="0 0 40 76"><circle cx="20" cy="12" r="11" fill="currentColor"/><path d="M20 24 V50 M20 30 L6 42 M20 30 L34 42 M20 50 L10 74 M20 50 L30 74" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></symbol>
+  <symbol id="kid" viewBox="0 0 90 140"><circle cx="45" cy="26" r="22" fill="currentColor"/><path d="M45 50 V95 M45 62 L18 86 M45 62 L72 80 M45 95 L26 135 M45 95 L66 135" stroke="currentColor" stroke-width="13" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<div id="stage">
+  <div id="world">
+    <div id="bgfx"><div class="grid"></div></div>
+
+    <!-- S1 hook + not so fast -->
+    <div class="blob" data-s="1" data-x="140" data-y="170" style="width:800px;height:800px;background:radial-gradient(circle,#FF8FAB 0,#D94F75 72%)"></div>
+    <div class="obj" id="pl1" data-s="1" data-x="290" data-y="640" style="width:500px;height:170px"><svg viewBox="0 0 500 170"><ellipse cx="250" cy="90" rx="240" ry="70" fill="#F6F1E7"/><ellipse cx="250" cy="80" rx="190" ry="48" fill="#E9E4DA"/></svg></div>
+    <div class="mw" id="m1" data-s="1" data-x="440" data-y="560" style="width:200px;height:170px;border-radius:50px"></div>
+    <div class="big" id="eq1" data-s="1" data-x="140"  data-y="290" style="width:800px;font-size:66px;color:#14161E;text-align:center;white-space:nowrap">SELF-CONTROL = FUTURE</div>
+    <div class="stamp" id="ns1" data-s="1" data-x="220" data-y="420" style="transform:rotate(-8deg);border-color:var(--gold);color:var(--gold)">NOT SO FAST</div>
+
+    <!-- S2 original Stanford: 1 now or 2 -->
+    <div class="blob" data-s="2" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div class="pp" id="kd2" data-s="2" data-x="200" data-y="420" style="width:200px;height:310px;color:#FFC23D"><svg viewBox="0 0 90 140"><use href="#kid"/></svg></div>
+    <div class="obj" id="tb2" data-s="2" data-x="150" data-y="720" style="width:780px;height:60px;border-radius:14px;background:#8A6A3A"></div>
+    <div class="mw" id="m2a" data-s="2" data-x="460" data-y="620"></div>
+    <div class="mw" id="m2b" data-s="2" data-x="700" data-y="620"></div>
+    <div class="mw" id="m2c" data-s="2" data-x="820" data-y="620"></div>
+    <div class="big" id="nw2" data-s="2" data-x="410" data-y="480" style="width:210px;font-size:64px;color:var(--paper)">NOW</div>
+    <div class="big" id="wt2" data-s="2" data-x="690" data-y="480" style="width:260px;font-size:64px;color:var(--gold)">WAIT</div>
+
+    <!-- S3 waited -> better teens -->
+    <div class="blob" data-s="3" data-x="90" data-y="150" style="width:900px;height:900px;background:#1F3A2E"></div>
+    <div class="obj" id="gr3" data-s="3" data-x="190" data-y="330" style="width:700px;height:520px"><svg viewBox="0 0 700 520"><path d="M40 20 V480 H680" stroke="#8A93A8" stroke-width="12" fill="none" stroke-linecap="round"/><path id="ln3" d="M60 440 C200 420 300 330 420 250 C520 180 600 120 660 60" stroke="#FFC23D" stroke-width="18" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="obj" id="cp3" data-s="3" data-x="740" data-y="260" style="width:200px;height:150px"><svg viewBox="0 0 200 150"><path d="M10 50 L100 10 L190 50 L100 90Z" fill="#14161E"/><path d="M50 70 V120 C50 140 150 140 150 120 V70 L100 90Z" fill="#14161E"/><path d="M170 58 V110" stroke="#FFC23D" stroke-width="8"/><circle cx="170" cy="115" r="10" fill="#FFC23D"/></svg></div>
+    <div class="big" id="ws3" data-s="3" data-x="140" data-y="860" style="width:800px;font-size:70px;color:var(--gold)">WAIT = SUCCESS?</div>
+
+    <!-- S4 Stanford's own preschool -->
+    <div class="blob" data-s="4" data-x="90" data-y="150" style="width:900px;height:900px;background:#3A2A1F"></div>
+    <div class="obj" id="ca4" data-s="4" data-x="230" data-y="420" style="width:620px;height:400px"><svg viewBox="0 0 620 400"><rect x="40" y="180" width="540" height="220" fill="#E9C99A"/><path d="M20 190 L310 80 L600 190Z" fill="#B71E16"/><rect x="270" y="0" width="80" height="140" fill="#E9C99A"/><path d="M260 10 L310 -40 L360 10Z" fill="#B71E16"/><g fill="#5B4A2E"><path d="M90 260 A30 30 0 0 1 150 260 V340 H90Z"/><path d="M190 260 A30 30 0 0 1 250 260 V340 H190Z"/><path d="M370 260 A30 30 0 0 1 430 260 V340 H370Z"/><path d="M470 260 A30 30 0 0 1 530 260 V340 H470Z"/></g><rect x="280" y="290" width="60" height="110" fill="#5B4A2E"/></svg></div>
+    <div class="lbl" id="cl4" data-s="4" data-x="140" data-y="850" style="width:800px;text-align:center;color:var(--gold)">ONE CAMPUS PRESCHOOL</div>
+    <div class="obj" id="mg4" data-s="4" data-x="640" data-y="300" style="width:220px;height:220px"><svg viewBox="0 0 220 220"><circle cx="90" cy="90" r="66" fill="rgba(111,160,255,.35)" stroke="#F6F1E7" stroke-width="18"/><path d="M140 140 L205 205" stroke="#F6F1E7" stroke-width="26" stroke-linecap="round"/></svg></div>
+
+    <!-- S5 2018: 900+ kids across US -->
+    <div class="blob" data-s="5" data-x="90" data-y="150" style="width:900px;height:900px;background:#141B33"></div>
+    <div class="big" id="n5" data-s="5" data-x="140" data-y="250" style="width:800px;font-size:150px;color:var(--gold)">0</div>
+    <div id="kw5" data-s="5" data-x="190" data-y="440" style="position:absolute;width:700px;height:420px"></div>
+
+    <!-- S6 bars: half, then shrank 2/3 -->
+    <div class="blob" data-s="6" data-x="90" data-y="150" style="width:900px;height:900px;background:#2A2235"></div>
+    <div class="bar" id="ba6" data-s="6" data-x="230" data-y="340" style="height:500px;background:#8A93A8"></div>
+    <div class="bar" id="bb6" data-s="6" data-x="640" data-y="590" style="height:250px;background:var(--red)"></div>
+    <div class="lbl" id="la6" data-s="6" data-x="180" data-y="860" style="width:300px;text-align:center;font-size:44px">ORIGINAL</div>
+    <div class="lbl" id="lb6" data-s="6" data-x="590" data-y="860" style="width:300px;text-align:center;font-size:44px">2018</div>
+    <div class="big" id="h6" data-s="6" data-x="590" data-y="480" style="width:300px;font-size:80px;color:var(--red)">½</div>
+
+    <!-- S7 not magic; life around the kid -->
+    <div class="blob" data-s="7" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#2EC4B6 0,#178F84 72%)"></div>
+    <div class="obj" id="wd7" data-s="7" data-x="200" data-y="360" style="width:260px;height:260px"><svg viewBox="0 0 260 260"><path d="M40 220 L180 80" stroke="#14161E" stroke-width="22" stroke-linecap="round"/><path d="M180 80 L200 40 L212 78 L250 84 L216 104 L224 142 L196 116 L160 132 L172 96 L144 72Z" fill="#FFC23D"/></svg><svg viewBox="0 0 200 200" style="position:absolute;left:20px;top:20px;width:220px;height:220px"><use href="#xx"/></svg></div>
+    <div class="obj" id="hm7" data-s="7" data-x="560" data-y="330" style="width:360px;height:420px"><svg viewBox="0 0 360 420"><path d="M20 170 L180 30 L340 170Z" fill="#B71E16"/><rect x="50" y="170" width="260" height="230" fill="#F1E5C8"/><rect x="80" y="210" width="60" height="60" fill="#4D7CFE"/><rect x="220" y="210" width="60" height="60" fill="#4D7CFE"/><circle cx="180" cy="120" r="24" fill="#FFC23D"/></svg>
+      <svg viewBox="0 0 90 140" style="position:absolute;left:150px;top:280px;width:70px;height:110px;color:#FF8FAB"><use href="#kid"/></svg></div>
+
+    <!-- S8 isn't destiny; surroundings -->
+    <div class="blob" data-s="8" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div class="pp" id="k8" data-s="8" data-x="470" data-y="470" style="width:140px;height:218px;color:#FFC23D"><svg viewBox="0 0 90 140"><use href="#kid"/></svg></div>
+    <div class="pp" id="rg8" data-s="8" data-x="290" data-y="320" style="width:500px;height:500px;border-radius:50%;border:16px dashed #2EC4B6;box-sizing:border-box"></div>
+    <div class="stamp" id="nd8" data-s="8" data-x="230" data-y="300" style="transform:rotate(-8deg);font-size:84px">NOT DESTINY</div>
+
+    <!-- S9 change environment -->
+    <div class="blob" data-s="9" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#FFC23D 0,#E39B00 75%)"></div>
+    <div class="obj" id="dr9" data-s="9" data-x="600" data-y="330" style="width:260px;height:480px"><svg viewBox="0 0 260 480"><rect width="260" height="480" rx="10" fill="#5B4A2E"/><rect x="20" y="20" width="220" height="460" fill="#14161E"/></svg></div>
+    <div class="mw" id="m9" data-s="9" data-x="280" data-y="640" style="width:160px;height:140px;border-radius:44px"></div>
+    <div class="pp" id="hd9" data-s="9" data-x="120" data-y="620" style="width:170px;height:140px"><svg viewBox="0 0 170 140"><path d="M10 60 H110 C130 60 130 90 110 90 H60 V120 H10Z" fill="#F1C9A0"/><path d="M110 60 C150 60 160 40 160 30 C160 10 120 10 110 30" fill="#F1C9A0"/></svg></div>
+
+    <!-- S10 CTA -->
+    <div class="blob" id="sun" data-s="10" data-x="40" data-y="80" style="width:1000px;height:1000px;background:radial-gradient(circle,#FFD56B 0,#FFC23D 55%,#E39B00 100%);box-shadow:0 0 220px 60px rgba(255,194,61,.45)"></div>
+    <div class="obj" id="logo10" data-s="10" data-x="240" data-y="230" style="width:600px;height:600px"><svg viewBox="0 0 600 600"><path d="M60 540 H200 V420 H330 V300 H460 V180 H560 V560 H60Z" fill="#0E1016"/><path d="M120 400 L470 70" stroke="#FF3B30" stroke-width="44" stroke-linecap="round"/><path d="M360 60 H490 V190" stroke="#FF3B30" stroke-width="44" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+
+  <div id="hud">
+    <div id="hudShade"></div>
+    <div id="badge">SOLD A MYTH <b>#5</b></div>
+    <div class="cap sm" id="c1a" style="left:50px;top:1180px;font-size:88px;white-space:nowrap">THE MARSHMALLOW TEST SAID</div>
+    <div class="cap sm" id="c1b" style="left:50px;top:1320px;font-size:70px;white-space:nowrap">SELF-CONTROL <span class="hl g"><i></i>DECIDES YOUR FUTURE</span></div>
+    <div class="cap sm" id="c2a" style="left:50px;top:1180px">A <span class="hl"><i></i>2018</span> REDO SAID</div>
+    <div class="cap" id="c2b" style="left:50px;top:1320px;font-size:120px;white-space:nowrap"><span class="hl"><i></i>NOT SO FAST</span></div>
+    <div class="cap sm" id="c3a" style="left:50px;top:1180px;font-size:80px;white-space:nowrap">THE ORIGINAL <span class="hl t"><i></i>STANFORD</span> STUDIES</div>
+    <div class="cap sm" id="c3b" style="left:50px;top:1320px;font-size:92px;white-space:nowrap">1 MARSHMALLOW <span class="hl"><i></i>NOW</span></div>
+    <div class="cap sm" id="c3c" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">OR WAIT, AND GET <span class="hl g"><i></i>2</span></div>
+    <div class="cap sm" id="c4a" style="left:50px;top:1180px">KIDS WHO WAITED</div>
+    <div class="cap sm" id="c4b" style="left:50px;top:1320px">DID BETTER <span class="hl g"><i></i>AS TEENS</span></div>
+    <div class="cap sm" id="c4c" style="left:50px;top:1180px">THE STORY BECAME:</div>
+    <div class="cap sm" id="c4d" style="left:50px;top:1320px;font-size:86px;white-space:nowrap">TEACH KIDS TO WAIT = <span class="hl g"><i></i>SUCCESS</span></div>
+    <div class="cap sm" id="c5a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">BUT THOSE KIDS CAME FROM</div>
+    <div class="cap sm" id="c5b" style="left:50px;top:1320px;font-size:88px;white-space:nowrap">KIDS OF <span class="hl"><i></i>STANFORD</span> STAFF</div>
+    <div class="cap sm" id="c6a" style="left:50px;top:1180px">IN <span class="hl"><i></i>2018</span></div>
+    <div class="cap sm" id="c6b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">RESEARCHERS RETESTED IT</div>
+    <div class="cap sm" id="c6c" style="left:50px;top:1180px">WITH <span class="hl g"><i></i>900+ KIDS</span></div>
+    <div class="cap sm" id="c6d" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">FROM ACROSS THE U.S.</div>
+    <div class="cap sm" id="c7a" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">THE LINK: <span class="hl"><i></i>HALF AS STRONG</span></div>
+    <div class="cap sm" id="c7b" style="left:50px;top:1320px;font-size:80px;white-space:nowrap">AFTER FAMILY &amp; EARLY SKILLS...</div>
+    <div class="cap sm" id="c7c" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">IT SHRANK <span class="hl"><i></i>BY ~2/3</span></div>
+    <div class="cap sm" id="c8a" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">WAITING WASN'T <span class="hl"><i></i>THE MAGIC</span></div>
+    <div class="cap sm" id="c8b" style="left:50px;top:1320px;font-size:72px;white-space:nowrap">A LOT OF IT: <span class="hl t"><i></i>THE LIFE AROUND THE KID</span></div>
+    <div class="cap sm" id="c9a" style="left:50px;top:1180px">THE TAKEAWAY</div>
+    <div class="cap sm" id="c9b" style="left:50px;top:1320px;font-size:88px;white-space:nowrap">SELF-CONTROL <span class="hl"><i></i>ISN'T DESTINY</span></div>
+    <div class="cap sm" id="c9c" style="left:50px;top:1180px;font-size:85px;white-space:nowrap">YOUR SURROUNDINGS <span class="hl t"><i></i>SHAPE IT</span></div>
+    <div class="cap sm" id="c10a" style="left:50px;top:1180px">WANT MORE OF IT?</div>
+    <div class="cap sm" id="c10b" style="left:50px;top:1320px;font-size:88px;white-space:nowrap"><span class="hl g"><i></i>CHANGE YOUR ENVIRONMENT</span></div>
+    <div class="cap sm" id="c10c" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">KEEP IT <span class="hl"><i></i>OUT OF THE ROOM</span></div>
+    <div class="cap sm" id="h1" style="left:50px;top:1240px;font-size:100px;white-space:nowrap">FOLLOW <span class="hl g"><i></i>UPWARD HABITS</span></div>
+    <div class="cap sm" id="h2" style="left:50px;top:1390px;font-size:80px;white-space:nowrap">FOR MORE MYTHS YOU WERE SOLD</div>
+  </div>
+  <div class="vig"></div>
+  <div id="flash"></div>
+</div>
+<div id="dbg"><button id="dPlay">Play</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+
+<script>__GSAP__</script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1080,H=1920,DUR=56.05;
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+const SFX=[];const sfx=(k,t,g=1)=>SFX.push([k,+t.toFixed(3),g]);
+const NS_=10;
+const S={};for(let n=1;n<=NS_;n++)S[n]=[(n-1)*1180,-(n-1)*760];
+const home_=n=>[S[n][0]+540,S[n][1]+960];
+const L=(n,x,y)=>[S[n][0]+x,S[n][1]+y];
+const LBL=['THE CLAIM','THE TEST','THE STORY','THE CATCH','2018','THE NUMBERS','THE REAL REASON','NOT DESTINY','YOUR MOVE','UPWARD HABITS'];
+(function(){const bg=$('#bgfx');
+  for(let n=1;n<=NS_;n++){const p=document.createElement('div');p.className='plat'+(n===NS_?' last':'');p.style.left=(S[n][0]-50)+'px';p.style.top=(S[n][1]+1560)+'px';
+    p.innerHTML=`<b>${LBL[n-1]}</b>`;bg.appendChild(p);}
+  for(let i=0;i<100;i++){const d=document.createElement('div');d.className='mote';const s=8+((i*7)%14);
+    d.style.cssText=`left:${-600+((i*733)%15000)}px;top:${-9600+((i*457)%12100)}px;width:${s}px;height:${s}px;background:${['#FFC23D','#FF3B30','#2EC4B6','#F6F1E7'][i%4]};transform:rotate(${i*31}deg)`;bg.prepend(d);}
+})();
+$$('[data-s]').forEach(el=>{const [ox,oy]=S[el.dataset.s];el.style.left=(ox+ +el.dataset.x)+'px';el.style.top=(oy+ +el.dataset.y)+'px';});
+/* directional motion blur */
+const defs=$('#filters defs');let fc=0;
+function makeBlur(){const id='mb'+(fc++),NS='http://www.w3.org/2000/svg';const f=document.createElementNS(NS,'filter');f.id=id;
+  f.setAttribute('x','-70%');f.setAttribute('y','-70%');f.setAttribute('width','240%');f.setAttribute('height','240%');
+  const g=document.createElementNS(NS,'feGaussianBlur');g.setAttribute('stdDeviation','0 0');f.appendChild(g);defs.appendChild(f);return {url:`url(#${id})`,node:g};}
+function blurTween(tl,targets,at,from,to,dur,{ease='power3.out',ax=1,ay=.08}={}){const b=makeBlur(),o={v:from};tl.set(targets,{filter:b.url},at);
+  tl.to(o,{v:to,duration:dur,ease,onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v*ax).toFixed(2)} ${(o.v*ay).toFixed(2)}`);}},at);tl.set(targets,{filter:'none'},at+dur);}
+const VERT={ax:.1,ay:1},HORZ={ax:1,ay:.1};
+
+/* split captions into words */
+$$('.cap').forEach(el=>{const out=[];el.childNodes.forEach(n=>{if(n.nodeType===3){n.textContent.split(/\s+/).filter(Boolean).forEach(w=>{const s=document.createElement('span');s.className='w';s.textContent=w;out.push(s);});}
+  else{const s=document.createElement('span');s.className='w';s.appendChild(n.cloneNode(true));out.push(s);}});el.textContent='';out.forEach(s=>el.appendChild(s));});
+
+const tl=gsap.timeline({paused:true});const rig=$('#world');
+const words=el=>$$('.w',el);
+const say=(sel,at,{dur=.42,st=.07,mode='pop'}={})=>{const el=$(sel),ws=words(el);tl.set(el,{opacity:1},at);
+  tl.fromTo(ws,{opacity:0,scale:1.6,yPercent:-20},{opacity:1,scale:1,yPercent:0,duration:dur,ease:'back.out(2.2)',stagger:st,immediateRender:false},at);
+  blurTween(tl,el,at,16,0,dur+st*ws.length,VERT);sfx('tick',at,.5);
+  $$('.hl i',el).forEach((h,i)=>{const t=at+st*ws.length+.05+i*.2;tl.fromTo(h,{scaleX:0},{scaleX:1,duration:.3,ease:'power3.out',immediateRender:false},t);sfx('swish',t,.5);});};
+const unsay=(sel,at,{dur=.22}={})=>{const el=$(sel),ws=words(el);tl.to(ws,{opacity:0,scale:.8,yPercent:30,duration:dur,ease:'power2.in',stagger:.015},at);tl.set(el,{opacity:0},at+dur+.15);};
+let fseed=0;
+const fly=(sel,at,{from={x:0,y:500,rotate:10,scale:.9},dur=.8,ease='back.out(1.4)',float=true,amp=18,snd='pop'}={})=>{const els=typeof sel==='string'?$$(sel):[sel];els.forEach(el=>{
+  tl.fromTo(el,{opacity:0,...from},{opacity:1,x:0,y:0,rotate:0,scale:1,duration:dur,ease,immediateRender:false},at);
+  blurTween(tl,el,at,30,0,dur*.6,Math.abs(from.x||0)>Math.abs(from.y||0)?HORZ:VERT);
+  if(float){const k=(fseed++%5);tl.to(el,{y:-amp,rotate:k%2?1.4:-1.4,duration:1.3+k*.11,ease:'sine.inOut',yoyo:true,repeat:-1},at+dur);}});
+  if(snd)sfx(snd,at+.05,.8);};
+const show=(sel,at,d=.35)=>tl.fromTo(sel,{opacity:0,y:20},{opacity:1,y:0,duration:d,ease:'power3.out',immediateRender:false},at);
+const hide=(sel,at,d=.25)=>tl.to(sel,{opacity:0,duration:d},at);
+const draw=(sel,at,dur=.5)=>{const p=$(sel);tl.set(p,{opacity:1},at);const o={v:0};tl.set(p,{clipPath:'inset(0 100% 0 0)'},0);
+  tl.to(o,{v:1,duration:dur,ease:'power2.inOut',onUpdate(){p.style.clipPath=`inset(-40px ${(1-o.v)*100}% -40px -40px)`;}},at);};
+const blob=(n,at)=>tl.fromTo(`.blob[data-s="${n}"]`,{opacity:0,scale:.2},{opacity:1,scale:1,duration:.9,ease:'back.out(1.3)',immediateRender:false},at);
+const count=(sel,at,dur,fn)=>{const el=$(sel),o={v:0};tl.to(o,{v:1,duration:dur,ease:'none',onUpdate(){el.textContent=fn(o.v);}},at);tl.call(()=>{el.textContent=fn(0)},null,0);};
+
+/* camera + shake (deterministic: sine of timeline time) */
+const C={x:540,y:960,z:1},K={a:0};
+function applyCam(){const t=tl.time(),sx=K.a*Math.sin(t*97),sy=K.a*Math.cos(t*83);
+  rig.style.transform=`translate(${540-C.x*C.z+sx}px,${960-C.y*C.z+sy}px) scale(${C.z})`;}
+const look=(at,x,y,z,dur=1.2,ease='sine.inOut')=>tl.to(C,{x,y,z,duration:dur,ease},at);
+const travel=(at,n,{dur=.7,z=1.05}={})=>{const [x,y]=home_(n);tl.to(C,{x,y,z,duration:dur,ease:'expo.inOut'},at);
+  const b=makeBlur();tl.set(rig,{filter:b.url},at);const o={v:0};
+  tl.to(o,{keyframes:[{v:24,duration:dur/2,ease:'power2.in'},{v:0,duration:dur/2,ease:'power2.out'}],onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v).toFixed(2)} ${(o.v*.64).toFixed(2)}`);}},at);
+  tl.set(rig,{filter:'none'},at+dur);sfx('whoosh',at+dur*.15,1);};
+const shake=(at,a=18,d=.45)=>{tl.set(K,{a},at);tl.to(K,{a:0,duration:d,ease:'power2.out'},at);};
+const breath=(a,b,z)=>tl.to(C,{z,duration:b-a,ease:'sine.inOut'},a);
+tl.eventCallback('onUpdate',applyCam);
+
+tl.fromTo('#bgfx .mote',{y:0},{y:-900,rotate:'+=180',duration:DUR,ease:'none'},0);
+tl.to('#bgfx .grid',{x:-120,y:120,duration:DUR,ease:'none'},0);
+const badgeIn=at=>{tl.fromTo('#badge',{opacity:0,y:-80,scale:.7},{opacity:1,y:0,scale:1,duration:.45,ease:'back.out(2)',immediateRender:false},at);sfx('swoosh',at,.6);};
+const pairOut=(a,b,at)=>{unsay(a,at);if(b)unsay(b,at);};
+const popIn=(sel,at,snd='pop',g=.6)=>{tl.fromTo(sel,{opacity:0,scale:.3},{opacity:1,scale:1,duration:.3,ease:'back.out(3)',immediateRender:false},at);if(snd)sfx(snd,at,g);};
+const stampIn=(sel,at,rot=-10)=>{tl.fromTo(sel,{opacity:0,scale:2.6,rotate:rot-15},{opacity:1,scale:1,rotate:rot,duration:.22,ease:'power4.in',immediateRender:false},at);sfx('impact',at+.22,1);shake(at+.24,20,.4);};
+{const w=$('#kw5'),CC=['#F6F1E7','#FFC23D','#2EC4B6','#FF8FAB','#4D7CFE'];for(let i=0;i<45;i++){const d=document.createElement('div');d.className='kd k5';d.style.left=(i%15)*46+'px';d.style.top=Math.floor(i/15)*110+'px';d.style.color=CC[i%5];d.innerHTML='<svg viewBox="0 0 40 76" style="width:36px;height:68px"><use href="#mini"/></svg>';w.appendChild(d);}}
+
+/* S1 0–6.6 hook + not so fast */
+{const [x,y]=home_(1);tl.set(C,{x,y:y-60,z:1.3},0);}
+tl.fromTo('#m1',{opacity:0,scale:3,rotate:-10},{opacity:1,scale:1,rotate:0,duration:.28,ease:'power4.in',immediateRender:false},0);
+blurTween(tl,'#m1',0,30,0,.3,VERT);
+sfx('boom',0.27,1);shake(0.3,24,.5);blob(1,0.3);
+tl.fromTo('#flash',{opacity:0},{opacity:.45,duration:.04,immediateRender:false},0.28);tl.to('#flash',{opacity:0,duration:.35},0.32);
+popIn('#pl1',0.4,'pop',.5);
+say('#c1a',0.12);
+say('#c1b',1.37);
+tl.fromTo('#eq1',{opacity:0,y:30},{opacity:1,y:0,duration:.35,immediateRender:false},1.6);sfx('ding',1.7,.6);
+look(0.3,...L(1,540,900),1.0,1.2,'power2.inOut');
+badgeIn(2.0);
+pairOut('#c1a','#c1b',3.86);
+say('#c2a',3.89);
+say('#c2b',5.37,{dur:.3});
+stampIn('#ns1',5.4,-8);
+tl.to('#eq1',{opacity:.3,duration:.3},5.7);
+
+/* S2 6.6–13.0 the test */
+pairOut('#c2a','#c2b',6.6);
+tl.to('#ns1',{opacity:0,duration:.2},6.55);
+travel(6.65,2,{dur:.4,z:1.0});
+blob(2,6.69);
+say('#c3a',6.87);
+popIn('#tb2',7.0,null);
+tl.fromTo('#kd2',{opacity:0,x:-200},{opacity:1,x:0,duration:.45,ease:'back.out(1.6)',immediateRender:false},7.1);sfx('swoosh',7.1,.5);
+say('#c3b',8.72);
+popIn('#m2a',8.8,'pop',.6);tl.fromTo('#nw2',{opacity:0},{opacity:1,duration:.3,immediateRender:false},8.9);
+pairOut('#c3a','#c3b',11.18);
+say('#c3c',11.21);
+tl.fromTo('#wt2',{opacity:0},{opacity:1,duration:.3,immediateRender:false},11.25);sfx('tick2',11.3,.5);
+popIn('#m2b',12.0,'pop',.6);popIn('#m2c',12.2,'pop',.6);
+look(6.7,...L(2,540,920),.95,.5,'power2.inOut');
+
+/* S3 13.0–19.8 the story */
+unsay('#c3c',13.0);
+travel(13.03,3,{dur:.4,z:1.0});
+blob(3,13.07);
+say('#c4a',13.25);
+popIn('#gr3',13.35,'pop',.4);
+tl.set('#ln3',{opacity:1},14.4);draw('#ln3',14.4,1.0);sfx('riser',14.4,.4);
+say('#c4b',14.6);
+pairOut('#c4a','#c4b',15.82);
+say('#c4c',15.85);
+popIn('#cp3',16.0,'ding',.6);
+say('#c4d',17.31);
+tl.fromTo('#ws3',{opacity:0,y:30},{opacity:1,y:0,duration:.3,immediateRender:false},17.5);sfx('impact',17.6,.6);
+look(13.1,...L(3,540,920),.95,.5,'power2.inOut');
+
+/* S4 19.8–23.7 the catch */
+pairOut('#c4c','#c4d',19.8);
+travel(19.83,4,{dur:.4,z:1.0});
+blob(4,19.87);
+say('#c5a',20.01);
+fly('#ca4',20.1,{from:{x:0,y:300,rotate:0,scale:.6},float:false,snd:'whoosh'});
+say('#c5b',21.87);
+fly('#mg4',21.95,{from:{x:200,y:-200,rotate:20,scale:.4},amp:10,snd:'pop'});
+tl.fromTo('#cl4',{opacity:0},{opacity:1,duration:.3,immediateRender:false},22.2);sfx('tick2',22.2,.5);
+look(19.9,...L(4,540,920),.95,.5,'power2.inOut');
+
+/* S5 23.7–30.55 2018: 900+ kids */
+pairOut('#c5a','#c5b',23.7);
+travel(23.73,5,{dur:.4,z:1.0});
+blob(5,23.77);
+say('#c6a',23.95);
+say('#c6b',25.09);
+pairOut('#c6a','#c6b',27.14);
+say('#c6c',27.17);
+tl.set('#n5',{opacity:1},27.2);count('#n5',27.2,1.3,v=>Math.round(900*v)+(v>.99?'+':''));sfx('riser',27.2,.4);sfx('impact',28.5,.8);
+$$('.k5').forEach((el,i)=>{const at=24.2+i*.04;tl.fromTo(el,{opacity:0,y:30},{opacity:1,y:0,duration:.2,immediateRender:false},at);if(i%6==0)sfx('tick',at,.35);});
+tl.fromTo('#kw5',{scale:.9},{scale:1,duration:2.5,ease:'none',immediateRender:false},24.2);
+say('#c6d',28.7);
+tl.to('.k5',{y:-14,duration:.2,yoyo:true,repeat:1,stagger:.015},29.2);
+look(23.8,...L(5,540,920),.95,.5,'power2.inOut');
+
+/* S6 30.55–38.7 bars */
+pairOut('#c6c','#c6d',30.55);
+travel(30.58,6,{dur:.4,z:1.0});
+blob(6,30.62);
+say('#c7a',30.8);
+tl.fromTo('#ba6',{opacity:0,scaleY:0},{opacity:1,scaleY:1,duration:.6,ease:'power2.out',immediateRender:false},31.0);sfx('pop',31.0,.5);
+tl.fromTo('#la6',{opacity:0},{opacity:1,duration:.3,immediateRender:false},31.1);
+tl.fromTo('#bb6',{opacity:0,scaleY:0},{opacity:1,scaleY:1,duration:.6,ease:'power2.out',immediateRender:false},31.8);sfx('pop',31.8,.5);
+tl.fromTo('#lb6',{opacity:0},{opacity:1,duration:.3,immediateRender:false},31.9);popIn('#h6',32.4,'ding',.5);
+say('#c7b',33.18);
+pairOut('#c7a','#c7b',36.57);
+say('#c7c',36.6);
+tl.to('#bb6',{scaleY:1/3,duration:.6,ease:'power3.in'},36.8);tl.to('#h6',{y:170,duration:.6,ease:'power3.in'},36.8);sfx('crumble',36.8,.6);tl.call(()=>{$('#h6').textContent='⅙'},null,37.2);tl.call(()=>{$('#h6').textContent='½'},null,37.19);sfx('impact',37.4,.8);shake(37.42,12,.3);
+look(30.65,...L(6,540,920),.95,.5,'power2.inOut');
+
+/* S7 38.7–42.95 magic vs life */
+unsay('#c7c',38.7);
+travel(38.73,7,{dur:.4,z:1.0});
+blob(7,38.77);
+say('#c8a',38.96);
+popIn('#wd7',39.1,'slash',.8);
+say('#c8b',40.6);
+fly('#hm7',40.7,{from:{x:300,y:0,rotate:8,scale:.5},amp:6,snd:'whoosh'});
+look(38.8,...L(7,540,920),.95,.5,'power2.inOut');
+
+/* S8 42.95–48.15 not destiny */
+pairOut('#c8a','#c8b',42.95);
+travel(42.98,8,{dur:.4,z:1.0});
+blob(8,43.02);
+say('#c9a',43.18);
+tl.fromTo('#k8',{opacity:0,y:60},{opacity:1,y:0,duration:.4,ease:'back.out(2)',immediateRender:false},43.3);sfx('pop',43.3,.5);
+say('#c9b',44.56);
+stampIn('#nd8',44.7,-8);
+pairOut('#c9a','#c9b',46.52);
+tl.to('#nd8',{opacity:0,duration:.2},46.5);
+say('#c9c',46.55);
+tl.fromTo('#rg8',{opacity:0,scale:.4},{opacity:1,scale:1,duration:.5,ease:'back.out(1.6)',immediateRender:false},46.7);sfx('swish',46.7,.6);
+tl.to('#rg8',{rotation:90,duration:1.4,ease:'none'},47.0);
+look(43.05,...L(8,540,920),.95,.5,'power2.inOut');
+
+/* S9 48.15–52.85 change environment */
+unsay('#c9c',48.15);
+travel(48.18,9,{dur:.4,z:1.0});
+blob(9,48.22);
+say('#c10a',48.39);
+popIn('#m9',48.5,'pop',.6);
+say('#c10b',49.32);
+fly('#dr9',49.4,{from:{x:300,y:0,rotate:0,scale:.6},float:false,snd:'whoosh'});
+pairOut('#c10a','#c10b',50.65);
+say('#c10c',50.68);
+tl.fromTo('#hd9',{opacity:0,x:-100},{opacity:1,x:0,duration:.3,immediateRender:false},50.9);
+tl.to('#hd9',{x:120,duration:.4,ease:'power2.in'},51.25);
+tl.to('#m9',{x:380,y:-40,rotate:200,scale:.6,duration:.5,ease:'power2.in'},51.45);tl.to('#m9',{opacity:0,duration:.1},51.95);sfx('whoosh',51.45,.6);sfx('impact',51.95,.7);
+look(48.25,...L(9,540,920),.95,.5,'power2.inOut');
+
+/* S10 52.85–56.05 CTA */
+unsay('#c10c',52.85);
+tl.to('#badge',{opacity:0,y:-60,duration:.3},52.85);
+look(52.85,...L(8,700,500),.3,.9,'power3.inOut');sfx('whooshbig',52.85,1);
+tl.to('#hudShade',{opacity:1,duration:.5},52.9);
+say('#h1',53.08);
+blob(10,53.2);
+fly('#logo10',53.4,{from:{x:0,y:-300,rotate:-10,scale:.3},amp:12,snd:'gong'});
+look(53.5,...L(10,540,820),.8,1.1,'power3.inOut');
+say('#h2',54.34,{st:.07});shake(55.1,10,.3);sfx('impact',55.15,.8);
+breath(55.2,56.0,.74);
+tl.to({},{duration:.01},DUR-.01);
+/* controls */
+const q=new URLSearchParams(location.search);
+function start(){tl.play(0);}
+tl.eventCallback('onComplete',()=>start());
+window.OPENER={W,H,DURATION:DUR,tl,SFX,ready:false,seek(t){tl.pause(t,false);applyCam();},play:start};
+addEventListener('keydown',e=>{if(/^[rR]$/.test(e.key))start();if(e.code==='Space'){e.preventDefault();tl.paused()?tl.play():tl.pause();}});
+if(q.has('debug')){const dbg=$('#dbg');dbg.style.display='flex';const sc=$('#dScrub'),ck=$('#dClock');let drag=false;
+  gsap.ticker.add(()=>{if(!drag)sc.value=String(tl.time()/DUR*1000);ck.textContent=tl.time().toFixed(2)+'s';$('#dPlay').textContent=tl.paused()?'Play':'Pause';});
+  sc.addEventListener('pointerdown',()=>{drag=true;tl.pause();});addEventListener('pointerup',()=>drag=false);
+  sc.addEventListener('input',()=>{tl.pause();tl.time(sc.value/1000*DUR);});$('#dPlay').onclick=()=>tl.paused()?tl.play():tl.pause();}
+document.fonts.ready.then(()=>{tl.pause(0,false);applyCam();window.OPENER.ready=true;if(q.has('clean'))return;start();});
+</script>
+</body></html>

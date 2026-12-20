@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<!-- Made with the Bang Motion skill v1.19.0 by Bang Tutorial (https://youtube.com/bangtutorial) - MIT - https://github.com/bangtutorial/bang-motion -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Darwin Sandwalk</title>
+<style>
+@font-face{font-family:"Anton";src:url(data:font/woff2;base64,__ANTON__) format("woff2")}
+:root{--bg:#0E1016;--ink:#0E1016;--paper:#F6F1E7;--red:#FF3B30;--gold:#FFC23D;--teal:#2EC4B6;--blue:#4D7CFE;--milk:#9FD3FF;--pink:#FF8FAB}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(120% 80% at 50% 30%,#1A1F2E 0,#0E1016 70%);font-family:"Anton",Impact,sans-serif;color:var(--paper)}
+#world{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0;will-change:transform}
+#bgfx{position:absolute;left:0;top:0}
+.grid{position:absolute;left:-3000px;top:-11000px;width:20000px;height:16000px;opacity:.10;background-image:linear-gradient(#8FA3C8 2px,transparent 2px),linear-gradient(90deg,#8FA3C8 2px,transparent 2px);background-size:120px 120px}
+.mote{position:absolute;width:14px;height:14px;border-radius:3px;background:var(--gold);opacity:.35}
+.plat{position:absolute;width:1180px;height:5200px;background:linear-gradient(#232A3D,#141824 30%);border-top:10px solid var(--milk);box-shadow:0 -24px 60px rgba(159,211,255,.3)}
+.plat.last{border-top-color:var(--red);box-shadow:0 -24px 60px rgba(255,59,48,.35)}
+.plat b{position:absolute;left:40px;top:28px;font-weight:400;font-size:84px;color:rgba(246,241,231,.18);letter-spacing:.02em}
+.blob{position:absolute;border-radius:50%;opacity:0}
+.obj{position:absolute;opacity:0;will-change:transform}
+.obj>svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+.cap{position:absolute;width:980px;text-align:center;font-size:150px;line-height:.98;text-transform:uppercase;color:var(--paper);opacity:0;text-shadow:0 10px 0 rgba(0,0,0,.35)}
+.cap.sm{font-size:118px}
+.w{display:inline-block;white-space:nowrap;margin:0 .07em;opacity:0;will-change:transform,opacity}
+.hl{position:relative;display:inline-block;padding:0 .12em;color:var(--ink);z-index:0;text-shadow:none}
+.hl i{position:absolute;inset:.06em 0 .0em 0;border-radius:.08em;transform:scaleX(0);transform-origin:0 50%;z-index:-1;background:var(--red)}
+.hl.g i{background:var(--gold)} .hl.t i{background:var(--teal)} .hl.m i{background:var(--milk)} .hl.r{color:var(--paper)}
+.lbl{position:absolute;font-size:64px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;opacity:0}
+.num{position:absolute;text-align:center;white-space:nowrap}
+.anno{position:absolute;overflow:visible;opacity:0}
+.anno *{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#hud{position:absolute;inset:0;pointer-events:none}
+#hudShade{position:absolute;inset:0;background:linear-gradient(rgba(14,16,22,0) 50%,rgba(14,16,22,.85) 68%,rgba(14,16,22,.9));opacity:0}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(85% 60% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#dbg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:none;gap:12px;align-items:center;padding:10px 16px;border-radius:14px;background:rgba(14,16,22,.9);color:#cfd5e3;font:13px system-ui;z-index:50}
+#dbg input{width:360px}#dbg span{font-variant-numeric:tabular-nums;min-width:6ch}
+#badge{position:absolute;left:50%;top:120px;transform:translateX(-50%);padding:14px 34px 10px;border-radius:999px;background:var(--blue);color:var(--paper);font-size:46px;letter-spacing:.05em;white-space:nowrap;opacity:0;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+#badge b{font-weight:400;color:var(--gold)}
+.plat{border-top-color:var(--blue);box-shadow:0 -24px 60px rgba(77,124,254,.3)}
+.stamp{position:absolute;opacity:0;padding:10px 34px 4px;border:12px solid var(--red);border-radius:20px;color:var(--red);font-size:110px;letter-spacing:.06em;white-space:nowrap;background:rgba(14,16,22,.55)}
+.pp{position:absolute;opacity:0}
+.stn{position:absolute;opacity:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#D9D4CA 0,#9A948A 60%,#6E695F 100%);box-shadow:0 8px 0 rgba(0,0,0,.35)}
+.lbl{position:absolute;opacity:0;font-size:56px;color:var(--paper);white-space:nowrap}
+.tal{position:absolute;opacity:0;width:26px;height:170px;border-radius:13px;background:var(--paper)}
+.big{position:absolute;opacity:0;text-align:center;white-space:nowrap;line-height:1}
+</style>
+</head>
+<body>
+<svg id="filters" style="position:fixed;width:0;height:0"><defs></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="darwin" viewBox="0 0 300 380"><path d="M20 380 C20 270 280 270 280 380Z" fill="#2A2A30"/><path d="M120 290 L150 330 L180 290Z" fill="#F6F1E7"/><ellipse cx="150" cy="150" rx="78" ry="92" fill="#F1C9A0"/><path d="M110 80 Q150 62 190 80" stroke="#FFE3C4" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="74" cy="150" rx="20" ry="36" fill="#E6E6E6"/><ellipse cx="226" cy="150" rx="20" ry="36" fill="#E6E6E6"/><path d="M100 128 Q122 114 140 128 M160 128 Q178 114 200 128" stroke="#E6E6E6" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="122" cy="145" r="7" fill="#14161E"/><circle cx="178" cy="145" r="7" fill="#14161E"/><path d="M150 150 L142 180 L156 182" stroke="#C99A72" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M76 170 C70 300 120 340 150 345 C180 340 230 300 224 170 C210 200 190 196 150 196 C110 196 90 200 76 170Z" fill="#F2F2F2"/><path d="M118 200 Q150 186 182 200" stroke="#D0D0D0" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M120 250 Q130 290 150 300 M180 250 Q170 290 150 300" stroke="#D6D6D6" stroke-width="5" fill="none"/></symbol>
+  <symbol id="guy" viewBox="0 0 90 170"><circle cx="45" cy="28" r="24" fill="#F6F1E7"/><path d="M45 55 V115 M45 70 L15 100 M45 70 L75 95 M45 115 L22 165 M45 115 L70 165" stroke="#F6F1E7" stroke-width="14" stroke-linecap="round"/></symbol>
+  <symbol id="kid" viewBox="0 0 90 140"><circle cx="45" cy="26" r="22" fill="#FFC23D"/><path d="M45 50 V95 M45 62 L18 86 M45 62 L72 80 M45 95 L26 135 M45 95 L66 135" stroke="#FFC23D" stroke-width="13" stroke-linecap="round"/></symbol>
+  <symbol id="house" viewBox="0 0 400 300"><path d="M20 130 L200 20 L380 130Z" fill="#8A3A2E"/><rect x="50" y="130" width="300" height="170" fill="#E9DCC0"/><rect x="90" y="165" width="50" height="60" fill="#4D7CFE"/><rect x="260" y="165" width="50" height="60" fill="#4D7CFE"/><rect x="175" y="200" width="50" height="100" fill="#5B4A2E"/><rect x="280" y="40" width="34" height="70" fill="#6E3028"/></symbol>
+  <symbol id="tree" viewBox="0 0 100 140"><rect x="42" y="90" width="16" height="50" fill="#5B4A2E"/><circle cx="50" cy="60" r="44" fill="#2F8F5B"/><circle cx="34" cy="48" r="20" fill="#3DAA6E"/></symbol>
+  <symbol id="xx" viewBox="0 0 200 200"><path d="M20 20 L180 180 M180 20 L20 180" stroke="#FF3B30" stroke-width="30" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<div id="stage">
+  <div id="world">
+    <div id="bgfx"><div class="grid"></div></div>
+
+    <!-- S1 hook: Darwin + gravel path -->
+    <div class="blob" data-s="1" data-x="140" data-y="170" style="width:800px;height:800px;background:radial-gradient(circle,#6FA0FF 0,#2B4FB8 75%)"></div>
+    <svg class="anno" id="path1" data-s="1" data-x="40" data-y="640" width="1000" height="320" viewBox="0 0 1000 320"><path d="M0 260 C300 120 650 300 1000 100" stroke="#C9B48A" stroke-width="110" style="fill:none"/><path d="M0 260 C300 120 650 300 1000 100" stroke="#8A7A5A" stroke-width="80" stroke-dasharray="4 26" style="fill:none"/></svg>
+    <div class="obj" id="dw1" data-s="1" data-x="360" data-y="250" style="width:360px;height:456px"><svg viewBox="0 0 300 380"><use href="#darwin"/></svg></div>
+
+    <!-- S2 rocks -->
+    <div class="blob" data-s="2" data-x="140" data-y="170" style="width:800px;height:800px;background:#2A2235"></div>
+    <div class="stn s2" data-s="2" data-x="300" data-y="700" style="width:170px;height:120px"></div>
+    <div class="stn s2" data-s="2" data-x="460" data-y="710" style="width:180px;height:120px"></div>
+    <div class="stn s2" data-s="2" data-x="630" data-y="700" style="width:160px;height:118px"></div>
+    <div class="stn s2" data-s="2" data-x="380" data-y="600" style="width:160px;height:115px"></div>
+    <div class="stn s2" data-s="2" data-x="550" data-y="600" style="width:160px;height:115px"></div>
+    <div class="stn s2" data-s="2" data-x="465" data-y="500" style="width:150px;height:110px"></div>
+    <div class="big" id="lap2" data-s="2" data-x="140" data-y="300" style="width:800px;font-size:150px;color:var(--gold)">LAP 1</div>
+
+    <!-- S3 thinking path loop behind the house -->
+    <div class="blob" data-s="3" data-x="90" data-y="150" style="width:900px;height:900px;background:#1F3A2E"></div>
+    <div class="obj" id="ho3" data-s="3" data-x="390" data-y="240" style="width:300px;height:225px"><svg viewBox="0 0 400 300"><use href="#house"/></svg></div>
+    <svg class="anno" id="loop3" data-s="3" data-x="240" data-y="460" width="600" height="500" viewBox="0 0 600 500"><ellipse cx="300" cy="250" rx="260" ry="200" stroke="#C9B48A" stroke-width="44" style="fill:none"/><ellipse cx="300" cy="250" rx="260" ry="200" stroke="#8A7A5A" stroke-width="30" stroke-dasharray="3 20" style="fill:none"/></svg>
+    <div class="pp tr3" data-s="3" data-x="440" data-y="600" style="width:100px;height:140px"><svg viewBox="0 0 100 140"><use href="#tree"/></svg></div>
+    <div class="pp tr3" data-s="3" data-x="560" data-y="620" style="width:90px;height:126px"><svg viewBox="0 0 100 140"><use href="#tree"/></svg></div>
+    <div class="pp tr3" data-s="3" data-x="500" data-y="730" style="width:80px;height:112px"><svg viewBox="0 0 100 140"><use href="#tree"/></svg></div>
+    <div class="lbl" id="mi3" data-s="3" data-x="830" data-y="560" style="color:var(--gold)">¼ MI</div>
+
+    <!-- S4 noon, five laps, alone -->
+    <div class="blob" data-s="4" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div class="obj" id="sun4" data-s="4" data-x="400" data-y="250" style="width:280px;height:280px"><svg viewBox="0 0 280 280"><g stroke="#FFC23D" stroke-width="16" stroke-linecap="round"><path d="M140 10 V40 M140 240 V270 M10 140 H40 M240 140 H270 M48 48 L68 68 M212 212 L232 232 M232 48 L212 68 M68 212 L48 232"/></g><circle cx="140" cy="140" r="80" fill="#FFC23D"/><text x="140" y="168" text-anchor="middle" font-family="Anton" font-size="80" fill="#14161E">12</text></svg></div>
+    <div class="tal t4" data-s="4" data-x="300" data-y="600"></div>
+    <div class="tal t4" data-s="4" data-x="360" data-y="600"></div>
+    <div class="tal t4" data-s="4" data-x="420" data-y="600"></div>
+    <div class="tal t4" data-s="4" data-x="480" data-y="600"></div>
+    <div class="tal t4" data-s="4" data-x="270" data-y="670" style="width:270px;height:26px;transform:rotate(-30deg);background:var(--gold)"></div>
+    <div class="pp" id="g4" data-s="4" data-x="680" data-y="560" style="width:130px;height:246px"><svg viewBox="0 0 90 170"><use href="#guy"/></svg></div>
+
+    <!-- S5 kick a stone each lap, kids add stones -->
+    <div class="blob" data-s="5" data-x="90" data-y="150" style="width:900px;height:900px;background:#2B2A1E"></div>
+    <div class="stn s5" data-s="5" data-x="380" data-y="720" style="width:130px;height:95px"></div>
+    <div class="stn s5" data-s="5" data-x="500" data-y="720" style="width:130px;height:95px"></div>
+    <div class="stn s5" data-s="5" data-x="440" data-y="640" style="width:130px;height:95px"></div>
+    <div class="stn s5" data-s="5" data-x="560" data-y="640" style="width:120px;height:90px"></div>
+    <div class="stn s5" data-s="5" data-x="500" data-y="560" style="width:120px;height:90px"></div>
+    <div class="pp" id="g5" data-s="5" data-x="190" data-y="540" style="width:150px;height:283px"><svg viewBox="0 0 90 170"><use href="#guy"/></svg></div>
+    <div class="pp k5" data-s="5" data-x="740" data-y="640" style="width:100px;height:156px"><svg viewBox="0 0 90 140"><use href="#kid"/></svg></div>
+    <div class="pp k5" data-s="5" data-x="850" data-y="660" style="width:90px;height:140px"><svg viewBox="0 0 90 140"><use href="#kid"/></svg></div>
+    <div class="stn s5b" data-s="5" data-x="620" data-y="560" style="width:110px;height:82px"></div>
+    <div class="stn s5b" data-s="5" data-x="440" data-y="480" style="width:110px;height:82px"></div>
+    <div class="stamp" id="tr5" data-s="5" data-x="250" data-y="300" style="transform:rotate(-8deg);border-color:var(--gold);color:var(--gold)">NICE TRY</div>
+
+    <!-- S6 40 years, Origin of Species -->
+    <div class="blob" data-s="6" data-x="90" data-y="150" style="width:900px;height:900px;background:#3A2A1F"></div>
+    <div class="obj" id="ho6" data-s="6" data-x="150" data-y="420" style="width:400px;height:300px"><svg viewBox="0 0 400 300"><use href="#house"/></svg></div>
+    <div class="big" id="n6" data-s="6" data-x="140" data-y="250" style="width:800px;font-size:150px;color:var(--gold)">0 YEARS</div>
+    <div class="obj" id="bk6" data-s="6" data-x="620" data-y="380" style="width:300px;height:420px"><svg viewBox="0 0 300 420"><rect x="16" y="0" width="284" height="420" rx="14" fill="#2F6B3E"/><rect x="0" y="0" width="40" height="420" rx="10" fill="#22502E"/><rect x="60" y="40" width="210" height="6" fill="#FFC23D"/><rect x="60" y="374" width="210" height="6" fill="#FFC23D"/><text x="165" y="130" text-anchor="middle" font-family="Anton" font-size="40" fill="#FFC23D">ON THE</text><text x="165" y="200" text-anchor="middle" font-family="Anton" font-size="62" fill="#FFC23D">ORIGIN</text><text x="165" y="250" text-anchor="middle" font-family="Anton" font-size="40" fill="#FFC23D">OF</text><text x="165" y="320" text-anchor="middle" font-family="Anton" font-size="56" fill="#FFC23D">SPECIES</text></svg></div>
+
+    <!-- S7 Stanford: walking +60% -->
+    <div class="blob" data-s="7" data-x="90" data-y="150" style="width:900px;height:900px;background:#141B33"></div>
+    <div class="obj" id="st7" data-s="7" data-x="290" data-y="250" style="width:500px;height:110px;border-radius:22px;background:#8C1515;color:#fff;font-size:70px;text-align:center;line-height:118px">STANFORD STUDY</div>
+    <div class="pp" id="ba7" data-s="7" data-x="300" data-y="620" style="width:190px;height:220px;transform-origin:50% 100%;background:#8A93A8;border-radius:16px 16px 0 0"></div>
+    <div class="pp" id="bb7" data-s="7" data-x="590" data-y="470" style="width:190px;height:370px;transform-origin:50% 100%;background:var(--gold);border-radius:16px 16px 0 0"></div>
+    <div class="lbl" id="la7" data-s="7" data-x="300" data-y="840" style="width:190px;text-align:center;font-size:48px">SITTING</div>
+    <div class="lbl" id="lb7" data-s="7" data-x="590" data-y="840" style="width:190px;text-align:center;font-size:48px;color:var(--gold)">WALKING</div>
+    <div class="big" id="n7" data-s="7" data-x="435" data-y="345" style="width:500px;font-size:110px;color:var(--paper)">+0%</div>
+
+    <!-- S8 steal the trick: one loop, same time, no phone -->
+    <div class="blob" data-s="8" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#6FA0FF 0,#2B4FB8 75%)"></div>
+    <svg class="anno" id="loop8" data-s="8" data-x="190" data-y="300" width="440" height="440" viewBox="0 0 440 440"><circle cx="220" cy="220" r="180" stroke="#C9B48A" stroke-width="40" style="fill:none"/></svg>
+    <div class="pp" id="rot8" data-s="8" data-x="190" data-y="300" style="width:440px;height:440px"><div style="position:absolute;left:190px;top:10px;width:60px;height:60px;border-radius:50%;background:var(--red);box-shadow:0 0 30px rgba(255,59,48,.8)"></div></div>
+    <div class="obj" id="ck8" data-s="8" data-x="690" data-y="300" style="width:240px;height:240px"><svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="108" fill="#F6F1E7" stroke="#14161E" stroke-width="14"/><path id="hand8" d="M120 120 V48" stroke="#14161E" stroke-width="14" stroke-linecap="round"/><path d="M120 120 L170 120" stroke="#FF3B30" stroke-width="10" stroke-linecap="round"/><circle cx="120" cy="120" r="10" fill="#14161E"/></svg></div>
+    <div class="pp nx8" data-s="8" data-x="610" data-y="600" style="width:130px;height:220px"><svg viewBox="0 0 130 220"><rect width="130" height="220" rx="22" fill="#14161E"/><rect x="12" y="24" width="106" height="164" rx="8" fill="#4D7CFE"/></svg>
+      <svg viewBox="0 0 200 200" style="position:absolute;left:-15px;top:30px;width:160px;height:160px"><use href="#xx"/></svg></div>
+    <div class="pp nx8" data-s="8" data-x="770" data-y="620" style="width:180px;height:180px"><svg viewBox="0 0 180 180"><path d="M20 110 V90 A70 70 0 0 1 160 90 V110" stroke="#F6F1E7" stroke-width="18" fill="none"/><rect x="6" y="100" width="44" height="70" rx="14" fill="#F6F1E7"/><rect x="130" y="100" width="44" height="70" rx="14" fill="#F6F1E7"/></svg>
+      <svg viewBox="0 0 200 200" style="position:absolute;left:10px;top:10px;width:160px;height:160px"><use href="#xx"/></svg></div>
+
+    <!-- S9 one problem -> idea -->
+    <div class="blob" data-s="9" data-x="90" data-y="150" style="width:900px;height:900px;background:#1F3A2E"></div>
+    <svg class="anno" id="loop9" data-s="9" data-x="270" data-y="290" width="540" height="540" viewBox="0 0 540 540"><circle cx="270" cy="270" r="230" stroke="#C9B48A" stroke-width="44" style="fill:none"/></svg>
+    <div class="big" id="q9" data-s="9" data-x="340" data-y="400" style="width:400px;font-size:300px;color:var(--paper)">?</div>
+    <div class="obj" id="bulb9" data-s="9" data-x="400" data-y="380" style="width:280px;height:395px;opacity:0"><svg viewBox="0 0 340 480"><circle cx="170" cy="170" r="150" fill="#FFC23D"/><rect x="110" y="300" width="120" height="110" rx="14" fill="#C9CED9"/><path d="M110 340 H230 M110 375 H230" stroke="#8A93A8" stroke-width="10"/><rect x="135" y="410" width="70" height="40" rx="10" fill="#8A93A8"/><path d="M130 250 L150 160 L170 230 L190 160 L210 250" stroke="#E39B00" stroke-width="12" fill="none" stroke-linejoin="round"/></svg></div>
+
+    <!-- S10 CTA -->
+    <div class="blob" id="sun" data-s="10" data-x="40" data-y="80" style="width:1000px;height:1000px;background:radial-gradient(circle,#FFD56B 0,#FFC23D 55%,#E39B00 100%);box-shadow:0 0 220px 60px rgba(255,194,61,.45)"></div>
+    <div class="obj" id="logo10" data-s="10" data-x="240" data-y="230" style="width:600px;height:600px"><svg viewBox="0 0 600 600"><path d="M60 540 H200 V420 H330 V300 H460 V180 H560 V560 H60Z" fill="#0E1016"/><path d="M120 400 L470 70" stroke="#FF3B30" stroke-width="44" stroke-linecap="round"/><path d="M360 60 H490 V190" stroke="#FF3B30" stroke-width="44" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+
+  <div id="hud">
+    <div id="hudShade"></div>
+    <div id="badge">DEAD MENTORS <b>#2</b></div>
+    <div class="cap sm" id="c1a" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">DARWIN'S HARDEST PROBLEMS</div>
+    <div class="cap sm" id="c1b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">SOLVED ON A <span class="hl g"><i></i>GRAVEL PATH</span></div>
+    <div class="cap sm" id="c2a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">HE COUNTED HIS LAPS</div>
+    <div class="cap" id="c2b" style="left:50px;top:1320px">WITH <span class="hl g"><i></i>ROCKS</span></div>
+    <div class="cap sm" id="c3a" style="left:50px;top:1180px">HIS <span class="hl g"><i></i>THINKING PATH</span></div>
+    <div class="cap sm" id="c3b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">A QUARTER-MILE LOOP</div>
+    <div class="cap sm" id="c3c" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">BEHIND HIS HOUSE</div>
+    <div class="cap sm" id="c3d" style="left:50px;top:1320px">IN <span class="hl t"><i></i>ENGLAND</span></div>
+    <div class="cap sm" id="c4a" style="left:50px;top:1180px">AROUND <span class="hl g"><i></i>NOON</span></div>
+    <div class="cap sm" id="c4b" style="left:50px;top:1320px">OFTEN <span class="hl g"><i></i>5 LAPS</span></div>
+    <div class="cap sm" id="c4c" style="left:50px;top:1180px">MOSTLY <span class="hl t"><i></i>ALONE</span></div>
+    <div class="cap sm" id="c5a" style="left:50px;top:1180px">TO KEEP COUNT</div>
+    <div class="cap sm" id="c5b" style="left:50px;top:1320px;font-size:92px;white-space:nowrap">KICK <span class="hl g"><i></i>1 STONE</span> PER LAP</div>
+    <div class="cap sm" id="c5c" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">HIS KIDS ADDED STONES</div>
+    <div class="cap sm" id="c5d" style="left:50px;top:1320px">TO <span class="hl"><i></i>TRICK HIM</span></div>
+    <div class="cap sm" id="c6a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap"><span class="hl g"><i></i>40 YEARS</span> IN THAT HOUSE</div>
+    <div class="cap sm" id="c6b" style="left:50px;top:1320px;font-size:86px;white-space:nowrap">WHERE HE WROTE <span class="hl t"><i></i>THE ORIGIN</span></div>
+    <div class="cap sm" id="c7a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">SCIENCE BACKS HIM UP</div>
+    <div class="cap sm" id="c7b" style="left:50px;top:1320px">A <span class="hl"><i></i>STANFORD</span> STUDY</div>
+    <div class="cap sm" id="c7c" style="left:50px;top:1180px">WALKING BOOSTED</div>
+    <div class="cap sm" id="c7d" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">CREATIVITY <span class="hl g"><i></i>~60%</span></div>
+    <div class="cap sm" id="c8a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">STEAL DARWIN'S TRICK</div>
+    <div class="cap sm" id="c8b" style="left:50px;top:1320px">PICK <span class="hl g"><i></i>ONE LOOP</span></div>
+    <div class="cap sm" id="c8c" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">SAME TIME <span class="hl g"><i></i>EVERY DAY</span></div>
+    <div class="cap sm" id="c8d" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">NO PHONE. <span class="hl"><i></i>NO PODCAST.</span></div>
+    <div class="cap sm" id="c9a" style="left:50px;top:1180px">BRING <span class="hl g"><i></i>ONE PROBLEM</span></div>
+    <div class="cap sm" id="c9b" style="left:50px;top:1320px;font-size:88px;white-space:nowrap">LET THE LAPS <span class="hl t"><i></i>DO THE WORK</span></div>
+    <div class="cap sm" id="h1" style="left:50px;top:1240px;font-size:100px;white-space:nowrap">FOLLOW <span class="hl g"><i></i>UPWARD HABITS</span></div>
+    <div class="cap sm" id="h2" style="left:50px;top:1390px;font-size:88px">FOR MORE LESSONS FROM DEAD MENTORS</div>
+  </div>
+  <div class="vig"></div>
+  <div id="flash"></div>
+</div>
+<div id="dbg"><button id="dPlay">Play</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+
+<script>__GSAP__</script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1080,H=1920,DUR=45.7;
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+const SFX=[];const sfx=(k,t,g=1)=>SFX.push([k,+t.toFixed(3),g]);
+const NS_=10;
+const S={};for(let n=1;n<=NS_;n++)S[n]=[(n-1)*1180,-(n-1)*760];
+const home_=n=>[S[n][0]+540,S[n][1]+960];
+const L=(n,x,y)=>[S[n][0]+x,S[n][1]+y];
+const LBL=['GRAVEL PATH','ROCKS','THINKING PATH','NOON','THE COUNT','40 YEARS','THE SCIENCE','YOUR LOOP','ONE PROBLEM','UPWARD HABITS'];
+(function(){const bg=$('#bgfx');
+  for(let n=1;n<=NS_;n++){const p=document.createElement('div');p.className='plat'+(n===NS_?' last':'');p.style.left=(S[n][0]-50)+'px';p.style.top=(S[n][1]+1560)+'px';
+    p.innerHTML=`<b>${LBL[n-1]}</b>`;bg.appendChild(p);}
+  for(let i=0;i<100;i++){const d=document.createElement('div');d.className='mote';const s=8+((i*7)%14);
+    d.style.cssText=`left:${-600+((i*733)%15000)}px;top:${-9600+((i*457)%12100)}px;width:${s}px;height:${s}px;background:${['#FFC23D','#FF3B30','#2EC4B6','#F6F1E7'][i%4]};transform:rotate(${i*31}deg)`;bg.prepend(d);}
+})();
+$$('[data-s]').forEach(el=>{const [ox,oy]=S[el.dataset.s];el.style.left=(ox+ +el.dataset.x)+'px';el.style.top=(oy+ +el.dataset.y)+'px';});
+/* directional motion blur */
+const defs=$('#filters defs');let fc=0;
+function makeBlur(){const id='mb'+(fc++),NS='http://www.w3.org/2000/svg';const f=document.createElementNS(NS,'filter');f.id=id;
+  f.setAttribute('x','-70%');f.setAttribute('y','-70%');f.setAttribute('width','240%');f.setAttribute('height','240%');
+  const g=document.createElementNS(NS,'feGaussianBlur');g.setAttribute('stdDeviation','0 0');f.appendChild(g);defs.appendChild(f);return {url:`url(#${id})`,node:g};}
+function blurTween(tl,targets,at,from,to,dur,{ease='power3.out',ax=1,ay=.08}={}){const b=makeBlur(),o={v:from};tl.set(targets,{filter:b.url},at);
+  tl.to(o,{v:to,duration:dur,ease,onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v*ax).toFixed(2)} ${(o.v*ay).toFixed(2)}`);}},at);tl.set(targets,{filter:'none'},at+dur);}
+const VERT={ax:.1,ay:1},HORZ={ax:1,ay:.1};
+
+/* split captions into words */
+$$('.cap').forEach(el=>{const out=[];el.childNodes.forEach(n=>{if(n.nodeType===3){n.textContent.split(/\s+/).filter(Boolean).forEach(w=>{const s=document.createElement('span');s.className='w';s.textContent=w;out.push(s);});}
+  else{const s=document.createElement('span');s.className='w';s.appendChild(n.cloneNode(true));out.push(s);}});el.textContent='';out.forEach(s=>el.appendChild(s));});
+
+const tl=gsap.timeline({paused:true});const rig=$('#world');
+const words=el=>$$('.w',el);
+const say=(sel,at,{dur=.42,st=.07,mode='pop'}={})=>{const el=$(sel),ws=words(el);tl.set(el,{opacity:1},at);
+  tl.fromTo(ws,{opacity:0,scale:1.6,yPercent:-20},{opacity:1,scale:1,yPercent:0,duration:dur,ease:'back.out(2.2)',stagger:st,immediateRender:false},at);
+  blurTween(tl,el,at,16,0,dur+st*ws.length,VERT);sfx('tick',at,.5);
+  $$('.hl i',el).forEach((h,i)=>{const t=at+st*ws.length+.05+i*.2;tl.fromTo(h,{scaleX:0},{scaleX:1,duration:.3,ease:'power3.out',immediateRender:false},t);sfx('swish',t,.5);});};
+const unsay=(sel,at,{dur=.22}={})=>{const el=$(sel),ws=words(el);tl.to(ws,{opacity:0,scale:.8,yPercent:30,duration:dur,ease:'power2.in',stagger:.015},at);tl.set(el,{opacity:0},at+dur+.15);};
+let fseed=0;
+const fly=(sel,at,{from={x:0,y:500,rotate:10,scale:.9},dur=.8,ease='back.out(1.4)',float=true,amp=18,snd='pop'}={})=>{const els=typeof sel==='string'?$$(sel):[sel];els.forEach(el=>{
+  tl.fromTo(el,{opacity:0,...from},{opacity:1,x:0,y:0,rotate:0,scale:1,duration:dur,ease,immediateRender:false},at);
+  blurTween(tl,el,at,30,0,dur*.6,Math.abs(from.x||0)>Math.abs(from.y||0)?HORZ:VERT);
+  if(float){const k=(fseed++%5);tl.to(el,{y:-amp,rotate:k%2?1.4:-1.4,duration:1.3+k*.11,ease:'sine.inOut',yoyo:true,repeat:-1},at+dur);}});
+  if(snd)sfx(snd,at+.05,.8);};
+const show=(sel,at,d=.35)=>tl.fromTo(sel,{opacity:0,y:20},{opacity:1,y:0,duration:d,ease:'power3.out',immediateRender:false},at);
+const hide=(sel,at,d=.25)=>tl.to(sel,{opacity:0,duration:d},at);
+const draw=(sel,at,dur=.5)=>{const p=$(sel);tl.set(p,{opacity:1},at);const o={v:0};tl.set(p,{clipPath:'inset(0 100% 0 0)'},0);
+  tl.to(o,{v:1,duration:dur,ease:'power2.inOut',onUpdate(){p.style.clipPath=`inset(-40px ${(1-o.v)*100}% -40px -40px)`;}},at);};
+const blob=(n,at)=>tl.fromTo(`.blob[data-s="${n}"]`,{opacity:0,scale:.2},{opacity:1,scale:1,duration:.9,ease:'back.out(1.3)',immediateRender:false},at);
+const count=(sel,at,dur,fn)=>{const el=$(sel),o={v:0};tl.to(o,{v:1,duration:dur,ease:'none',onUpdate(){el.textContent=fn(o.v);}},at);tl.call(()=>{el.textContent=fn(0)},null,0);};
+
+/* camera + shake (deterministic: sine of timeline time) */
+const C={x:540,y:960,z:1},K={a:0};
+function applyCam(){const t=tl.time(),sx=K.a*Math.sin(t*97),sy=K.a*Math.cos(t*83);
+  rig.style.transform=`translate(${540-C.x*C.z+sx}px,${960-C.y*C.z+sy}px) scale(${C.z})`;}
+const look=(at,x,y,z,dur=1.2,ease='sine.inOut')=>tl.to(C,{x,y,z,duration:dur,ease},at);
+const travel=(at,n,{dur=.7,z=1.05}={})=>{const [x,y]=home_(n);tl.to(C,{x,y,z,duration:dur,ease:'expo.inOut'},at);
+  const b=makeBlur();tl.set(rig,{filter:b.url},at);const o={v:0};
+  tl.to(o,{keyframes:[{v:24,duration:dur/2,ease:'power2.in'},{v:0,duration:dur/2,ease:'power2.out'}],onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v).toFixed(2)} ${(o.v*.64).toFixed(2)}`);}},at);
+  tl.set(rig,{filter:'none'},at+dur);sfx('whoosh',at+dur*.15,1);};
+const shake=(at,a=18,d=.45)=>{tl.set(K,{a},at);tl.to(K,{a:0,duration:d,ease:'power2.out'},at);};
+const breath=(a,b,z)=>tl.to(C,{z,duration:b-a,ease:'sine.inOut'},a);
+tl.eventCallback('onUpdate',applyCam);
+
+tl.fromTo('#bgfx .mote',{y:0},{y:-900,rotate:'+=180',duration:DUR,ease:'none'},0);
+tl.to('#bgfx .grid',{x:-120,y:120,duration:DUR,ease:'none'},0);
+const badgeIn=at=>{tl.fromTo('#badge',{opacity:0,y:-80,scale:.7},{opacity:1,y:0,scale:1,duration:.45,ease:'back.out(2)',immediateRender:false},at);sfx('swoosh',at,.6);};
+const pairOut=(a,b,at)=>{unsay(a,at);if(b)unsay(b,at);};
+const popIn=(sel,at,snd='pop',g=.6)=>{tl.fromTo(sel,{opacity:0,scale:.3},{opacity:1,scale:1,duration:.3,ease:'back.out(3)',immediateRender:false},at);if(snd)sfx(snd,at,g);};
+const pops=(sel,at,st=.12,snd='pop',g=.45)=>{$$(sel).forEach((el,i)=>popIn(el,at+i*st,snd,g));};
+const stampIn=(sel,at,rot=-10)=>{tl.fromTo(sel,{opacity:0,scale:2.6,rotate:rot-15},{opacity:1,scale:1,rotate:rot,duration:.22,ease:'power4.in',immediateRender:false},at);sfx('impact',at+.22,1);shake(at+.24,20,.4);};
+
+/* S1 0–3.1 hook */
+{const [x,y]=home_(1);tl.set(C,{x,y:y-60,z:1.3},0);}
+tl.fromTo('#dw1',{opacity:0,scale:3,rotate:-10},{opacity:1,scale:1,rotate:0,duration:.28,ease:'power4.in',immediateRender:false},0);
+blurTween(tl,'#dw1',0,30,0,.3,VERT);
+sfx('boom',0.27,1);shake(0.3,24,.5);blob(1,0.3);
+tl.fromTo('#flash',{opacity:0},{opacity:.45,duration:.04,immediateRender:false},0.28);tl.to('#flash',{opacity:0,duration:.35},0.32);
+say('#c1a',0.12);
+say('#c1b',1.45);
+draw('#path1',1.9,.6);sfx('brush',1.9,.7);
+look(0.3,...L(1,540,900),1.0,1.2,'power2.inOut');
+badgeIn(2.1);
+
+/* S2 3.1–5.2 rocks */
+pairOut('#c1a','#c1b',3.08);
+travel(3.12,2,{dur:.4,z:1.0});
+blob(2,3.16);
+say('#c2a',3.24);
+$$('.s2').forEach((el,i)=>{tl.fromTo(el,{opacity:0,y:-400},{opacity:1,y:0,duration:.25,ease:'bounce.out',immediateRender:false},3.4+i*.12);sfx('tick',3.55+i*.12,.6);});
+say('#c2b',4.3,{dur:.3});
+tl.set('#lap2',{opacity:1},4.4);count('#lap2',4.4,.5,v=>'LAP '+Math.max(1,Math.round(5*v)));sfx('ding',4.9,.6);
+look(3.2,...L(2,540,920),.97,.5,'power2.inOut');
+
+/* S3 5.25–10.05 thinking path */
+pairOut('#c2a','#c2b',5.22);
+travel(5.26,3,{dur:.4,z:1.0});
+blob(3,5.3);
+say('#c3a',5.38);
+fly('#ho3',5.5,{from:{x:0,y:-300,rotate:-8,scale:.5},amp:6,snd:'whoosh'});
+say('#c3b',7.05);
+draw('#loop3',7.1,.8);sfx('swish',7.1,.7);
+pops('.tr3',7.6,.15,'pop',.4);
+tl.fromTo('#mi3',{opacity:0,x:40},{opacity:1,x:0,duration:.3,immediateRender:false},7.9);sfx('tick2',7.9,.6);
+pairOut('#c3a','#c3b',8.2);
+say('#c3c',8.23);
+say('#c3d',9.0,{dur:.3});
+look(5.35,...L(3,540,920),.95,.5,'power2.inOut');
+
+/* S4 10.05–14.2 noon, 5 laps, alone */
+pairOut('#c3c','#c3d',10.02);
+travel(10.06,4,{dur:.4,z:1.0});
+blob(4,10.1);
+say('#c4a',10.2);
+fly('#sun4',10.3,{from:{x:0,y:-300,rotate:-30,scale:.4},amp:8,snd:'ding'});
+tl.to('#sun4',{rotation:'+=20',duration:3,ease:'none'},10.9);
+say('#c4b',11.47);
+$$('.t4').forEach((el,i)=>{tl.fromTo(el,{opacity:0,scaleY:0},{opacity:1,scaleY:1,duration:.15,ease:'back.out(2)',immediateRender:false},11.6+i*.2);sfx('tick',11.6+i*.2,.6);});
+pairOut('#c4a','#c4b',12.85);
+say('#c4c',12.89);
+tl.fromTo('#g4',{opacity:0,x:120},{opacity:1,x:0,duration:.5,ease:'power2.out',immediateRender:false},12.95);sfx('swoosh',12.95,.5);
+look(10.15,...L(4,540,920),.95,.5,'power2.inOut');
+
+/* S5 14.2–20.6 kick a stone each lap */
+unsay('#c4c',14.18);
+travel(14.22,5,{dur:.4,z:1.0});
+blob(5,14.26);
+say('#c5a',14.36);
+pops('.s5',14.5,.1,'tick',.5);
+tl.fromTo('#g5',{opacity:0,x:-120},{opacity:1,x:0,duration:.4,ease:'power2.out',immediateRender:false},14.8);
+say('#c5b',15.15);
+[4,3,2].forEach((k,i)=>{const el=$$('.s5')[k],at=15.7+i*.55;
+  tl.to('#g5',{rotate:-12,duration:.1,yoyo:true,repeat:1},at-.1);
+  tl.to(el,{x:-420,y:-260,rotate:-200,opacity:0,duration:.45,ease:'power2.out'},at);sfx('click',at,.8);sfx('whoosh',at+.05,.35);});
+pairOut('#c5a','#c5b',17.35);
+say('#c5c',17.39);
+pops('.k5',17.5,.18,'boing',.5);
+$$('.s5b').forEach((el,i)=>{const at=18.1+i*.4;tl.fromTo(el,{opacity:0,x:200,y:-120},{opacity:1,x:0,y:0,duration:.35,ease:'power2.out',immediateRender:false},at);sfx('tick',at+.35,.6);});
+tl.to('.k5',{y:-30,duration:.18,yoyo:true,repeat:3,stagger:.1},18.9);
+say('#c5d',19.45);
+stampIn('#tr5',19.55,-8);
+look(14.3,...L(5,540,920),.95,.5,'power2.inOut');
+
+/* S6 20.6–25.6 forty years */
+pairOut('#c5c','#c5d',20.58);
+tl.to('#tr5',{opacity:0,duration:.2},20.55);
+travel(20.62,6,{dur:.4,z:1.0});
+blob(6,20.66);
+say('#c6a',20.78);
+fly('#ho6',20.85,{from:{x:-300,y:0,rotate:0,scale:.6},float:false,snd:'whoosh'});
+tl.set('#n6',{opacity:1},20.9);count('#n6',20.9,1.4,v=>Math.round(40*v)+' YEARS');sfx('riser',20.9,.5);sfx('impact',22.3,.7);
+say('#c6b',22.79);
+fly('#bk6',22.85,{from:{x:300,y:200,rotate:20,scale:.4},amp:8,snd:'page'});
+tl.to('#bk6',{scale:1.08,duration:.18,yoyo:true,repeat:1},23.7);sfx('ding',23.7,.7);
+look(20.7,...L(6,540,920),.95,.5,'power2.inOut');
+
+/* S7 25.6–32.2 Stanford +60% */
+pairOut('#c6a','#c6b',25.58);
+travel(25.62,7,{dur:.4,z:1.0});
+blob(7,25.66);
+say('#c7a',25.81);
+say('#c7b',27.17);
+popIn('#st7',27.3,'impact',.7);
+tl.fromTo('#ba7',{opacity:0,scaleY:0},{opacity:1,scaleY:1,duration:.4,ease:'power2.out',immediateRender:false},27.9);sfx('pop',27.9,.5);
+tl.fromTo('#la7',{opacity:0},{opacity:1,duration:.3,immediateRender:false},27.95);
+pairOut('#c7a','#c7b',28.6);
+say('#c7c',28.65);
+tl.to('#st7',{opacity:0,y:-40,duration:.3},28.9);tl.fromTo('#bb7',{opacity:0,scaleY:0},{opacity:1,scaleY:1,duration:1.2,ease:'power2.out',immediateRender:false},29.0);sfx('riser',29.0,.6);
+tl.fromTo('#lb7',{opacity:0},{opacity:1,duration:.3,immediateRender:false},29.05);
+say('#c7d',29.8);
+tl.set('#n7',{opacity:1},29.9);count('#n7',29.9,1.0,v=>'+'+Math.round(60*v)+'%');
+sfx('impact',30.95,.9);shake(30.97,14,.3);tl.to('#n7',{scale:1.2,duration:.15,yoyo:true,repeat:1},30.95);
+look(25.7,...L(7,540,920),.95,.5,'power2.inOut');
+
+/* S8 32.2–39.0 steal the trick */
+pairOut('#c7c','#c7d',32.18);
+travel(32.22,8,{dur:.4,z:1.0});
+blob(8,32.26);
+say('#c8a',32.37);
+say('#c8b',33.78);
+draw('#loop8',33.85,.6);sfx('swish',33.85,.7);
+tl.set('#rot8',{opacity:1},34.3);tl.to('#rot8',{rotation:720,duration:4.6,ease:'none'},34.3);
+pairOut('#c8a','#c8b',34.72);
+say('#c8c',34.77);
+popIn('#ck8',34.9,'tick2',.7);
+tl.fromTo('#hand8',{rotation:0,svgOrigin:'120 120'},{rotation:360,svgOrigin:'120 120',duration:1.2,ease:'power2.inOut',immediateRender:false},35.2);sfx('tick',35.3,.5);sfx('tick',35.7,.5);sfx('tick',36.1,.5);
+say('#c8d',36.86);
+$$('.nx8').forEach((el,i)=>{const at=37.0+i*.65;tl.fromTo(el,{opacity:0,scale:.3},{opacity:1,scale:1,duration:.25,ease:'back.out(3)',immediateRender:false},at);sfx('slash',at+.1,.7);shake(at+.12,8,.2);});
+look(32.3,...L(8,540,920),.95,.5,'power2.inOut');
+
+/* S9 39.0–41.9 one problem */
+pairOut('#c8c','#c8d',38.98);
+travel(39.02,9,{dur:.4,z:1.0});
+blob(9,39.06);
+say('#c9a',39.18);
+draw('#loop9',39.3,.5);sfx('swish',39.3,.6);
+popIn('#q9',39.5,'blip',.6);
+tl.to('#q9',{rotate:10,duration:.15,yoyo:true,repeat:3},39.9);
+say('#c9b',40.26);
+tl.to('#q9',{opacity:0,scale:.3,duration:.2},40.9);
+popIn('#bulb9',41.0,'ding',.9);
+tl.fromTo('#flash',{opacity:0},{opacity:.3,duration:.05,immediateRender:false},41.0);tl.to('#flash',{opacity:0,duration:.3},41.06);
+look(39.1,...L(9,540,920),.95,.5,'power2.inOut');
+
+/* S10 41.95–45.7 CTA */
+pairOut('#c9a','#c9b',41.95);
+tl.to('#badge',{opacity:0,y:-60,duration:.3},41.95);
+look(41.95,...L(8,700,500),.3,.9,'power3.inOut');sfx('whooshbig',41.95,1);
+tl.to('#hudShade',{opacity:1,duration:.5},42.0);
+say('#h1',42.08);
+blob(10,42.3);
+fly('#logo10',42.5,{from:{x:0,y:-300,rotate:-10,scale:.3},amp:12,snd:'gong'});
+look(42.6,...L(10,540,820),.8,1.1,'power3.inOut');
+say('#h2',43.36,{st:.07});shake(44.2,10,.3);sfx('impact',44.25,.8);
+breath(44.4,45.65,.74);
+tl.to({},{duration:.01},DUR-.01);
+/* controls */
+const q=new URLSearchParams(location.search);
+function start(){tl.play(0);}
+tl.eventCallback('onComplete',()=>start());
+window.OPENER={W,H,DURATION:DUR,tl,SFX,ready:false,seek(t){tl.pause(t,false);applyCam();},play:start};
+addEventListener('keydown',e=>{if(/^[rR]$/.test(e.key))start();if(e.code==='Space'){e.preventDefault();tl.paused()?tl.play():tl.pause();}});
+if(q.has('debug')){const dbg=$('#dbg');dbg.style.display='flex';const sc=$('#dScrub'),ck=$('#dClock');let drag=false;
+  gsap.ticker.add(()=>{if(!drag)sc.value=String(tl.time()/DUR*1000);ck.textContent=tl.time().toFixed(2)+'s';$('#dPlay').textContent=tl.paused()?'Play':'Pause';});
+  sc.addEventListener('pointerdown',()=>{drag=true;tl.pause();});addEventListener('pointerup',()=>drag=false);
+  sc.addEventListener('input',()=>{tl.pause();tl.time(sc.value/1000*DUR);});$('#dPlay').onclick=()=>tl.paused()?tl.play():tl.pause();}
+document.fonts.ready.then(()=>{tl.pause(0,false);applyCam();window.OPENER.ready=true;if(q.has('clean'))return;start();});
+</script>
+</body></html>

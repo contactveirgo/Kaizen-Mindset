@@ -1,0 +1,136 @@
+@font-face{font-family:"KJ";font-weight:900;src:url(data:font/woff2;base64,__JP__) format("woff2")}
+.kh{position:absolute;font-family:"KJ",serif;font-weight:900;opacity:0;white-space:nowrap;line-height:1;text-align:center}
+#badge{position:absolute;left:50%;top:120px;transform:translateX(-50%);padding:14px 34px 10px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:46px;letter-spacing:.05em;white-space:nowrap;opacity:0;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+#badge b{font-weight:400;color:var(--red)}
+.plat{border-top-color:var(--gold);box-shadow:0 -24px 60px rgba(255,194,61,.28)}
+.stamp{position:absolute;opacity:0;padding:10px 34px 4px;border:12px solid var(--red);border-radius:20px;color:var(--red);font-size:110px;letter-spacing:.06em;white-space:nowrap;background:rgba(14,16,22,.55)}
+.pp{position:absolute;opacity:0}
+.lbl{position:absolute;opacity:0;font-size:56px;color:var(--paper);white-space:nowrap}
+.big{position:absolute;opacity:0;text-align:center;white-space:nowrap;line-height:1}
+.fl{position:absolute;opacity:0;width:300px;height:200px;border-radius:16px;box-shadow:0 10px 0 rgba(0,0,0,.35);overflow:hidden}
+.cr{position:absolute;opacity:0;width:40px;height:76px}
+.ic{position:absolute;opacity:0;width:200px;height:200px}
+.bar{position:absolute;opacity:0;width:200px;transform-origin:50% 100%;border-radius:16px 16px 0 0}
+.chip{position:absolute;opacity:0;padding:14px 26px 8px;border-radius:999px;background:#F6F1E7;color:#14161E;font-size:46px;white-space:nowrap}
+.dy{position:absolute;opacity:0;width:90px;height:110px;border-radius:14px;background:#F6F1E7;color:#14161E;font-size:50px;text-align:center;line-height:120px}
+.pt{position:absolute;opacity:0;width:22px;height:22px;border-radius:50%;background:#E8FFF4;box-shadow:0 0 16px #BFFFE0}
+.petal{position:absolute;opacity:0;width:34px;height:26px;border-radius:50% 0 50% 0;background:#FFB7C5}
+.ft{position:absolute;opacity:0;width:36px;height:56px;border-radius:50% 50% 45% 45%;background:rgba(246,241,231,.45)}
+</style>
+</head>
+<body>
+<svg id="filters" style="position:fixed;width:0;height:0"><defs></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="tree" viewBox="0 0 480 600"><rect x="210" y="400" width="60" height="190" rx="12" fill="#6B4A2A"/><circle cx="240" cy="190" r="150" fill="#2E8B57"/><circle cx="130" cy="300" r="110" fill="#3FAF6A"/><circle cx="350" cy="300" r="110" fill="#3FAF6A"/><circle cx="240" cy="340" r="120" fill="#2E8B57"/><circle cx="200" cy="140" r="50" fill="#5CCB85" opacity=".6"/></symbol>
+  <symbol id="kid" viewBox="0 0 90 140"><circle cx="45" cy="26" r="22" fill="currentColor"/><path d="M45 50 V95 M45 62 L18 86 M45 62 L72 80 M45 95 L26 135 M45 95 L66 135" stroke="currentColor" stroke-width="13" stroke-linecap="round"/></symbol>
+  <symbol id="xx" viewBox="0 0 200 200"><path d="M20 20 L180 180 M180 20 L20 180" stroke="#FF3B30" stroke-width="30" stroke-linecap="round"/></symbol>
+  <symbol id="radio" viewBox="0 0 400 320"><path d="M40 300 V140 C40 40 360 40 360 140 V300Z" fill="#8A3A2E"/><path d="M70 290 V150 C70 80 330 80 330 150 V290Z" fill="#C98B4B"/><g stroke="#8A3A2E" stroke-width="10"><path d="M110 120 V280 M150 105 V280 M190 100 V280 M230 100 V280 M270 105 V280"/></g><circle cx="120" cy="290" r="16" fill="#FFC23D"/><circle cx="280" cy="290" r="16" fill="#FFC23D"/></symbol>
+  <symbol id="mini" viewBox="0 0 40 76"><circle cx="20" cy="12" r="11" fill="currentColor"/><path d="M20 24 V50 M20 30 L6 42 M20 30 L34 42 M20 50 L10 74 M20 50 L30 74" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<div id="stage">
+  <div id="world">
+    <div id="bgfx"><div class="grid"></div></div>
+
+    <!-- S1 hook: 3 stages -->
+    <div class="blob" data-s="1" data-x="140" data-y="170" style="width:800px;height:800px;background:radial-gradient(circle,#F6F1E7 0,#E3D6BC 72%)"></div>
+    <div class="obj" id="st1" data-s="1" data-x="240" data-y="330" style="width:600px;height:460px"><svg viewBox="0 0 600 460"><rect x="0" y="320" width="200" height="140" fill="#14161E"/><rect x="200" y="180" width="200" height="280" fill="#14161E"/><rect x="400" y="40" width="200" height="420" fill="#14161E"/><g font-family="Anton" font-size="90" fill="#FFC23D" text-anchor="middle"><text x="100" y="430">1</text><text x="300" y="430">2</text><text x="500" y="430">3</text></g></svg></div>
+    <div class="pp" id="k1" data-s="1" data-x="290" data-y="200" style="width:90px;height:140px;color:#B71E16"><svg viewBox="0 0 90 140"><use href="#kid"/></svg></div>
+
+    <!-- S2 守破離 -->
+    <div class="blob" data-s="2" data-x="140" data-y="170" style="width:800px;height:800px;background:#F1E8D6"></div>
+    <div class="kh" id="kj2" data-s="2" data-x="140" data-y="380" style="width:800px;font-size:200px;color:#14161E">守破離</div>
+    <div class="big" id="pr2" data-s="2" data-x="140" data-y="640" style="width:800px;font-size:70px;color:#8A6A3A;letter-spacing:.08em">SHU · HA · RI</div>
+
+    <!-- S3 Shu: follow exactly -->
+    <div class="blob" data-s="3" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div class="kh" id="kj3" data-s="3" data-x="140" data-y="250" style="width:800px;font-size:180px;color:#FFC23D">守</div>
+    <div id="fp3" data-s="3" data-x="180" data-y="560" style="position:absolute;width:720px;height:200px"></div>
+    <div class="pp" id="k3" data-s="3" data-x="160" data-y="500" style="width:90px;height:140px;color:#F6F1E7"><svg viewBox="0 0 90 140"><use href="#kid"/></svg></div>
+
+    <!-- S4 Ha: bend -->
+    <div class="blob" data-s="4" data-x="90" data-y="150" style="width:900px;height:900px;background:#2A2235"></div>
+    <div class="kh" id="kj4" data-s="4" data-x="140" data-y="250" style="width:800px;font-size:180px;color:#FF8FAB">破</div>
+    <div class="obj" id="pa4" data-s="4" data-x="180" data-y="520" style="width:720px;height:300px"><svg viewBox="0 0 720 300"><path d="M20 150 H700" stroke="#8A93A8" stroke-width="16" stroke-dasharray="30 24" stroke-linecap="round"/><path id="bp4" d="M20 150 H300 C400 150 420 60 520 60 H700" stroke="#FF8FAB" stroke-width="20" fill="none" stroke-linecap="round"/></svg></div>
+
+    <!-- S5 Ri: own path -->
+    <div class="blob" data-s="5" data-x="90" data-y="150" style="width:900px;height:900px;background:#1F3A2E"></div>
+    <div class="kh" id="kj5" data-s="5" data-x="140" data-y="250" style="width:800px;font-size:180px;color:#2EC4B6">離</div>
+    <div class="obj" id="pa5" data-s="5" data-x="180" data-y="480" style="width:720px;height:360px"><svg viewBox="0 0 720 360"><path d="M30 300 C120 300 140 120 260 160 C380 200 360 330 480 260 C580 200 560 60 690 40" stroke="#2EC4B6" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M660 20 L700 40 L670 75" stroke="#2EC4B6" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+    <!-- S6 the trap -->
+    <div class="blob" data-s="6" data-x="90" data-y="150" style="width:900px;height:900px;background:#3A2A1F"></div>
+    <div class="obj" id="sn6" data-s="6" data-x="200" data-y="560" style="width:260px;height:180px"><svg viewBox="0 0 260 180"><path d="M20 160 H230 C250 160 250 140 230 140 H60Z" fill="#C9A227"/><circle cx="130" cy="95" r="65" fill="#B9763A"/><path d="M130 95 m-35 0 a35 35 0 1 0 70 0 a25 25 0 1 0 -50 0 a15 15 0 1 0 30 0" stroke="#8A5524" stroke-width="10" fill="none"/><path d="M220 140 L235 90 M235 140 L250 95" stroke="#C9A227" stroke-width="8" stroke-linecap="round"/></svg></div>
+    <div class="obj" id="ex6" data-s="6" data-x="560" data-y="380" style="width:300px;height:420px"><svg viewBox="0 0 300 420"><rect x="40" y="20" width="220" height="400" rx="10" fill="#8A5524"/><rect x="60" y="40" width="180" height="380" fill="#14161E"/><rect x="70" y="-10" width="160" height="60" rx="8" fill="#2EB872"/><text x="150" y="35" text-anchor="middle" font-family="Anton" font-size="44" fill="#fff">EXIT</text></svg></div>
+    <div class="pp" id="k6" data-s="6" data-x="480" data-y="580" style="width:90px;height:140px;color:#F6F1E7"><svg viewBox="0 0 90 140"><use href="#kid"/></svg></div>
+
+    <!-- S7 can't break what you never learned -->
+    <div class="blob" data-s="7" data-x="90" data-y="150" style="width:900px;height:900px;background:#141B33"></div>
+    <div class="obj" id="bk7" data-s="7" data-x="300" data-y="300" style="width:480px;height:420px"><svg viewBox="0 0 480 420"><path d="M240 60 C180 20 80 20 20 40 V380 C80 360 180 360 240 400Z" fill="#F6F1E7"/><path d="M240 60 C300 20 400 20 460 40 V380 C400 360 300 360 240 400Z" fill="#E9E4DA"/><g stroke="#8A93A8" stroke-width="10" stroke-linecap="round"><path d="M60 110 H200 M60 160 H200 M60 210 H180 M280 110 H420 M280 160 H400 M280 210 H420"/></g><text x="240" y="330" text-anchor="middle" font-family="Anton" font-size="70" fill="#B71E16">RULES</text></svg></div>
+
+    <!-- S8 one teacher, one program -->
+    <div class="blob" data-s="8" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div class="pp" id="t8" data-s="8" data-x="250" data-y="340" style="width:180px;height:280px;color:#FFC23D"><svg viewBox="0 0 90 140"><use href="#kid"/></svg></div>
+    <div class="pp" id="s8" data-s="8" data-x="460" data-y="440" style="width:120px;height:180px;color:#F6F1E7"><svg viewBox="0 0 90 140"><use href="#kid"/></svg></div>
+    <div class="obj" id="pg8" data-s="8" data-x="640" data-y="360" style="width:220px;height:280px"><svg viewBox="0 0 220 280"><rect width="220" height="280" rx="14" fill="#F6F1E7"/><g fill="none" stroke="#14161E" stroke-width="8"><rect x="24" y="40" width="34" height="34" rx="6"/><rect x="24" y="120" width="34" height="34" rx="6"/><rect x="24" y="200" width="34" height="34" rx="6"/></g><path d="M80 57 H190 M80 137 H180 M80 217 H190" stroke="#8A93A8" stroke-width="10" stroke-linecap="round"/></svg></div>
+    <div class="big" id="ex8" data-s="8" data-x="140" data-y="720" style="width:800px;font-size:80px;color:var(--gold)">EXACTLY</div>
+
+    <!-- S9 bending later -->
+    <div class="blob" data-s="9" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#FFC23D 0,#E39B00 75%)"></div>
+    <div class="obj" id="cl9" data-s="9" data-x="390" data-y="330" style="width:300px;height:300px"><svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="140" fill="#F6F1E7" stroke="#14161E" stroke-width="14"/><path id="hn9" d="M150 150 V60" stroke="#14161E" stroke-width="14" stroke-linecap="round"/><path d="M150 150 H210" stroke="#14161E" stroke-width="14" stroke-linecap="round"/></svg></div>
+
+    <!-- S10 CTA -->
+    <div class="blob" id="sun" data-s="10" data-x="40" data-y="80" style="width:1000px;height:1000px;background:radial-gradient(circle,#FFD56B 0,#FFC23D 55%,#E39B00 100%);box-shadow:0 0 220px 60px rgba(255,194,61,.45)"></div>
+    <div class="obj" id="logo10" data-s="10" data-x="240" data-y="230" style="width:600px;height:600px"><svg viewBox="0 0 600 600"><path d="M60 540 H200 V420 H330 V300 H460 V180 H560 V560 H60Z" fill="#0E1016"/><path d="M120 400 L470 70" stroke="#FF3B30" stroke-width="44" stroke-linecap="round"/><path d="M360 60 H490 V190" stroke="#FF3B30" stroke-width="44" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+
+  <div id="hud">
+    <div id="hudShade"></div>
+    <div id="badge">OLD METHODS THAT STILL WORK <b>#9</b></div>
+    <div class="cap sm" id="c1a" style="left:50px;top:1180px;font-size:90px;white-space:nowrap">EVERY SKILL HAS <span class="hl g"><i></i>3 STAGES</span></div>
+    <div class="cap sm" id="c1b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">MOST QUIT IN <span class="hl"><i></i>STAGE 1</span></div>
+    <div class="cap sm" id="c2a" style="left:50px;top:1180px;font-size:110px;white-space:nowrap"><span class="hl g"><i></i>SHU-HA-RI</span></div>
+    <div class="cap sm" id="c2b" style="left:50px;top:1320px;font-size:80px;white-space:nowrap">TEA CEREMONY &amp; MARTIAL ARTS</div>
+    <div class="cap sm" id="c3a" style="left:50px;top:1180px;font-size:100px;white-space:nowrap"><span class="hl g"><i></i>SHU</span>: PROTECT</div>
+    <div class="cap sm" id="c3b" style="left:50px;top:1320px;font-size:86px;white-space:nowrap">FOLLOW THE RULES <span class="hl t"><i></i>EXACTLY</span></div>
+    <div class="cap sm" id="c3c" style="left:50px;top:1320px;font-size:82px;white-space:nowrap">NO SHORTCUTS. NO IMPROVISING.</div>
+    <div class="cap sm" id="c4a" style="left:50px;top:1180px;font-size:100px;white-space:nowrap"><span class="hl g"><i></i>HA</span>: BREAK</div>
+    <div class="cap sm" id="c4b" style="left:50px;top:1320px;font-size:80px;white-space:nowrap">BASICS AUTOMATIC? <span class="hl t"><i></i>BEND THEM</span></div>
+    <div class="cap sm" id="c5a" style="left:50px;top:1180px;font-size:100px;white-space:nowrap"><span class="hl g"><i></i>RI</span>: LEAVE</div>
+    <div class="cap sm" id="c5b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">MAKE <span class="hl t"><i></i>YOUR OWN RULES</span></div>
+    <div class="cap sm" id="c6a" style="left:50px;top:1180px;font-size:100px;white-space:nowrap">THE <span class="hl"><i></i>TRAP</span></div>
+    <div class="cap sm" id="c6b" style="left:50px;top:1320px;font-size:84px;white-space:nowrap">STAGE 1 FEELS <span class="hl"><i></i>SLOW &amp; BORING</span></div>
+    <div class="cap sm" id="c6c" style="left:50px;top:1320px;font-size:88px;white-space:nowrap">SO WE <span class="hl"><i></i>SKIP AHEAD</span>, OR QUIT</div>
+    <div class="cap sm" id="c7a" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">YOU CAN'T BREAK RULES</div>
+    <div class="cap sm" id="c7b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap"><span class="hl g"><i></i>YOU NEVER LEARNED</span></div>
+    <div class="cap sm" id="c8a" style="left:50px;top:1180px;font-size:100px;white-space:nowrap">YOUR NEW GOAL:</div>
+    <div class="cap sm" id="c8b" style="left:50px;top:1320px;font-size:84px;white-space:nowrap"><span class="hl g"><i></i>ONE TEACHER</span>, ONE PROGRAM</div>
+    <div class="cap sm" id="c8c" style="left:50px;top:1320px;font-size:88px;white-space:nowrap">FOLLOW IT EXACTLY. <span class="hl t"><i></i>FOR NOW.</span></div>
+    <div class="cap sm" id="c9a" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">BENDING <span class="hl t"><i></i>COMES LATER</span></div>
+    <div class="cap sm" id="h1" style="left:50px;top:1240px;font-size:100px;white-space:nowrap">FOLLOW <span class="hl g"><i></i>UPWARD HABITS</span></div>
+    <div class="cap sm" id="h2" style="left:50px;top:1390px;font-size:64px;white-space:nowrap">FOR MORE OLD METHODS THAT STILL WORK</div>
+  </div>
+  <div class="vig"></div>
+  <div id="flash"></div>
+</div>
+<div id="dbg"><button id="dPlay">Play</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+
+<script>__GSAP__</script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1080,H=1920,DUR=44.32;
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+const SFX=[];const sfx=(k,t,g=1)=>SFX.push([k,+t.toFixed(3),g]);
+const NS_=10;
+const S={};for(let n=1;n<=NS_;n++)S[n]=[(n-1)*1180,-(n-1)*760];
+const home_=n=>[S[n][0]+540,S[n][1]+960];
+const L=(n,x,y)=>[S[n][0]+x,S[n][1]+y];
+const LBL=['3 STAGES','SHU-HA-RI','SHU','HA','RI','THE TRAP','THE RULE','YOUR GOAL','LATER','UPWARD HABITS'];
+(function(){const bg=$('#bgfx');
+  for(let n=1;n<=NS_;n++){const p=document.createElement('div');p.className='plat'+(n===NS_?' last':'');p.style.left=(S[n][0]-50)+'px';p.style.top=(S[n][1]+1560)+'px';
+    p.innerHTML=`<b>${LBL[n-1]}</b>`;bg.appendChild(p);}
+  for(let i=0;i<100;i++){const d=document.createElement('div');d.className='mote';const s=8+((i*7)%14);
+    d.style.cssText=`left:${-600+((i*733)%15000)}px;top:${-9600+((i*457)%12100)}px;width:${s}px;height:${s}px;background:${['#FFC23D','#FF3B30','#2EC4B6','#F6F1E7'][i%4]};transform:rotate(${i*31}deg)`;bg.prepend(d);}
+})();
+$$('[data-s]').forEach(el=>{const [ox,oy]=S[el.dataset.s];el.style.left=(ox+ +el.dataset.x)+'px';el.style.top=(oy+ +el.dataset.y)+'px';});

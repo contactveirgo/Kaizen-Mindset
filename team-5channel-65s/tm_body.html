@@ -1,0 +1,298 @@
+.grid{left:-3000px;top:-14000px;width:26000px;height:20000px}
+#badge{position:absolute;left:50%;top:120px;transform:translateX(-50%);padding:14px 34px 10px;border-radius:999px;background:var(--paper);color:var(--ink);font-size:46px;letter-spacing:.05em;white-space:nowrap;opacity:0;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+#badge b{font-weight:400;color:#1877F2}
+.plat{border-top-color:var(--gold);box-shadow:0 -24px 60px rgba(255,194,61,.3)}
+.stamp{position:absolute;opacity:0;padding:10px 34px 4px;border:12px solid var(--red);border-radius:20px;color:var(--red);font-size:110px;letter-spacing:.06em;white-space:nowrap;background:rgba(14,16,22,.55)}
+.big{position:absolute;opacity:0;text-align:center;white-space:nowrap;line-height:1}
+.nm{position:absolute;opacity:0;text-align:center;white-space:nowrap;font-size:64px;letter-spacing:.04em}
+.chip{position:absolute;opacity:0;height:96px;border-radius:48px;padding:0 34px;font-size:50px;line-height:104px;color:#fff;white-space:nowrap;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+.tile{position:absolute;opacity:0;width:150px;height:200px;border-radius:24px;color:#fff;font-size:34px;line-height:1.05;text-align:center;padding-top:118px;box-sizing:border-box;box-shadow:0 12px 0 rgba(0,0,0,.3)}
+.tile i{position:absolute;left:0;right:0;top:22px;font-style:normal;font-size:80px;opacity:.9}
+.pp{position:absolute;opacity:0}
+.post{position:absolute;opacity:0;width:96px;height:60px;border-radius:12px}
+.coin{position:absolute;opacity:0;width:90px;height:90px}
+</style>
+</head>
+<body>
+<svg id="filters" style="position:fixed;width:0;height:0"><defs></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="per" viewBox="0 0 120 230"><path d="M22 96 C22 76 40 70 60 70 C80 70 98 76 98 96 V150 H22Z" fill="currentColor"/><path d="M22 92 L4 150 M98 92 L116 150" stroke="currentColor" stroke-width="20" stroke-linecap="round"/><circle cx="6" cy="156" r="9" fill="#5A3A24"/><circle cx="114" cy="156" r="9" fill="#5A3A24"/><path d="M40 150 V222 M80 150 V222" stroke="#252A36" stroke-width="22" stroke-linecap="round"/><rect x="51" y="54" width="18" height="18" fill="#4A2F1D"/><circle cx="60" cy="34" r="30" fill="#5A3A24"/><path d="M30 30 C30 8 48 2 60 2 C74 2 90 8 90 30 C82 20 70 16 60 16 C48 16 38 20 30 30Z" fill="#15100C"/><circle cx="50" cy="36" r="3.5" fill="#15100C"/><circle cx="70" cy="36" r="3.5" fill="#15100C"/><path d="M50 47 Q60 54 70 47" stroke="#15100C" stroke-width="3.5" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="tt" viewBox="0 0 120 130"><g transform="translate(-5 -4)"><path id="ttn" d="M58 10 H78 C80 26 92 36 108 37 V57 C96 57 86 53 78 47 V88 A30 30 0 1 1 48 58 V79 A10 10 0 1 0 58 88Z" fill="#25F4EE"/></g><g transform="translate(5 4)"><path d="M58 10 H78 C80 26 92 36 108 37 V57 C96 57 86 53 78 47 V88 A30 30 0 1 1 48 58 V79 A10 10 0 1 0 58 88Z" fill="#FE2C55"/></g><path d="M58 10 H78 C80 26 92 36 108 37 V57 C96 57 86 53 78 47 V88 A30 30 0 1 1 48 58 V79 A10 10 0 1 0 58 88Z" fill="#F6F1E7"/></symbol>
+  <symbol id="ig" viewBox="0 0 160 160"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".4" stop-color="#FA7E1E"/><stop offset=".65" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="160" height="160" rx="42" fill="url(#igg)"/><rect x="34" y="34" width="92" height="92" rx="28" fill="none" stroke="#fff" stroke-width="11"/><circle cx="80" cy="80" r="22" fill="none" stroke="#fff" stroke-width="11"/><circle cx="111" cy="49" r="7" fill="#fff"/></symbol>
+  <symbol id="fb" viewBox="0 0 160 160"><circle cx="80" cy="80" r="80" fill="#1877F2"/><path d="M90 160 V98 H112 L116 72 H90 V56 C90 48 94 42 104 42 H117 V20 C112 19 104 18 96 18 C76 18 63 30 63 52 V72 H42 V98 H63 V160Z" fill="#fff"/></symbol>
+  <symbol id="th" viewBox="0 0 160 160"><rect width="160" height="160" rx="42" fill="#0B0B0B" stroke="#F6F1E7" stroke-width="6"/><text x="80" y="118" text-anchor="middle" font-family="Anton" font-size="110" fill="#fff">@</text></symbol>
+  <symbol id="yt" viewBox="0 0 220 154"><rect width="220" height="154" rx="40" fill="#FF0033"/><path d="M88 46 L152 77 L88 108Z" fill="#fff"/></symbol>
+  <symbol id="cn" viewBox="0 0 90 90"><circle cx="45" cy="45" r="42" fill="#E39B00"/><circle cx="45" cy="45" r="34" fill="#FFC23D"/><text x="45" y="64" text-anchor="middle" font-family="Anton" font-size="52" fill="#9A6400">$</text></symbol>
+  <symbol id="xx" viewBox="0 0 200 200"><path d="M20 20 L180 180 M180 20 L20 180" stroke="#FF3B30" stroke-width="30" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<div id="stage">
+  <div id="world">
+    <div id="bgfx"><div class="grid"></div></div>
+
+    <!-- S1 hook: 3 people, 5 channels, 150 -->
+    <div class="blob" data-s="1" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#2A3354 0,#161B2B 75%)"></div>
+    <div class="pp" id="p1a" data-s="1" data-x="210" data-y="250" style="width:170px;height:326px;color:#F6F1E7"><svg viewBox="0 0 120 230"><use href="#per"/></svg></div>
+    <div class="pp" id="p1b" data-s="1" data-x="455" data-y="230" style="width:170px;height:326px;color:#1877F2"><svg viewBox="0 0 120 230"><use href="#per"/></svg></div>
+    <div class="pp" id="p1c" data-s="1" data-x="700" data-y="250" style="width:170px;height:326px;color:#EF3B2D"><svg viewBox="0 0 120 230"><use href="#per"/></svg></div>
+    <div class="tile" id="t1a" data-s="1" data-x="105" data-y="610" style="background:#7C5CFF;width:160px;height:170px;padding-top:0;line-height:170px;font-size:90px">$</div>
+    <div class="tile" id="t1b" data-s="1" data-x="275" data-y="610" style="background:#E3A008;width:160px;height:170px;padding-top:0;line-height:170px;font-size:90px">&#8593;</div>
+    <div class="tile" id="t1c" data-s="1" data-x="445" data-y="610" style="background:#E8487F;width:160px;height:170px;padding-top:0;line-height:170px;font-size:90px">&#9829;</div>
+    <div class="tile" id="t1d" data-s="1" data-x="615" data-y="610" style="background:#2F6BFF;width:160px;height:170px;padding-top:0;line-height:170px;font-size:90px">&#9654;</div>
+    <div class="tile" id="t1e" data-s="1" data-x="785" data-y="610" style="background:#EF3B2D;width:160px;height:170px;padding-top:0;line-height:170px;font-size:46px">LONG</div>
+    <div class="big" id="n1" data-s="1" data-x="140" data-y="820" style="width:800px;font-size:230px;color:var(--gold);text-shadow:0 14px 0 rgba(0,0,0,.35)">0</div>
+
+    <!-- S2 the plan stands on three legs -->
+    <div class="blob" data-s="2" data-x="90" data-y="150" style="width:900px;height:900px;background:#232A3D"></div>
+    <div class="pp" id="seat2" data-s="2" data-x="170" data-y="330" style="width:740px;height:140px;border-radius:26px;background:#F1E5C8;color:#14161E;font-size:84px;line-height:150px;text-align:center;box-shadow:0 14px 0 rgba(0,0,0,.35)">THE PLAN</div>
+    <div class="pp" id="lg2a" data-s="2" data-x="230" data-y="470" style="width:90px;height:420px;border-radius:0 0 20px 20px;background:#F6F1E7;color:#14161E;font-size:60px;text-align:center;padding-top:300px;box-sizing:border-box">U</div>
+    <div class="pp" id="lg2b" data-s="2" data-x="495" data-y="470" style="width:90px;height:420px;border-radius:0 0 20px 20px;background:#1877F2;color:#fff;font-size:60px;text-align:center;padding-top:300px;box-sizing:border-box">O</div>
+    <div class="pp" id="lg2c" data-s="2" data-x="760" data-y="470" style="width:90px;height:420px;border-radius:0 0 20px 20px;background:#EF3B2D;color:#fff;font-size:60px;text-align:center;padding-top:300px;box-sizing:border-box">A</div>
+
+    <!-- S3 Umar -->
+    <div class="blob" data-s="3" data-x="90" data-y="150" style="width:900px;height:900px;background:#1D2233"></div>
+    <div class="pp" id="p3" data-s="3" data-x="130" data-y="300" style="width:250px;height:480px;color:#F6F1E7"><svg viewBox="0 0 120 230"><use href="#per"/></svg></div>
+    <div class="nm" id="nm3" data-s="3" data-x="105" data-y="800" style="width:300px;color:#F6F1E7">UMAR</div>
+    <div class="pp" id="ic3" data-s="3" data-x="470" data-y="250" style="width:200px;height:216px"><svg viewBox="0 0 120 130"><use href="#tt"/></svg></div>
+    <div class="big" id="n3" data-s="3" data-x="440" data-y="480" style="width:500px;font-size:170px;color:var(--paper)">0</div>
+    <div class="big" id="wk3" data-s="3" data-x="440" data-y="650" style="width:500px;font-size:56px;color:#9AA4BD">POSTS A WEEK</div>
+    <div class="chip" id="ch3a" data-s="3" data-x="120" data-y="930" style="background:#7C5CFF;font-size:40px;padding:0 22px">GEORGE KNOWS</div>
+    <div class="chip" id="ch3b" data-s="3" data-x="430" data-y="930" style="background:#E3A008;font-size:40px;padding:0 22px">UPWARD HABITS</div>
+    <div class="chip" id="ch3c" data-s="3" data-x="745" data-y="930" style="background:#E8487F;font-size:40px;padding:0 22px">PERIOD HEALTH</div>
+
+    <!-- S4 Oliver -->
+    <div class="blob" data-s="4" data-x="90" data-y="150" style="width:900px;height:900px;background:#13254A"></div>
+    <div class="pp" id="p4" data-s="4" data-x="700" data-y="300" style="width:250px;height:480px;color:#1877F2"><svg viewBox="0 0 120 230"><use href="#per"/></svg></div>
+    <div class="nm" id="nm4" data-s="4" data-x="675" data-y="800" style="width:300px;color:#7FB2FF">OLIVER</div>
+    <div class="pp" id="ig4" data-s="4" data-x="130" data-y="280" style="width:160px;height:160px"><svg viewBox="0 0 160 160"><use href="#ig"/></svg></div>
+    <div class="pp" id="fb4" data-s="4" data-x="320" data-y="280" style="width:160px;height:160px"><svg viewBox="0 0 160 160"><use href="#fb"/></svg></div>
+    <div class="pp" id="th4" data-s="4" data-x="510" data-y="280" style="width:160px;height:160px"><svg viewBox="0 0 160 160"><use href="#th"/></svg></div>
+    <div class="big" id="n4" data-s="4" data-x="130" data-y="500" style="width:540px;font-size:170px;color:var(--paper)">+63</div>
+    <div class="big" id="wk4" data-s="4" data-x="130" data-y="670" style="width:540px;font-size:56px;color:#9AB8E8">SAME 3 CHANNELS</div>
+
+    <!-- S5 met this year -->
+    <div class="blob" data-s="5" data-x="90" data-y="150" style="width:900px;height:900px;background:#1F2A3A"></div>
+    <div class="pp" id="p5a" data-s="5" data-x="250" data-y="420" style="width:220px;height:422px;color:#F6F1E7"><svg viewBox="0 0 120 230"><use href="#per"/></svg></div>
+    <div class="pp" id="p5b" data-s="5" data-x="610" data-y="420" style="width:220px;height:422px;color:#1877F2"><svg viewBox="0 0 120 230"><use href="#per"/></svg></div>
+    <div class="stamp" id="st5" data-s="5" data-x="315" data-y="210" style="border-color:var(--gold);color:var(--gold);font-size:120px">2026</div>
+    <div class="pp" id="ph5a" data-s="5" data-x="250" data-y="880" style="width:230px;height:120px;border-radius:20px;background:#0B0B0B;border:6px solid #F6F1E7;box-sizing:border-box"><svg viewBox="0 0 120 130" style="position:absolute;left:78px;top:18px;width:68px;height:74px"><use href="#tt"/></svg></div>
+    <div class="pp" id="ph5b" data-s="5" data-x="600" data-y="880" style="width:230px;height:120px;border-radius:20px;background:#0B0B0B;border:6px solid #1877F2;box-sizing:border-box"><svg viewBox="0 0 160 160" style="position:absolute;left:82px;top:22px;width:66px;height:66px"><use href="#ig"/></svg></div>
+
+    <!-- S6 Abdul -->
+    <div class="blob" data-s="6" data-x="90" data-y="150" style="width:900px;height:900px;background:#3A1A1E"></div>
+    <div class="pp" id="p6" data-s="6" data-x="130" data-y="300" style="width:250px;height:480px;color:#EF3B2D"><svg viewBox="0 0 120 230"><use href="#per"/></svg></div>
+    <div class="nm" id="nm6" data-s="6" data-x="105" data-y="800" style="width:300px;color:#FF8A80">ABDUL</div>
+    <div class="pp" id="u6" data-s="6" data-x="460" data-y="300" style="width:130px;height:250px;color:#F6F1E7"><svg viewBox="0 0 120 230"><use href="#per"/></svg></div>
+    <div class="anno" id="ln6" data-s="6" data-x="320" data-y="300" style="width:200px;height:120px"><svg viewBox="0 0 200 120" width="200" height="120"><path d="M10 100 C60 10 140 10 190 100" stroke="#FFC23D" stroke-width="10" stroke-dasharray="4 22"/></svg></div>
+    <div class="big" id="ob6" data-s="6" data-x="620" data-y="360" style="width:330px;font-size:64px;color:var(--gold);line-height:1.05">OLD<br>FRIENDS</div>
+    <div class="pp" id="yt6" data-s="6" data-x="560" data-y="590" style="width:300px;height:210px"><svg viewBox="0 0 220 154"><use href="#yt"/></svg></div>
+    <div class="chip" id="ch6a" data-s="6" data-x="150" data-y="930" style="background:#2F6BFF">21 SHORTS</div>
+    <div class="chip" id="ch6b" data-s="6" data-x="570" data-y="930" style="background:#EF3B2D">3 LONG</div>
+
+    <!-- S7 engine 1: community -> products -->
+    <div class="blob" data-s="7" data-x="90" data-y="150" style="width:900px;height:900px;background:#262040"></div>
+    <div class="chip" id="e7a" data-s="7" data-x="140" data-y="250" style="background:#7C5CFF">MONEY</div>
+    <div class="chip" id="e7b" data-s="7" data-x="420" data-y="250" style="background:#E3A008">HABITS</div>
+    <div class="chip" id="e7c" data-s="7" data-x="690" data-y="250" style="background:#E8487F">HEALTH</div>
+    <div class="anno" id="ar7" data-s="7" data-x="470" data-y="380" style="width:140px;height:150px"><svg viewBox="0 0 140 150" width="140" height="150"><path d="M70 10 V130 M30 92 L70 132 L110 92" stroke="#F6F1E7" stroke-width="16"/></svg></div>
+    <div class="pp" id="cm7" data-s="7" data-x="200" data-y="550" style="width:680px;height:140px">
+      <svg viewBox="0 0 680 140" width="680" height="140"><g fill="#F6F1E7"><circle cx="60" cy="70" r="26"/><circle cx="160" cy="58" r="30"/><circle cx="270" cy="70" r="26"/><circle cx="380" cy="58" r="30"/><circle cx="490" cy="70" r="26"/><circle cx="600" cy="58" r="30"/></g><g fill="#9AA4BD"><circle cx="110" cy="100" r="22"/><circle cx="215" cy="104" r="22"/><circle cx="325" cy="100" r="22"/><circle cx="435" cy="104" r="22"/><circle cx="545" cy="100" r="22"/></g></svg></div>
+    <div class="big" id="cl7" data-s="7" data-x="140" data-y="705" style="width:800px;font-size:60px;color:#C9C2E8">COMMUNITY</div>
+    <div class="pp" id="bag7" data-s="7" data-x="440" data-y="790" style="width:200px;height:220px"><svg viewBox="0 0 200 220"><path d="M60 70 V50 A40 40 0 0 1 140 50 V70" stroke="#F6F1E7" stroke-width="14" fill="none"/><path d="M20 70 H180 L168 215 H32Z" fill="#2EC4B6"/><text x="100" y="170" text-anchor="middle" font-family="Anton" font-size="80" fill="#0E1016">$</text></svg></div>
+
+    <!-- S8 engine 2: payouts -->
+    <div class="blob" data-s="8" data-x="90" data-y="150" style="width:900px;height:900px;background:#1A2340"></div>
+    <div class="chip" id="e8a" data-s="8" data-x="150" data-y="250" style="background:#2F6BFF">STORY SHORTS</div>
+    <div class="chip" id="e8b" data-s="8" data-x="610" data-y="250" style="background:#EF3B2D">LONG-FORM</div>
+    <div class="pp" id="yt8" data-s="8" data-x="250" data-y="420" style="width:240px;height:168px"><svg viewBox="0 0 220 154"><use href="#yt"/></svg></div>
+    <div class="pp" id="tt8" data-s="8" data-x="620" data-y="410" style="width:170px;height:184px"><svg viewBox="0 0 120 130"><use href="#tt"/></svg></div>
+    <div class="coin" id="cn8a" data-s="8" data-x="310" data-y="640"><svg viewBox="0 0 90 90"><use href="#cn"/></svg></div>
+    <div class="coin" id="cn8b" data-s="8" data-x="495" data-y="620" style="width:110px;height:110px"><svg viewBox="0 0 90 90"><use href="#cn"/></svg></div>
+    <div class="coin" id="cn8c" data-s="8" data-x="690" data-y="640"><svg viewBox="0 0 90 90"><use href="#cn"/></svg></div>
+    <div class="pp" id="gr8a" data-s="8" data-x="250" data-y="770" style="width:220px;height:220px"><svg viewBox="0 0 100 100"><g fill="#E3A008"><circle cx="50" cy="50" r="32"/><rect x="43" y="4" width="14" height="92" rx="3"/><rect x="43" y="4" width="14" height="92" rx="3" transform="rotate(45 50 50)"/><rect x="43" y="4" width="14" height="92" rx="3" transform="rotate(90 50 50)"/><rect x="43" y="4" width="14" height="92" rx="3" transform="rotate(135 50 50)"/></g><circle cx="50" cy="50" r="13" fill="#1A2340"/></svg></div>
+    <div class="pp" id="gr8b" data-s="8" data-x="610" data-y="770" style="width:220px;height:220px"><svg viewBox="0 0 100 100"><g fill="#2F6BFF"><circle cx="50" cy="50" r="32"/><rect x="43" y="4" width="14" height="92" rx="3"/><rect x="43" y="4" width="14" height="92" rx="3" transform="rotate(45 50 50)"/><rect x="43" y="4" width="14" height="92" rx="3" transform="rotate(90 50 50)"/><rect x="43" y="4" width="14" height="92" rx="3" transform="rotate(135 50 50)"/></g><circle cx="50" cy="50" r="13" fill="#1A2340"/></svg></div>
+
+    <!-- S9 one stops -->
+    <div class="blob" data-s="9" data-x="90" data-y="150" style="width:900px;height:900px;background:#2B1A1A"></div>
+    <div id="rig9" data-s="9" data-x="0" data-y="0" style="position:absolute;width:1080px;height:1100px;transform-origin:540px 470px">
+      <div class="pp" id="seat9" style="left:170px;top:330px;width:740px;height:140px;border-radius:26px;background:#F1E5C8;color:#14161E;font-size:84px;line-height:150px;text-align:center;box-shadow:0 14px 0 rgba(0,0,0,.35)">THE PLAN</div>
+      <div class="pp" id="lg9a" style="left:230px;top:470px;width:90px;height:420px;border-radius:0 0 20px 20px;background:#F6F1E7"></div>
+      <div class="pp" id="lg9b" style="left:495px;top:470px;width:90px;height:420px;border-radius:0 0 20px 20px;background:#1877F2"></div>
+    </div>
+    <div class="pp" id="lg9c" data-s="9" data-x="760" data-y="470" style="width:90px;height:420px;border-radius:0 0 20px 20px;background:#EF3B2D"></div>
+    <div class="stamp" id="st9" data-s="9" data-x="260" data-y="180" style="font-size:96px">GOES QUIET</div>
+
+    <!-- S10 everyone does their part -->
+    <div class="blob" data-s="10" data-x="90" data-y="150" style="width:900px;height:900px;background:#173A2A"></div>
+    <div id="col10" data-s="10" data-x="0" data-y="0" style="position:absolute;width:1080px;height:1100px"></div>
+    <div class="big" id="n10" data-s="10" data-x="140" data-y="200" style="width:800px;font-size:190px;color:var(--gold);text-shadow:0 12px 0 rgba(0,0,0,.35)">0</div>
+    <div class="big" id="u10" data-s="10" data-x="140" data-y="395" style="width:800px;font-size:56px;color:#A8D8B8">POSTS A WEEK</div>
+
+    <!-- S11 time we put in -->
+    <div class="blob" data-s="11" data-x="90" data-y="150" style="width:900px;height:900px;background:#1E2A44"></div>
+    <div class="pp" id="tp11a" data-s="11" data-x="140" data-y="250" style="width:70px;height:134px;color:#F6F1E7"><svg viewBox="0 0 120 230"><use href="#per"/></svg></div>
+    <div class="pp" id="tp11b" data-s="11" data-x="140" data-y="420" style="width:70px;height:134px;color:#1877F2"><svg viewBox="0 0 120 230"><use href="#per"/></svg></div>
+    <div class="pp" id="tp11c" data-s="11" data-x="140" data-y="590" style="width:70px;height:134px;color:#EF3B2D"><svg viewBox="0 0 120 230"><use href="#per"/></svg></div>
+    <div class="pp tb11" id="tb11a" data-s="11" data-x="240" data-y="285" style="width:420px;height:70px;border-radius:14px;background:#F6F1E7;transform-origin:0 50%"></div>
+    <div class="pp tb11" id="tb11b" data-s="11" data-x="240" data-y="455" style="width:420px;height:70px;border-radius:14px;background:#1877F2;transform-origin:0 50%"></div>
+    <div class="pp tb11" id="tb11c" data-s="11" data-x="240" data-y="625" style="width:351px;height:70px;border-radius:14px;background:#EF3B2D;transform-origin:0 50%"></div>
+    <div class="nm" id="tl11a" data-s="11" data-x="680" data-y="285" style="width:260px;text-align:left;font-size:58px;color:#F6F1E7">7H 35M</div>
+    <div class="nm" id="tl11b" data-s="11" data-x="680" data-y="455" style="width:260px;text-align:left;font-size:58px;color:#7FB2FF">7H 35M</div>
+    <div class="nm" id="tl11c" data-s="11" data-x="610" data-y="625" style="width:260px;text-align:left;font-size:58px;color:#FF8A80">6H 20M</div>
+    <div class="big" id="wk11" data-s="11" data-x="140" data-y="200" style="width:800px;font-size:44px;color:#9AA4BD">PER WEEK, POSTING + SCROLLING</div>
+    <div class="big" id="hr11" data-s="11" data-x="140" data-y="760" style="width:800px;font-size:170px;color:var(--gold);text-shadow:0 12px 0 rgba(0,0,0,.35)">~1 HOUR</div>
+    <div class="big" id="hd11" data-s="11" data-x="140" data-y="935" style="width:800px;font-size:60px;color:#F6F1E7">A DAY, EACH</div>
+
+    <!-- S12 AI does 90% -->
+    <div class="blob" data-s="12" data-x="90" data-y="150" style="width:900px;height:900px;background:#2A2030"></div>
+    <div class="big" id="ai12" data-s="12" data-x="140" data-y="190" style="width:800px;font-size:190px;color:#F0A07A;text-shadow:0 12px 0 rgba(0,0,0,.35)">90%</div>
+    <div class="pp" id="bar12" data-s="12" data-x="140" data-y="395" style="width:800px;height:90px;border-radius:20px;overflow:hidden;background:#3A3346;display:flex">
+      <div id="bai12" style="width:90%;height:100%;background:#E07A50;color:#14161E;font-size:56px;line-height:98px;text-align:center;transform-origin:0 50%">AI</div>
+      <div style="flex:1;height:100%;background:var(--gold);color:#14161E;font-size:40px;line-height:98px;text-align:center">US</div></div>
+    <div class="big" id="cl12" data-s="12" data-x="140" data-y="525" style="width:800px;font-size:96px;color:#F6F1E7"><span style="color:#E07A50">&#10022;</span> CLAUDE</div>
+    <div class="pp" id="k12a" data-s="12" data-x="110" data-y="660" style="width:250px;height:220px;border-radius:24px;background:#F1E5C8;color:#14161E;text-align:center;font-size:46px;box-shadow:0 12px 0 rgba(0,0,0,.3)"><svg viewBox="0 0 100 100" style="width:100px;height:100px;margin-top:22px"><rect x="22" y="10" width="56" height="76" rx="6" fill="#fff" stroke="#14161E" stroke-width="5"/><path d="M32 30 H68 M32 44 H68 M32 58 H56" stroke="#14161E" stroke-width="5" stroke-linecap="round"/></svg><div>SCRIPTS</div></div>
+    <div class="pp" id="k12b" data-s="12" data-x="415" data-y="660" style="width:250px;height:220px;border-radius:24px;background:#F1E5C8;color:#14161E;text-align:center;font-size:46px;box-shadow:0 12px 0 rgba(0,0,0,.3)"><svg viewBox="0 0 100 100" style="width:100px;height:100px;margin-top:22px"><rect x="8" y="20" width="84" height="60" rx="12" fill="#2F6BFF"/><path d="M42 36 L64 50 L42 64Z" fill="#fff"/></svg><div>ANIMATION</div></div>
+    <div class="pp" id="k12c" data-s="12" data-x="720" data-y="660" style="width:250px;height:220px;border-radius:24px;background:#F1E5C8;color:#14161E;text-align:center;font-size:46px;box-shadow:0 12px 0 rgba(0,0,0,.3)"><svg viewBox="0 0 100 100" style="width:100px;height:100px;margin-top:22px"><rect x="36" y="10" width="28" height="50" rx="14" fill="#E8487F"/><path d="M24 46 C24 76 76 76 76 46 M50 72 V90 M36 90 H64" stroke="#14161E" stroke-width="6" fill="none" stroke-linecap="round"/></svg><div>VOICE</div></div>
+    <div class="stamp" id="wp12" data-s="12" data-x="250" data-y="905" style="font-size:72px;border-color:var(--gold);color:var(--gold)">WE JUST POST</div>
+
+    <!-- S13 more Claude -->
+    <div class="blob" data-s="13" data-x="90" data-y="150" style="width:900px;height:900px;background:#2C2238"></div>
+    <div class="pp" id="q13a" data-s="13" data-x="150" data-y="250" style="width:300px;height:150px;border-radius:26px;background:#F1E5C8;color:#14161E;font-size:64px;line-height:160px;text-align:center;box-shadow:0 12px 0 rgba(0,0,0,.3)"><span style="color:#E07A50">&#10022;</span> CLAUDE</div>
+    <div class="pp" id="q13b" data-s="13" data-x="630" data-y="250" style="width:300px;height:150px;border-radius:26px;background:#F1E5C8;color:#14161E;font-size:64px;line-height:160px;text-align:center;box-shadow:0 12px 0 rgba(0,0,0,.3)"><span style="color:#E07A50">&#10022;</span> CLAUDE</div>
+    <div class="big" id="x13" data-s="13" data-x="460" data-y="270" style="width:160px;font-size:110px;color:#F6F1E7">+</div>
+    <div class="pp" id="q13c" data-s="13" data-x="240" data-y="230" style="width:600px;height:150px;border-radius:26px;background:linear-gradient(135deg,#FFD56B,#E39B00);color:#14161E;font-size:64px;line-height:160px;text-align:center;box-shadow:0 12px 0 rgba(0,0,0,.3)"><span style="color:#14161E">&#10022;</span> MAX PLAN</div>
+    <div class="pp" id="sp13" data-s="13" data-x="330" data-y="420" style="width:380px;height:600px;background:linear-gradient(rgba(255,240,180,.0),rgba(255,240,180,.35));clip-path:polygon(40% 0,60% 0,100% 100%,0 100%)"></div>
+    <div class="pp" id="f13a" data-s="13" data-x="150" data-y="640" style="width:180px;height:345px;color:#F6F1E7"><svg viewBox="0 0 120 230"><use href="#per"/></svg></div>
+    <div class="pp" id="f13b" data-s="13" data-x="450" data-y="640" style="width:180px;height:345px;color:#1877F2"><svg viewBox="0 0 120 230"><use href="#per"/></svg></div>
+    <div class="pp" id="f13c" data-s="13" data-x="750" data-y="640" style="width:180px;height:345px;color:#EF3B2D"><svg viewBox="0 0 120 230"><use href="#per"/></svg></div>
+    <div class="pp" id="y13a" data-s="13" data-x="185" data-y="560" style="width:110px;height:60px"><svg viewBox="0 0 110 60"><ellipse cx="28" cy="30" rx="24" ry="28" fill="#fff"/><ellipse cx="82" cy="30" rx="24" ry="28" fill="#fff"/><circle id="y13ap1" cx="40" cy="34" r="11" fill="#14161E"/><circle cx="94" cy="34" r="11" fill="#14161E"/></svg></div>
+    <div class="pp" id="y13c" data-s="13" data-x="785" data-y="560" style="width:110px;height:60px"><svg viewBox="0 0 110 60"><ellipse cx="28" cy="30" rx="24" ry="28" fill="#fff"/><ellipse cx="82" cy="30" rx="24" ry="28" fill="#fff"/><circle id="y13cp1" cx="16" cy="34" r="11" fill="#14161E"/><circle cx="70" cy="34" r="11" fill="#14161E"/></svg></div>
+
+    <!-- S14 money comes in -->
+    <div class="blob" data-s="14" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#3D5A2A 0,#1E2F16 75%)"></div>
+    <div class="big" id="mn12" data-s="14" data-x="140" data-y="200" style="width:800px;font-size:190px;color:var(--gold);text-shadow:0 12px 0 rgba(0,0,0,.4)">$0</div>
+    <div class="big" id="ml12" data-s="14" data-x="140" data-y="400" style="width:800px;font-size:60px;color:#CDEFC0">A WEEK</div>
+    <div id="rain11" data-s="14" data-x="0" data-y="0" style="position:absolute;width:1080px;height:1100px"></div>
+    <div class="big" id="pc11" data-s="14" data-x="140" data-y="640" style="width:800px;font-size:150px;color:#F6F1E7;text-shadow:0 12px 0 rgba(0,0,0,.4)">PICTURE IT</div>
+
+    <!-- S12 Oliver: the States, quits 9-5 -->
+    <div class="blob" data-s="15" data-x="90" data-y="150" style="width:900px;height:900px;background:#1C2440"></div>
+    <div class="pp" id="us12" data-s="15" data-x="150" data-y="250" style="width:420px;height:260px"><svg viewBox="0 0 380 200"><rect width="380" height="200" fill="#F6F1E7"/><g fill="#B22234"><rect y="0" width="380" height="15.4"/><rect y="30.8" width="380" height="15.4"/><rect y="61.5" width="380" height="15.4"/><rect y="92.3" width="380" height="15.4"/><rect y="123" width="380" height="15.4"/><rect y="153.8" width="380" height="15.4"/><rect y="184.6" width="380" height="15.4"/></g><rect width="152" height="107.7" fill="#3C3B6E"/><g fill="#fff"><circle cx="20" cy="18" r="5"/><circle cx="50" cy="18" r="5"/><circle cx="80" cy="18" r="5"/><circle cx="110" cy="18" r="5"/><circle cx="140" cy="18" r="5"/><circle cx="35" cy="40" r="5"/><circle cx="65" cy="40" r="5"/><circle cx="95" cy="40" r="5"/><circle cx="125" cy="40" r="5"/><circle cx="20" cy="62" r="5"/><circle cx="50" cy="62" r="5"/><circle cx="80" cy="62" r="5"/><circle cx="110" cy="62" r="5"/><circle cx="140" cy="62" r="5"/><circle cx="35" cy="84" r="5"/><circle cx="65" cy="84" r="5"/><circle cx="95" cy="84" r="5"/><circle cx="125" cy="84" r="5"/></g></svg></div>
+    <div class="pp" id="p12" data-s="15" data-x="680" data-y="230" style="width:200px;height:384px;color:#1877F2"><svg viewBox="0 0 120 230"><use href="#per"/></svg></div>
+    <div class="pp" id="of12" data-s="15" data-x="170" data-y="640" style="width:420px;height:360px"><svg viewBox="0 0 420 360"><rect x="20" y="20" width="380" height="250" rx="16" fill="#3A4156"/><rect x="50" y="50" width="150" height="90" fill="#5C6784"/><rect x="220" y="50" width="150" height="90" fill="#5C6784"/><rect x="0" y="270" width="420" height="30" fill="#6B5A44"/><rect x="40" y="300" width="22" height="60" fill="#6B5A44"/><rect x="358" y="300" width="22" height="60" fill="#6B5A44"/><circle cx="210" cy="200" r="44" fill="#F6F1E7"/><path d="M210 200 V170 M210 200 L232 212" stroke="#14161E" stroke-width="8" stroke-linecap="round"/></svg>
+      <div style="position:absolute;left:0;top:150px;width:420px;text-align:center;font-size:0"></div></div>
+    <div class="big" id="ns12" data-s="15" data-x="180" data-y="575" style="width:400px;font-size:80px;color:#C9D2E8">9-TO-5</div>
+    <div class="pp" id="x12" data-s="15" data-x="230" data-y="610" style="width:300px;height:300px"><svg viewBox="0 0 200 200"><use href="#xx"/></svg></div>
+
+    <!-- S13 Nigeria -> Dubai penthouse -->
+    <div class="blob" data-s="16" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#4A2E5A 0,#2A1A3A 70%)"></div>
+    <div class="pp" id="ng13" data-s="16" data-x="120" data-y="760" style="width:240px;height:160px"><svg viewBox="0 0 240 160"><rect width="80" height="160" fill="#008751"/><rect x="80" width="80" height="160" fill="#fff"/><rect x="160" width="80" height="160" fill="#008751"/></svg></div>
+    <div class="big" id="ngl13" data-s="16" data-x="90" data-y="935" style="width:300px;font-size:52px;color:#9FE0B8">NIGERIA</div>
+    <div class="pp" id="db13" data-s="16" data-x="520" data-y="250" style="width:460px;height:760px"><svg viewBox="0 0 460 760"><g fill="#2E2452"><rect x="0" y="470" width="90" height="290"/><rect x="100" y="380" width="80" height="380"/><rect x="330" y="420" width="70" height="340"/><rect x="405" y="520" width="55" height="240"/></g><path d="M230 0 L238 120 L250 120 L256 260 L270 260 L276 420 L292 420 L300 760 H160 L168 420 L184 420 L190 260 L204 260 L210 120 L222 120Z" fill="#4A3A80"/><g fill="#FFC23D" opacity=".35"><rect x="120" y="420" width="12" height="16"/><rect x="146" y="470" width="12" height="16"/><rect x="20" y="520" width="12" height="16"/><rect x="50" y="600" width="12" height="16"/><rect x="350" y="480" width="12" height="16"/><rect x="350" y="560" width="12" height="16"/><rect x="420" y="600" width="12" height="16"/></g><rect id="pent" x="196" y="200" width="68" height="44" rx="6" fill="#FFC23D"/></svg></div>
+    <div class="big" id="dbl13" data-s="16" data-x="560" data-y="1015" style="width:400px;font-size:52px;color:#E0C8FF">DUBAI</div>
+    <div class="anno" id="arc13" data-s="16" data-x="240" data-y="380" style="width:520px;height:380px"><svg viewBox="0 0 520 380" width="520" height="380"><path d="M10 370 C60 60 360 -20 500 90" stroke="#F6F1E7" stroke-width="8" stroke-dasharray="6 20" opacity=".7"/></svg></div>
+    <div class="pp" id="pl13" data-s="16" data-x="200" data-y="700" style="width:130px;height:130px"><svg viewBox="0 0 100 100"><path d="M50 5 C55 5 57 12 57 20 V38 L95 60 V70 L57 58 V80 L70 90 V96 L50 90 L30 96 V90 L43 80 V58 L5 70 V60 L43 38 V20 C43 12 45 5 50 5Z" fill="#F6F1E7"/></svg></div>
+    <div class="big" id="ph13" data-s="16" data-x="440" data-y="150" style="width:560px;font-size:64px;color:var(--gold)">PENTHOUSE</div>
+
+    <!-- S14 small parts, daily: climb -->
+    <div class="blob" data-s="17" data-x="90" data-y="150" style="width:900px;height:900px;background:#232A3D"></div>
+    <div id="st14" data-s="17" data-x="0" data-y="0" style="position:absolute;width:1080px;height:1100px"></div>
+    <div class="pp" id="k14a" data-s="17" data-x="400" data-y="449" style="width:110px;height:211px;color:#F6F1E7"><svg viewBox="0 0 120 230"><use href="#per"/></svg></div>
+    <div class="pp" id="k14b" data-s="17" data-x="260" data-y="559" style="width:110px;height:211px;color:#1877F2"><svg viewBox="0 0 120 230"><use href="#per"/></svg></div>
+    <div class="pp" id="k14c" data-s="17" data-x="120" data-y="669" style="width:110px;height:211px;color:#EF3B2D"><svg viewBox="0 0 120 230"><use href="#per"/></svg></div>
+
+    <!-- S15 end: the three of us -->
+    <div class="blob" id="sun" data-s="18" data-x="40" data-y="80" style="width:1000px;height:1000px;background:radial-gradient(circle,#FFD56B 0,#FFC23D 55%,#E39B00 100%);box-shadow:0 0 220px 60px rgba(255,194,61,.45)"></div>
+    <div class="pp" id="e15a" data-s="18" data-x="150" data-y="340" style="width:240px;height:460px;color:#F6F1E7"><svg viewBox="0 0 120 230"><use href="#per"/></svg></div>
+    <div class="pp" id="e15b" data-s="18" data-x="420" data-y="320" style="width:240px;height:460px;color:#1877F2"><svg viewBox="0 0 120 230"><use href="#per"/></svg></div>
+    <div class="pp" id="e15c" data-s="18" data-x="690" data-y="340" style="width:240px;height:460px;color:#EF3B2D"><svg viewBox="0 0 120 230"><use href="#per"/></svg></div>
+    <div class="nm" id="m15a" data-s="18" data-x="120" data-y="820" style="width:300px;color:#14161E;font-size:76px">UMAR</div>
+    <div class="nm" id="m15b" data-s="18" data-x="390" data-y="800" style="width:300px;color:#14161E;font-size:76px">OLIVER</div>
+    <div class="nm" id="m15c" data-s="18" data-x="660" data-y="820" style="width:300px;color:#14161E;font-size:76px">ABDUL</div>
+  </div>
+
+  <div id="hud">
+    <div id="hudShade"></div>
+    <div id="badge">THE <b>5-CHANNEL</b> PLAN</div>
+    <div class="cap sm" id="c1a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap"><span class="hl g"><i></i>3 PEOPLE</span>. 5 CHANNELS.</div>
+    <div class="cap sm" id="c1b" style="left:50px;top:1320px;font-size:92px;white-space:nowrap"><span class="hl"><i></i>150 POSTS</span> EVERY WEEK</div>
+    <div class="cap sm" id="c2a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">IT'S A <span class="hl g"><i></i>BIG PLAN</span></div>
+    <div class="cap sm" id="c2b" style="left:50px;top:1320px;font-size:76px;white-space:nowrap">IF <span class="hl t"><i></i>ALL 3 OF US</span> DO OUR PART</div>
+    <div class="cap sm" id="c3a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">MEET <span class="hl g"><i></i>UMAR</span></div>
+    <div class="cap sm" id="c3b" style="left:50px;top:1320px;font-size:90px;white-space:nowrap">HE RUNS <span class="hl t"><i></i>TIKTOK</span></div>
+    <div class="cap sm" id="c3c" style="left:50px;top:1320px;font-size:90px;white-space:nowrap"><span class="hl g"><i></i>63 POSTS</span> A WEEK</div>
+    <div class="cap sm" id="c3d" style="left:50px;top:1320px;font-size:84px;white-space:nowrap">ACROSS <span class="hl"><i></i>3 CHANNELS</span></div>
+    <div class="cap sm" id="c4a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">MEET <span class="hl m"><i></i>OLIVER</span></div>
+    <div class="cap sm" id="c4b" style="left:50px;top:1320px;font-size:76px;white-space:nowrap">INSTAGRAM. FACEBOOK. THREADS.</div>
+    <div class="cap sm" id="c4c" style="left:50px;top:1320px;font-size:90px;white-space:nowrap">ANOTHER <span class="hl g"><i></i>63</span></div>
+    <div class="cap sm" id="c5a" style="left:50px;top:1180px;font-size:88px;white-space:nowrap">THEY ONLY MET <span class="hl g"><i></i>THIS YEAR</span></div>
+    <div class="cap sm" id="c5b" style="left:50px;top:1320px;font-size:90px;white-space:nowrap">NOW: <span class="hl t"><i></i>SIDE BY SIDE</span></div>
+    <div class="cap sm" id="c6a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">MEET <span class="hl"><i></i>ABDUL</span></div>
+    <div class="cap sm" id="c6b" style="left:50px;top:1320px;font-size:84px;white-space:nowrap">HE AND UMAR <span class="hl g"><i></i>GO WAY BACK</span></div>
+    <div class="cap sm" id="c6c" style="left:50px;top:1320px;font-size:90px;white-space:nowrap">HE RUNS <span class="hl"><i></i>YOUTUBE</span></div>
+    <div class="cap sm" id="c6d" style="left:50px;top:1320px;font-size:72px;white-space:nowrap"><span class="hl g"><i></i>3 SHORTS A DAY</span> + 3 LONG A WEEK</div>
+    <div class="cap sm" id="c7a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">HOW IT <span class="hl g"><i></i>FITS</span></div>
+    <div class="cap sm" id="c7b" style="left:50px;top:1320px;font-size:80px;white-space:nowrap">A COMMUNITY THAT <span class="hl t"><i></i>BUYS</span></div>
+    <div class="cap sm" id="c8a" style="left:50px;top:1180px;font-size:80px;white-space:nowrap">PAID BY <span class="hl"><i></i>THE PLATFORMS</span></div>
+    <div class="cap sm" id="c8b" style="left:50px;top:1320px;font-size:92px;white-space:nowrap">TWO ENGINES.</div>
+    <div class="cap sm" id="c8c" style="left:50px;top:1320px;font-size:96px;white-space:nowrap"><span class="hl g"><i></i>ONE TEAM.</span></div>
+    <div class="cap sm" id="c9a" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">IF ONE OF US <span class="hl"><i></i>STOPS</span></div>
+    <div class="cap sm" id="c9b" style="left:50px;top:1320px;font-size:84px;white-space:nowrap">A WHOLE PLATFORM <span class="hl r"><i></i>GOES QUIET</span></div>
+    <div class="cap sm" id="c10a" style="left:50px;top:1180px;font-size:80px;white-space:nowrap">IF EACH OF US <span class="hl t"><i></i>DOES OUR PART</span></div>
+    <div class="cap sm" id="c10b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap"><span class="hl g"><i></i>EVERY DAY</span></div>
+    <div class="cap sm" id="c10c" style="left:50px;top:1320px;font-size:92px;white-space:nowrap"><span class="hl g"><i></i>150 POSTS</span> A WEEK</div>
+    <div class="cap sm" id="c10d" style="left:50px;top:1320px;font-size:84px;white-space:nowrap">NEARLY <span class="hl g"><i></i>8,000</span> A YEAR</div>
+    <div class="cap sm" id="ct1" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">WHAT DOES IT <span class="hl"><i></i>COST US?</span></div>
+    <div class="cap sm" id="ct2" style="left:50px;top:1320px;font-size:84px;white-space:nowrap">ABOUT <span class="hl g"><i></i>1 HOUR A DAY</span> EACH</div>
+    <div class="cap sm" id="ct3" style="left:50px;top:1320px;font-size:80px;white-space:nowrap"><span class="hl t"><i></i>21.5 HOURS</span> A WEEK, ALL OF US</div>
+    <div class="cap sm" id="ca1" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">HOW IS THAT <span class="hl g"><i></i>ENOUGH?</span></div>
+    <div class="cap sm" id="ca2" style="left:50px;top:1320px;font-size:84px;white-space:nowrap">AI DOES <span class="hl"><i></i>90%</span> OF THE WORK</div>
+    <div class="cap sm" id="ca3" style="left:50px;top:1320px;font-size:84px;white-space:nowrap"><span class="hl g"><i></i>CLAUDE</span> WRITES THE SCRIPTS</div>
+    <div class="cap sm" id="ca4" style="left:50px;top:1320px;font-size:76px;white-space:nowrap">ANIMATES + <span class="hl t"><i></i>VOICES</span> EVERY VIDEO</div>
+    <div class="cap sm" id="ca5" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">WE JUST <span class="hl g"><i></i>POST.</span></div>
+    <div class="cap sm" id="cx1" style="left:50px;top:1180px;font-size:76px;white-space:nowrap">IMAGINE <span class="hl g"><i></i>2 CLAUDE</span> SUBSCRIPTIONS</div>
+    <div class="cap sm" id="cx2" style="left:50px;top:1320px;font-size:92px;white-space:nowrap">OR ONE <span class="hl g"><i></i>MAX PLAN</span></div>
+    <div class="cap sm" id="cx3" style="left:50px;top:1320px;font-size:96px;white-space:nowrap"><span class="hl m"><i></i>JUST SAYING...</span></div>
+    <div class="cap sm" id="cm1" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">THE PLAN'S <span class="hl g"><i></i>ESTIMATE?</span></div>
+    <div class="cap sm" id="cm2" style="left:50px;top:1320px;font-size:92px;white-space:nowrap">ABOUT <span class="hl t"><i></i>$60K A WEEK</span></div>
+    <div class="cap sm" id="cm3" style="left:50px;top:1320px;font-size:84px;white-space:nowrap">OVER <span class="hl g"><i></i>$3 MILLION</span> A YEAR</div>
+    <div class="cap sm" id="c12a" style="left:50px;top:1180px;font-size:80px;white-space:nowrap">OLIVER BRINGS US TO <span class="hl m"><i></i>THE STATES</span></div>
+    <div class="cap sm" id="c12b" style="left:50px;top:1320px;font-size:92px;white-space:nowrap">HE QUITS HIS <span class="hl"><i></i>9-TO-5</span></div>
+    <div class="cap sm" id="c13a" style="left:50px;top:1180px;font-size:84px;white-space:nowrap">UMAR + ABDUL <span class="hl t"><i></i>LEAVE NIGERIA</span></div>
+    <div class="cap sm" id="c13b" style="left:50px;top:1320px;font-size:84px;white-space:nowrap">FOR A <span class="hl g"><i></i>PENTHOUSE IN DUBAI</span></div>
+    <div class="cap sm" id="c14a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">SMALL PARTS. <span class="hl g"><i></i>DAILY.</span></div>
+    <div class="cap sm" id="c14b" style="left:50px;top:1320px;font-size:80px;white-space:nowrap">THREE PEOPLE WHO <span class="hl t"><i></i>SHOW UP</span></div>
+    <div class="cap sm" id="h1" style="left:50px;top:1250px;font-size:120px;white-space:nowrap"><span class="hl"><i></i>LET'S BUILD IT</span></div>
+    <div class="cap sm" id="h2" style="left:50px;top:1410px;font-size:64px;white-space:nowrap">THE 5-CHANNEL PLAN</div>
+  </div>
+  <div class="vig"></div>
+  <div id="flash"></div>
+</div>
+<div id="dbg"><button id="dPlay">Play</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+
+<script>__GSAP__</script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1080,H=1920,DUR=99.7;
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+const SFX=[];const sfx=(k,t,g=1)=>SFX.push([k,+t.toFixed(3),g]);
+const NS_=18;
+const S={};for(let n=1;n<=NS_;n++)S[n]=[(n-1)*1180,-(n-1)*760];
+const home_=n=>[S[n][0]+540,S[n][1]+960];
+const L=(n,x,y)=>[S[n][0]+x,S[n][1]+y];
+const LBL=['THE TEAM','THE PLAN','TIKTOK','META','SIDE BY SIDE','YOUTUBE','ENGINE 1','ENGINE 2','IF ONE STOPS','EVERY DAY','THE HOURS','AI DOES 90%','MORE CLAUDE','THE MONEY','THE STATES','DUBAI','SHOW UP','LET\'S BUILD'];
+(function(){const bg=$('#bgfx');
+  for(let n=1;n<=NS_;n++){const p=document.createElement('div');p.className='plat'+(n===NS_?' last':'');p.style.left=(S[n][0]-50)+'px';p.style.top=(S[n][1]+1560)+'px';
+    p.innerHTML=`<b>${LBL[n-1]}</b>`;bg.appendChild(p);}
+  for(let i=0;i<150;i++){const d=document.createElement('div');d.className='mote';const s=8+((i*7)%14);
+    d.style.cssText=`left:${-600+((i*733)%18500)}px;top:${-11600+((i*457)%14100)}px;width:${s}px;height:${s}px;background:${['#FFC23D','#1877F2','#EF3B2D','#F6F1E7'][i%4]};transform:rotate(${i*31}deg)`;bg.prepend(d);}
+})();
+/* generated bits */
+{const c=$('#col10'),cols=[['#F6F1E7',260],['#1877F2',490],['#EF3B2D',720]];
+ cols.forEach(([col,x],k)=>{for(let i=0;i<7;i++){const d=document.createElement('div');d.className='post p10'+k;d.style.cssText=`left:${x}px;top:${960-i*72}px;background:${col}`;c.appendChild(d);}});}
+{const r=$('#rain11');for(let i=0;i<18;i++){const d=document.createElement('div');d.className='coin c11';d.style.left=(110+((i*173)%820))+'px';d.style.top=(160+((i*97)%300))+'px';
+ d.innerHTML=i%3===2?'<svg viewBox="0 0 160 80"><rect width="160" height="80" rx="8" fill="#2E8B57"/><rect x="8" y="8" width="144" height="64" rx="6" fill="none" stroke="#A8E6B8" stroke-width="4"/><text x="80" y="58" text-anchor="middle" font-family="Anton" font-size="46" fill="#A8E6B8">$</text></svg>':'<svg viewBox="0 0 90 90"><use href="#cn"/></svg>';
+ if(i%3===2){d.style.width='150px';d.style.height='75px';}r.appendChild(d);}}
+{const s=$('#st14');for(let i=0;i<6;i++){const d=document.createElement('div');d.className='pp stp';d.style.cssText=`left:${100+i*140}px;top:${880-i*110}px;width:150px;height:${120+i*110}px;background:${i%2?'#2D3550':'#353F5E'};border-top:10px solid #FFC23D;box-sizing:border-box`;s.appendChild(d);}}
+$$('[data-s]').forEach(el=>{const [ox,oy]=S[el.dataset.s];el.style.left=(ox+ +el.dataset.x)+'px';el.style.top=(oy+ +el.dataset.y)+'px';});

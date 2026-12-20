@@ -1,0 +1,136 @@
+#badge{position:absolute;left:50%;top:120px;transform:translateX(-50%);padding:14px 34px 10px;border-radius:999px;background:var(--red);color:var(--paper);font-size:46px;letter-spacing:.05em;white-space:nowrap;opacity:0;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+#badge b{font-weight:400;color:var(--gold)}
+.plat{border-top-color:var(--red);box-shadow:0 -24px 60px rgba(255,59,48,.28)}
+.stamp{position:absolute;opacity:0;padding:10px 34px 4px;border:12px solid var(--red);border-radius:20px;color:var(--red);font-size:110px;letter-spacing:.06em;white-space:nowrap;background:rgba(14,16,22,.55)}
+.pp{position:absolute;opacity:0}
+.lbl{position:absolute;opacity:0;font-size:56px;color:var(--paper);white-space:nowrap}
+.big{position:absolute;opacity:0;text-align:center;white-space:nowrap;line-height:1}
+.mw{position:absolute;opacity:0;width:110px;height:100px;border-radius:30px;background:linear-gradient(#FFFFFF,#E9E4DA);box-shadow:inset 0 -12px 0 rgba(0,0,0,.08),0 8px 0 rgba(0,0,0,.3)}
+.kd{position:absolute;opacity:0;width:36px;height:68px}
+.bar{position:absolute;opacity:0;width:200px;bottom:auto;transform-origin:50% 100%;border-radius:16px 16px 0 0}
+.dt{position:absolute;opacity:0;width:40px;height:40px;border-radius:50%;background:#8A93A8}
+.bub{position:absolute;opacity:0;padding:16px 22px 10px;border-radius:22px;background:#2EC4B6;color:#14161E;font-size:36px;white-space:nowrap}
+</style>
+</head>
+<body>
+<svg id="filters" style="position:fixed;width:0;height:0"><defs></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="xx" viewBox="0 0 200 200"><path d="M20 20 L180 180 M180 20 L20 180" stroke="#FF3B30" stroke-width="30" stroke-linecap="round"/></symbol>
+  <symbol id="mini" viewBox="0 0 40 76"><circle cx="20" cy="12" r="11" fill="currentColor"/><path d="M20 24 V50 M20 30 L6 42 M20 30 L34 42 M20 50 L10 74 M20 50 L30 74" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></symbol>
+  <symbol id="kid" viewBox="0 0 90 140"><circle cx="45" cy="26" r="22" fill="currentColor"/><path d="M45 50 V95 M45 62 L18 86 M45 62 L72 80 M45 95 L26 135 M45 95 L66 135" stroke="currentColor" stroke-width="13" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<div id="stage">
+  <div id="world">
+    <div id="bgfx"><div class="grid"></div></div>
+
+    <!-- S1 hook: study not found -->
+    <div class="blob" data-s="1" data-x="140" data-y="170" style="width:800px;height:800px;background:radial-gradient(circle,#4D7CFE 0,#22408F 72%)"></div>
+    <div class="obj" id="fd1" data-s="1" data-x="290" data-y="300" style="width:500px;height:400px"><svg viewBox="0 0 500 400"><path d="M20 60 H190 L230 20 H480 V380 H20Z" fill="#E3B84A"/><rect x="20" y="80" width="460" height="300" rx="8" fill="#FFC23D"/><text x="250" y="220" text-anchor="middle" font-family="Anton" font-size="80" fill="#14161E">1953</text><text x="250" y="300" text-anchor="middle" font-family="Anton" font-size="56" fill="#8A5524">GOALS STUDY</text></svg></div>
+    <div class="stamp" id="nf1" data-s="1" data-x="230" data-y="440" style="transform:rotate(-8deg);font-size:96px">NOT FOUND</div>
+
+    <!-- S2 3% vs 97% -->
+    <div class="blob" data-s="2" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div id="gd2" data-s="2" data-x="240" data-y="260" style="position:absolute;width:600px;height:600px"></div>
+    <div class="big" id="p2a" data-s="2" data-x="140" data-y="860" style="width:800px;font-size:70px;color:var(--gold)">3% WROTE GOALS</div>
+
+    <!-- S3 repeated, not found -->
+    <div class="blob" data-s="3" data-x="90" data-y="150" style="width:900px;height:900px;background:#2A2235"></div>
+    <div class="obj" id="mc3" data-s="3" data-x="200" data-y="360" style="width:220px;height:400px"><svg viewBox="0 0 220 400"><rect x="60" y="10" width="100" height="160" rx="50" fill="#8A93A8"/><path d="M30 120 C30 220 190 220 190 120" stroke="#F6F1E7" stroke-width="14" fill="none"/><rect x="100" y="210" width="20" height="140" fill="#F6F1E7"/><rect x="40" y="350" width="140" height="24" rx="10" fill="#F6F1E7"/></svg></div>
+    <div class="obj" id="sh3" data-s="3" data-x="480" data-y="330" style="width:420px;height:460px"><svg viewBox="0 0 420 460"><rect width="420" height="460" fill="#6B4A2A"/><g fill="#14161E"><rect x="15" y="15" width="390" height="130"/><rect x="15" y="165" width="390" height="130"/><rect x="15" y="315" width="390" height="130"/></g><g><rect x="30" y="35" width="40" height="110" fill="#B71E16"/><rect x="75" y="50" width="35" height="95" fill="#4D7CFE"/><rect x="115" y="30" width="45" height="115" fill="#2EC4B6"/><rect x="170" y="45" width="30" height="100" fill="#FFC23D"/><rect x="40" y="190" width="45" height="105" fill="#FFC23D"/><rect x="95" y="185" width="35" height="110" fill="#B71E16"/><rect x="140" y="200" width="40" height="95" fill="#4D7CFE"/><rect x="30" y="335" width="40" height="110" fill="#2EC4B6"/><rect x="80" y="345" width="35" height="100" fill="#FF8FAB"/></g></svg></div>
+    <div class="obj" id="mg3" data-s="3" data-x="640" data-y="420" style="width:220px;height:220px"><svg viewBox="0 0 220 220"><circle cx="90" cy="90" r="66" fill="rgba(111,160,255,.35)" stroke="#F6F1E7" stroke-width="18"/><path d="M140 140 L205 205" stroke="#F6F1E7" stroke-width="26" stroke-linecap="round"/></svg></div>
+    <div class="big" id="qm3" data-s="3" data-x="660" data-y="440" style="width:100px;font-size:110px;color:var(--red)">?</div>
+
+    <!-- S4 Gail Matthews -->
+    <div class="blob" data-s="4" data-x="90" data-y="150" style="width:900px;height:900px;background:#1F3A2E"></div>
+    <div class="pp" id="gm4" data-s="4" data-x="230" data-y="360" style="width:200px;height:310px;color:#FF8FAB"><svg viewBox="0 0 90 140"><use href="#kid"/></svg></div>
+    <div class="obj" id="cb4" data-s="4" data-x="520" data-y="340" style="width:260px;height:340px"><svg viewBox="0 0 260 340"><rect x="10" y="30" width="240" height="300" rx="16" fill="#B9763A"/><rect x="30" y="60" width="200" height="250" fill="#F6F1E7"/><rect x="90" y="10" width="80" height="40" rx="8" fill="#8A93A8"/><path d="M60 120 H200 M60 170 H200 M60 220 H160" stroke="#8A93A8" stroke-width="12" stroke-linecap="round"/></svg></div>
+    <div class="big" id="n4" data-s="4" data-x="140" data-y="730" style="width:800px;font-size:100px;color:var(--gold)">0</div>
+
+    <!-- S5 5 groups -->
+    <div class="blob" data-s="5" data-x="90" data-y="150" style="width:900px;height:900px;background:#141B33"></div>
+    <div class="bar g5" id="b5a" data-s="5" data-x="200" data-y="563" style="width:110px;height:277px;background:#8A93A8"></div>
+    <div class="bar g5" id="b5b" data-s="5" data-x="340" data-y="446" style="width:110px;height:394px;background:#4D7CFE"></div>
+    <div class="bar g5" id="b5c" data-s="5" data-x="480" data-y="511" style="width:110px;height:329px;background:#4D7CFE"></div>
+    <div class="bar g5" id="b5d" data-s="5" data-x="620" data-y="425" style="width:110px;height:415px;background:#4D7CFE"></div>
+    <div class="bar g5" id="b5e" data-s="5" data-x="760" data-y="348" style="width:110px;height:492px;background:var(--gold)"></div>
+    <div class="big" id="cr5" data-s="5" data-x="755" data-y="250" style="width:120px;font-size:90px;color:var(--gold)">★</div>
+
+    <!-- S6 weekly report -->
+    <div class="blob" data-s="6" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div class="obj" id="nt6" data-s="6" data-x="200" data-y="380" style="width:260px;height:300px"><svg viewBox="0 0 260 300"><rect width="260" height="300" rx="12" fill="#FFE07A"/><text x="30" y="70" font-family="Anton" font-size="48" fill="#14161E">GOAL:</text><path d="M30 130 H220 M30 180 H200 M30 230 H210" stroke="#8A6A3A" stroke-width="12" stroke-linecap="round"/></svg></div>
+    <div class="obj" id="ar6" data-s="6" data-x="470" data-y="480" style="width:150px;height:100px"><svg viewBox="0 0 150 100"><path d="M10 50 H120 M90 20 L125 50 L90 80" stroke="#2EC4B6" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="pp" id="fr6" data-s="6" data-x="660" data-y="380" style="width:180px;height:280px;color:#2EC4B6"><svg viewBox="0 0 90 140"><use href="#kid"/></svg></div>
+    <div class="big" id="wk6" data-s="6" data-x="140" data-y="740" style="width:800px;font-size:72px;color:var(--paper)">EVERY WEEK</div>
+
+    <!-- S7 80% higher -->
+    <div class="blob" data-s="7" data-x="90" data-y="150" style="width:900px;height:900px;background:#3A2A1F"></div>
+    <div class="bar" id="ba7" data-s="7" data-x="230" data-y="577" style="height:263px;background:#8A93A8"></div>
+    <div class="bar" id="bb7" data-s="7" data-x="640" data-y="370" style="height:470px;background:var(--gold)"></div>
+    <div class="lbl" id="la7" data-s="7" data-x="180" data-y="860" style="width:300px;text-align:center;font-size:42px">JUST THOUGHT</div>
+    <div class="lbl" id="lb7" data-s="7" data-x="590" data-y="860" style="width:300px;text-align:center;font-size:42px">WROTE + REPORTED</div>
+    <div class="big" id="pc7" data-s="7" data-x="590" data-y="260" style="width:300px;font-size:90px;color:var(--gold)">+78%</div>
+
+    <!-- S8 text friend Friday -->
+    <div class="blob" data-s="8" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#FFC23D 0,#E39B00 75%)"></div>
+    <div class="obj" id="ph8" data-s="8" data-x="380" data-y="260" style="width:320px;height:560px"><svg viewBox="0 0 280 500"><rect x="5" y="5" width="270" height="490" rx="40" fill="#14161E"/><rect x="25" y="50" width="230" height="400" rx="14" fill="#F6F1E7"/></svg></div>
+    <div class="bub" id="m8a" data-s="8" data-x="420" data-y="380">GYM 3/3 THIS WEEK</div>
+    <div class="bub" id="m8b" data-s="8" data-x="420" data-y="480" style="background:#4D7CFE;color:#F6F1E7;left:auto">NICE. SAME NEXT WEEK?</div>
+    <div class="big" id="fr8" data-s="8" data-x="140" data-y="850" style="width:800px;font-size:70px;color:#14161E">FRIDAY</div>
+
+    <!-- S9 CTA -->
+    <div class="blob" id="sun" data-s="9" data-x="40" data-y="80" style="width:1000px;height:1000px;background:radial-gradient(circle,#FFD56B 0,#FFC23D 55%,#E39B00 100%);box-shadow:0 0 220px 60px rgba(255,194,61,.45)"></div>
+    <div class="obj" id="logo9" data-s="9" data-x="240" data-y="230" style="width:600px;height:600px"><svg viewBox="0 0 600 600"><path d="M60 540 H200 V420 H330 V300 H460 V180 H560 V560 H60Z" fill="#0E1016"/><path d="M120 400 L470 70" stroke="#FF3B30" stroke-width="44" stroke-linecap="round"/><path d="M360 60 H490 V190" stroke="#FF3B30" stroke-width="44" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+
+  <div id="hud">
+    <div id="hudShade"></div>
+    <div id="badge">SOLD A MYTH <b>#8</b></div>
+    <div class="cap sm" id="c1a" style="left:50px;top:1180px;font-size:82px;white-space:nowrap">THE FAMOUS <span class="hl t"><i></i>YALE GOALS STUDY</span></div>
+    <div class="cap sm" id="c1b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap"><span class="hl"><i></i>NO RECORD OF IT</span></div>
+    <div class="cap sm" id="c2a" style="left:50px;top:1180px;font-size:100px;white-space:nowrap">THE STORY: <span class="hl"><i></i>1953</span></div>
+    <div class="cap sm" id="c2b" style="left:50px;top:1320px;font-size:86px;white-space:nowrap"><span class="hl g"><i></i>3%</span> HAD WRITTEN GOALS</div>
+    <div class="cap sm" id="c2c" style="left:50px;top:1180px;font-size:86px;white-space:nowrap">OUT-EARNED <span class="hl g"><i></i>THE OTHER 97%</span></div>
+    <div class="cap sm" id="c2d" style="left:50px;top:1320px;font-size:100px;white-space:nowrap">COMBINED</div>
+    <div class="cap sm" id="c3a" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">REPEATED <span class="hl g"><i></i>FOR DECADES</span></div>
+    <div class="cap sm" id="c3b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">THEN REPORTERS CHECKED</div>
+    <div class="cap sm" id="c3c" style="left:50px;top:1320px;font-size:100px;white-space:nowrap"><span class="hl"><i></i>NO SUCH STUDY</span></div>
+    <div class="cap sm" id="c4a" style="left:50px;top:1180px;font-size:82px;white-space:nowrap">PSYCHOLOGIST <span class="hl t"><i></i>GAIL MATTHEWS</span></div>
+    <div class="cap sm" id="c4b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">RAN A REAL ONE</div>
+    <div class="cap sm" id="c4c" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">SMALL: <span class="hl g"><i></i>~150 PEOPLE</span></div>
+    <div class="cap sm" id="c5a" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">WRITING GOALS <span class="hl t"><i></i>HELPED</span></div>
+    <div class="cap sm" id="c5b" style="left:50px;top:1320px;font-size:84px;white-space:nowrap">ONE GROUP <span class="hl g"><i></i>DID BEST BY FAR</span></div>
+    <div class="cap sm" id="c6a" style="left:50px;top:1180px;font-size:100px;white-space:nowrap">WRITTEN GOALS</div>
+    <div class="cap sm" id="c6b" style="left:50px;top:1320px;font-size:76px;white-space:nowrap">+ <span class="hl g"><i></i>A WEEKLY REPORT TO A FRIEND</span></div>
+    <div class="cap sm" id="c7a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">SCORED <span class="hl g"><i></i>~80% HIGHER</span></div>
+    <div class="cap sm" id="c7b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">THAN <span class="hl"><i></i>JUST THINKING</span></div>
+    <div class="cap sm" id="c8a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">DON'T JUST WRITE IT</div>
+    <div class="cap sm" id="c8b" style="left:50px;top:1320px;font-size:100px;white-space:nowrap">PICK <span class="hl t"><i></i>A FRIEND</span></div>
+    <div class="cap sm" id="c8c" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">TEXT THEM <span class="hl g"><i></i>EVERY FRIDAY</span></div>
+    <div class="cap sm" id="h1" style="left:50px;top:1240px;font-size:100px;white-space:nowrap">FOLLOW <span class="hl g"><i></i>UPWARD HABITS</span></div>
+    <div class="cap sm" id="h2" style="left:50px;top:1390px;font-size:80px;white-space:nowrap">FOR MORE MYTHS YOU WERE SOLD</div>
+  </div>
+  <div class="vig"></div>
+  <div id="flash"></div>
+</div>
+<div id="dbg"><button id="dPlay">Play</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+
+<script>__GSAP__</script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1080,H=1920,DUR=46.88;
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+const SFX=[];const sfx=(k,t,g=1)=>SFX.push([k,+t.toFixed(3),g]);
+const NS_=9;
+const S={};for(let n=1;n<=NS_;n++)S[n]=[(n-1)*1180,-(n-1)*760];
+const home_=n=>[S[n][0]+540,S[n][1]+960];
+const L=(n,x,y)=>[S[n][0]+x,S[n][1]+y];
+const LBL=['THE CLAIM','THE STORY','THE CHECK','A REAL STUDY','5 GROUPS','THE WINNER','THE GAP','YOUR MOVE','UPWARD HABITS'];
+(function(){const bg=$('#bgfx');
+  for(let n=1;n<=NS_;n++){const p=document.createElement('div');p.className='plat'+(n===NS_?' last':'');p.style.left=(S[n][0]-50)+'px';p.style.top=(S[n][1]+1560)+'px';
+    p.innerHTML=`<b>${LBL[n-1]}</b>`;bg.appendChild(p);}
+  for(let i=0;i<100;i++){const d=document.createElement('div');d.className='mote';const s=8+((i*7)%14);
+    d.style.cssText=`left:${-600+((i*733)%15000)}px;top:${-9600+((i*457)%12100)}px;width:${s}px;height:${s}px;background:${['#FFC23D','#FF3B30','#2EC4B6','#F6F1E7'][i%4]};transform:rotate(${i*31}deg)`;bg.prepend(d);}
+})();
+$$('[data-s]').forEach(el=>{const [ox,oy]=S[el.dataset.s];el.style.left=(ox+ +el.dataset.x)+'px';el.style.top=(oy+ +el.dataset.y)+'px';});

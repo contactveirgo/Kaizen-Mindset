@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<!-- Made with the Bang Motion skill v1.19.0 by Bang Tutorial (https://youtube.com/bangtutorial) - MIT - https://github.com/bangtutorial/bang-motion -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You don't need motivation · Morita therapy</title>
+<style>
+@font-face{font-family:"Anton";src:url(data:font/woff2;base64,__ANTON__) format("woff2")}
+:root{--bg:#0E1016;--ink:#0E1016;--paper:#F6F1E7;--red:#FF3B30;--gold:#FFC23D;--teal:#2EC4B6;--blue:#4D7CFE;--milk:#9FD3FF;--pink:#FF8FAB}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(120% 80% at 50% 30%,#1A1F2E 0,#0E1016 70%);font-family:"Anton",Impact,sans-serif;color:var(--paper)}
+#world{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0;will-change:transform}
+#bgfx{position:absolute;left:0;top:0}
+.grid{position:absolute;left:-3000px;top:-11000px;width:20000px;height:16000px;opacity:.10;background-image:linear-gradient(#8FA3C8 2px,transparent 2px),linear-gradient(90deg,#8FA3C8 2px,transparent 2px);background-size:120px 120px}
+.mote{position:absolute;width:14px;height:14px;border-radius:3px;background:var(--gold);opacity:.35}
+.plat{position:absolute;width:1180px;height:5200px;background:linear-gradient(#232A3D,#141824 30%);border-top:10px solid var(--milk);box-shadow:0 -24px 60px rgba(159,211,255,.3)}
+.plat.last{border-top-color:var(--red);box-shadow:0 -24px 60px rgba(255,59,48,.35)}
+.plat b{position:absolute;left:40px;top:28px;font-weight:400;font-size:84px;color:rgba(246,241,231,.18);letter-spacing:.02em}
+.blob{position:absolute;border-radius:50%;opacity:0}
+.obj{position:absolute;opacity:0;will-change:transform}
+.obj>svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+.cap{position:absolute;width:980px;text-align:center;font-size:150px;line-height:.98;text-transform:uppercase;color:var(--paper);opacity:0;text-shadow:0 10px 0 rgba(0,0,0,.35)}
+.cap.sm{font-size:118px}
+.w{display:inline-block;white-space:nowrap;margin:0 .07em;opacity:0;will-change:transform,opacity}
+.hl{position:relative;display:inline-block;padding:0 .12em;color:var(--ink);z-index:0;text-shadow:none}
+.hl i{position:absolute;inset:.06em 0 .0em 0;border-radius:.08em;transform:scaleX(0);transform-origin:0 50%;z-index:-1;background:var(--red)}
+.hl.g i{background:var(--gold)} .hl.t i{background:var(--teal)} .hl.m i{background:var(--milk)} .hl.r{color:var(--paper)}
+.lbl{position:absolute;font-size:64px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;opacity:0}
+.num{position:absolute;text-align:center;white-space:nowrap}
+.anno{position:absolute;overflow:visible;opacity:0}
+.anno *{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#hud{position:absolute;inset:0;pointer-events:none}
+#hudShade{position:absolute;inset:0;background:linear-gradient(rgba(14,16,22,0) 50%,rgba(14,16,22,.85) 68%,rgba(14,16,22,.9));opacity:0}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(85% 60% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#dbg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:none;gap:12px;align-items:center;padding:10px 16px;border-radius:14px;background:rgba(14,16,22,.9);color:#cfd5e3;font:13px system-ui;z-index:50}
+#dbg input{width:360px}#dbg span{font-variant-numeric:tabular-nums;min-width:6ch}
+@font-face{font-family:"KJ";font-weight:900;src:url(data:font/woff2;base64,__JP__) format("woff2")}
+.kj{position:absolute;font-family:"KJ",serif;font-weight:900;writing-mode:vertical-rl;opacity:0;white-space:nowrap}
+#badge{position:absolute;left:50%;top:120px;transform:translateX(-50%);padding:14px 34px 10px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:46px;letter-spacing:.05em;white-space:nowrap;opacity:0;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+#badge b{font-weight:400;color:var(--red)}
+.plat{border-top-color:var(--gold);box-shadow:0 -24px 60px rgba(255,194,61,.28)}
+</style>
+</head>
+<body>
+<svg id="filters" style="position:fixed;width:0;height:0"><defs></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="guy" viewBox="0 0 90 170"><circle cx="45" cy="28" r="24" fill="#F6F1E7"/><path d="M45 55 V115 M45 70 L15 100 M45 70 L75 95 M45 115 L22 165 M45 115 L70 165" stroke="#F6F1E7" stroke-width="14" stroke-linecap="round"/></symbol>
+  <symbol id="guyup" viewBox="0 0 90 170"><circle cx="45" cy="38" r="24" fill="#F6F1E7"/><path d="M45 65 V120 M45 78 L12 30 M45 78 L78 30 M45 120 L22 168 M45 120 L70 168" stroke="#F6F1E7" stroke-width="14" stroke-linecap="round"/></symbol>
+  <symbol id="cloud" viewBox="0 0 400 240"><path d="M80 220 C20 220 0 170 30 135 C10 80 70 45 115 70 C130 15 230 0 260 60 C320 30 390 80 365 140 C400 170 380 220 330 220Z" fill="#5B6684"/><path d="M80 220 C20 220 0 170 30 135 C10 80 70 45 115 70 C130 15 230 0 260 60 C320 30 390 80 365 140 C400 170 380 220 330 220Z" fill="none" stroke="#8FA3C8" stroke-width="10"/></symbol>
+  <symbol id="broom" viewBox="0 0 200 520"><rect x="88" y="0" width="24" height="330" rx="10" fill="#C98B4B"/><path d="M60 320 H140 L190 500 H10Z" fill="#FFC23D"/><path d="M60 320 H140 V350 H60Z" fill="#FF3B30"/><path d="M50 380 L35 495 M80 380 L75 495 M120 380 L125 495 M150 380 L165 495" stroke="#E39B00" stroke-width="8" stroke-linecap="round"/></symbol>
+  <symbol id="weed" viewBox="0 0 160 260"><path d="M80 250 V110" stroke="#3FBF6B" stroke-width="14" stroke-linecap="round"/><path d="M80 150 C30 140 20 90 30 60 C60 70 80 100 80 150Z M80 120 C130 110 140 60 130 30 C100 40 80 70 80 120Z" fill="#3FBF6B"/><path d="M80 250 L60 270 M80 250 L100 272 M80 250 V275" stroke="#C98B4B" stroke-width="8" stroke-linecap="round"/></symbol>
+  <symbol id="book" viewBox="0 0 300 240"><path d="M150 40 C110 10 50 10 10 30 V220 C50 200 110 200 150 230Z" fill="#4D7CFE"/><path d="M150 40 C190 10 250 10 290 30 V220 C250 200 190 200 150 230Z" fill="#2EC4B6"/><path d="M40 70 H120 M40 105 H120 M40 140 H110 M180 70 H260 M180 105 H260 M180 140 H250" stroke="#F6F1E7" stroke-width="10" stroke-linecap="round" opacity=".7"/></symbol>
+  <symbol id="xx" viewBox="0 0 200 200"><path d="M20 20 L180 180 M180 20 L20 180" stroke="#FF3B30" stroke-width="30" stroke-linecap="round"/></symbol>
+  <symbol id="bed" viewBox="0 0 760 380"><rect x="0" y="80" width="40" height="300" rx="10" fill="#C98B4B"/><rect x="720" y="170" width="40" height="210" rx="10" fill="#C98B4B"/><rect x="20" y="220" width="720" height="90" rx="16" fill="#F6F1E7"/><rect x="60" y="160" width="190" height="80" rx="34" fill="#FFFFFF"/><circle cx="160" cy="165" r="52" fill="#F6F1E7" stroke="#0E1016" stroke-width="0"/><path d="M135 170 Q145 160 155 170 M170 170 Q180 160 190 170" stroke="#0E1016" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M220 190 C300 150 640 150 720 190 V280 H220Z" fill="#4D7CFE"/><path d="M260 210 H690 M260 245 H690" stroke="#3A62D6" stroke-width="10"/><rect x="20" y="300" width="720" height="24" fill="#A86B33"/></symbol>
+  <symbol id="seal" viewBox="0 0 300 300"><rect x="15" y="15" width="270" height="270" rx="28" fill="none" stroke="#FF3B30" stroke-width="22"/><text x="150" y="140" text-anchor="middle" font-family="KJ" font-weight="900" font-size="120" fill="#FF3B30">森</text><text x="150" y="262" text-anchor="middle" font-family="KJ" font-weight="900" font-size="120" fill="#FF3B30">田</text></symbol>
+  <symbol id="check" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#2EC4B6"/><path d="M32 62 L52 82 L90 40" stroke="#0E1016" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<div id="stage">
+  <div id="world">
+    <div id="bgfx"><div class="grid"></div></div>
+
+    <!-- S1 hook: motivation battery, crossed out -->
+    <div class="blob" data-s="1" data-x="140" data-y="170" style="width:800px;height:800px;background:radial-gradient(circle,#FF3B30 0,#B71E16 72%)"></div>
+    <div class="obj" id="bat1" data-s="1" data-x="150" data-y="400" style="width:780px;height:390px"><svg viewBox="0 0 780 390"><rect x="10" y="10" width="680" height="370" rx="50" fill="#14161E" stroke="#F6F1E7" stroke-width="20"/><rect x="700" y="130" width="70" height="130" rx="18" fill="#F6F1E7"/><rect id="lvl1" x="40" y="40" width="620" height="310" rx="30" fill="#2EC4B6"/><text x="350" y="232" text-anchor="middle" font-family="Anton" font-size="104" fill="#F6F1E7" style="paint-order:stroke" stroke="#14161E" stroke-width="14">MOTIVATION</text></svg></div>
+    <svg class="anno" id="x1" data-s="1" data-x="150" data-y="280" width="780" height="620" viewBox="0 0 780 620"><path d="M40 40 L740 580 M740 40 L40 580" stroke="#FF3B30" stroke-width="60" style="stroke:#FFC23D"/></svg>
+
+    <!-- S2 a Japanese psychiatrist proved it -->
+    <div class="blob" data-s="2" data-x="190" data-y="150" style="width:700px;height:700px;background:radial-gradient(circle,#E8352B 0,#B71E16 75%)"></div>
+    <div class="obj" id="clip2" data-s="2" data-x="300" data-y="160" style="width:480px;height:640px"><svg viewBox="0 0 480 640"><rect x="0" y="40" width="480" height="600" rx="30" fill="#C98B4B"/><rect x="30" y="80" width="420" height="530" rx="14" fill="#F6F1E7"/><rect x="150" y="10" width="180" height="80" rx="16" fill="#5B6684"/><text x="70" y="190" font-family="Anton" font-size="90" fill="#0E1016">Rx</text><path d="M70 260 H410 M70 320 H380 M70 380 H400 M70 440 H330 M70 500 H390" stroke="#C9C0AF" stroke-width="16" stroke-linecap="round"/></svg></div>
+    <div class="obj" id="stamp2" data-s="2" data-x="330" data-y="420" style="width:420px;height:220px"><svg viewBox="0 0 420 220"><g transform="rotate(-10 210 110)"><rect x="15" y="25" width="390" height="170" rx="18" fill="none" stroke="#FF3B30" stroke-width="16"/><text x="210" y="148" text-anchor="middle" font-family="Anton" font-size="110" fill="#FF3B30">PROVEN</text></g></svg></div>
+    <div class="num" id="yr2" data-s="2" data-x="0" data-y="380" style="width:1080px;font-size:200px;color:var(--gold);opacity:0;text-shadow:0 12px 0 rgba(0,0,0,.4)">2026</div>
+
+    <!-- S3 Shoma Morita, Tokyo 1919 -->
+    <div class="blob" data-s="3" data-x="90" data-y="130" style="width:900px;height:900px;background:#2A2235"></div>
+    <div class="obj" id="por3" data-s="3" data-x="170" data-y="250" style="width:520px;height:640px"><svg viewBox="0 0 520 640"><rect width="520" height="640" rx="20" fill="#E9DCC0"/><rect x="24" y="24" width="472" height="592" rx="10" fill="#C9B48A"/>
+      <path d="M90 616 C90 470 170 430 260 430 C350 430 430 470 430 616Z" fill="#1C1F2B"/><path d="M225 432 L260 520 L295 432Z" fill="#F6F1E7"/><path d="M252 450 L268 450 L262 540 L258 540Z" fill="#14161E"/>
+      <rect x="225" y="360" width="70" height="80" fill="#E8C49A"/><ellipse cx="260" cy="270" rx="120" ry="140" fill="#F0CFA4"/><path d="M140 250 C140 140 200 120 260 120 C320 120 380 140 380 250 C370 190 330 170 260 170 C190 170 150 190 140 250Z" fill="#2A2A30"/>
+      <circle cx="210" cy="275" r="38" fill="none" stroke="#14161E" stroke-width="9"/><circle cx="310" cy="275" r="38" fill="none" stroke="#14161E" stroke-width="9"/><path d="M248 275 H272" stroke="#14161E" stroke-width="9"/><circle cx="210" cy="278" r="8" fill="#14161E"/><circle cx="310" cy="278" r="8" fill="#14161E"/>
+      <path d="M205 345 C225 330 245 335 260 345 C275 335 295 330 315 345 C295 360 275 352 260 350 C245 352 225 360 205 345Z" fill="#2A2A30"/></svg></div>
+    <div class="kj" id="kj3" data-s="3" data-x="740" data-y="260" style="font-size:150px;color:var(--red);line-height:1">森田正馬</div>
+    <div class="obj" id="pin3" data-s="3" data-x="560" data-y="690" style="width:440px;height:360px"><svg viewBox="0 0 440 360"><rect x="0" y="150" width="440" height="200" rx="24" fill="#F6F1E7"/><circle cx="110" cy="250" r="64" fill="#FF3B30"/><text x="300" y="295" text-anchor="middle" font-family="KJ" font-weight="900" font-size="110" fill="#0E1016">東京</text><path d="M110 0 C50 0 20 45 20 90 C20 150 110 230 110 230 C110 230 200 150 200 90 C200 45 170 0 110 0Z" fill="#FFC23D" transform="translate(0 -40) scale(.9)"/><circle cx="99" cy="42" r="30" fill="#14161E"/></svg></div>
+
+    <!-- S4 patients: anxious, stuck, waiting to feel ready -->
+    <div class="blob" data-s="4" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div class="obj pt4" data-s="4" data-x="200" data-y="580" style="width:150px;height:283px"><svg viewBox="0 0 90 170"><use href="#guy"/></svg></div>
+    <div class="obj pt4" data-s="4" data-x="465" data-y="560" style="width:150px;height:283px"><svg viewBox="0 0 90 170"><use href="#guy"/></svg></div>
+    <div class="obj pt4" data-s="4" data-x="730" data-y="580" style="width:150px;height:283px"><svg viewBox="0 0 90 170"><use href="#guy"/></svg></div>
+    <div class="obj cl4" data-s="4" data-x="165" data-y="420" style="width:220px;height:132px"><svg viewBox="0 0 400 240"><use href="#cloud"/></svg></div>
+    <div class="obj cl4" data-s="4" data-x="430" data-y="400" style="width:220px;height:132px"><svg viewBox="0 0 400 240"><use href="#cloud"/></svg></div>
+    <div class="obj cl4" data-s="4" data-x="695" data-y="420" style="width:220px;height:132px"><svg viewBox="0 0 400 240"><use href="#cloud"/></svg></div>
+    <div class="obj" id="load4" data-s="4" data-x="140" data-y="230" style="width:800px;height:150px"><svg viewBox="0 0 800 150"><rect x="5" y="40" width="790" height="100" rx="50" fill="#14161E" stroke="#F6F1E7" stroke-width="10"/><rect id="bar4" x="20" y="55" width="0" height="70" rx="35" fill="#FFC23D"/><text x="400" y="28" text-anchor="middle" font-family="Anton" font-size="34" fill="#8FA3C8" letter-spacing="4">FEELING READY...</text><text id="pct4" x="400" y="112" text-anchor="middle" font-family="Anton" font-size="60" fill="#F6F1E7">0%</text></svg></div>
+
+    <!-- S5 bed for a week -->
+    <div class="blob" data-s="5" data-x="90" data-y="150" style="width:900px;height:900px;background:#1E2A44"></div>
+    <div class="obj" id="bed5" data-s="5" data-x="160" data-y="680" style="width:760px;height:380px"><svg viewBox="0 0 760 380"><use href="#bed"/></svg></div>
+    <div class="obj" id="days5" data-s="5" data-x="250" data-y="530" style="width:580px;height:120px"><svg viewBox="0 0 580 120"></svg></div>
+    <div class="obj" id="book5" data-s="5" data-x="150" data-y="250" style="width:340px;height:272px"><svg viewBox="0 0 300 240"><use href="#book"/></svg><svg class="xo" viewBox="0 0 200 200" style="position:absolute;left:40px;top:-10px;width:260px;height:260px;opacity:0"><use href="#xx"/></svg></div>
+    <div class="obj" id="vis5" data-s="5" data-x="630" data-y="220" style="width:170px;height:320px"><svg viewBox="0 0 90 170"><use href="#guy"/></svg><svg class="xo" viewBox="0 0 200 200" style="position:absolute;left:-45px;top:30px;width:260px;height:260px;opacity:0"><use href="#xx"/></svg></div>
+
+    <!-- S6 begging to do anything -->
+    <div class="blob" data-s="6" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#3A2050 0,#2A1838 75%)"></div>
+    <div class="obj" id="bed6" data-s="6" data-x="160" data-y="640" style="width:760px;height:380px"><svg viewBox="0 0 760 380"><use href="#bed"/></svg></div>
+    <div class="obj" id="up6" data-s="6" data-x="400" data-y="380" style="width:230px;height:434px"><svg viewBox="0 0 90 170"><use href="#guyup"/></svg></div>
+    <div class="num ex6" data-s="6" data-x="190" data-y="280" style="font-size:230px;color:var(--gold);opacity:0">!</div>
+    <div class="num ex6" data-s="6" data-x="790" data-y="250" style="font-size:230px;color:var(--gold);opacity:0">!</div>
+    <div class="num ex6" data-s="6" data-x="700" data-y="500" style="font-size:150px;color:var(--red);opacity:0">!</div>
+
+    <!-- S7 chores: sweep, weeds -->
+    <div class="blob" data-s="7" data-x="90" data-y="150" style="width:900px;height:900px;background:#1F3A2E"></div>
+    <div class="obj" id="yard7" data-s="7" data-x="40" data-y="840" style="width:1000px;height:120px"><svg viewBox="0 0 1000 120"><rect width="1000" height="120" rx="20" fill="#6B4A2A"/><rect width="1000" height="30" rx="10" fill="#3FBF6B"/></svg></div>
+    <div class="obj" id="guy7" data-s="7" data-x="180" data-y="500" style="width:180px;height:340px"><svg viewBox="0 0 90 170"><use href="#guy"/></svg></div>
+    <div class="obj" id="broom7" data-s="7" data-x="300" data-y="420" style="width:170px;height:442px"><svg viewBox="0 0 200 520"><use href="#broom"/></svg></div>
+    <div class="obj lf7" data-s="7" data-x="470" data-y="800" style="width:50px;height:34px"><svg viewBox="0 0 50 34"><ellipse cx="25" cy="17" rx="24" ry="14" fill="#E39B00"/></svg></div>
+    <div class="obj lf7" data-s="7" data-x="520" data-y="810" style="width:50px;height:34px"><svg viewBox="0 0 50 34"><ellipse cx="25" cy="17" rx="24" ry="14" fill="#FF3B30"/></svg></div>
+    <div class="obj lf7" data-s="7" data-x="560" data-y="796" style="width:50px;height:34px"><svg viewBox="0 0 50 34"><ellipse cx="25" cy="17" rx="24" ry="14" fill="#FFC23D"/></svg></div>
+    <div class="obj wd7" data-s="7" data-x="640" data-y="610" style="width:130px;height:211px"><svg viewBox="0 0 160 260"><use href="#weed"/></svg></div>
+    <div class="obj wd7" data-s="7" data-x="770" data-y="630" style="width:120px;height:195px"><svg viewBox="0 0 160 260"><use href="#weed"/></svg></div>
+    <div class="obj wd7" data-s="7" data-x="890" data-y="615" style="width:125px;height:203px"><svg viewBox="0 0 160 260"><use href="#weed"/></svg></div>
+
+    <!-- S8 worry still there, hands kept working -->
+    <div class="blob" data-s="8" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div class="obj" id="guy8" data-s="8" data-x="380" data-y="560" style="width:180px;height:340px"><svg viewBox="0 0 90 170"><use href="#guy"/></svg></div>
+    <div class="obj" id="broom8" data-s="8" data-x="500" data-y="480" style="width:170px;height:442px"><svg viewBox="0 0 200 520"><use href="#broom"/></svg></div>
+    <div class="obj" id="cloud8" data-s="8" data-x="250" data-y="200" style="width:460px;height:276px"><svg viewBox="0 0 400 240"><use href="#cloud"/></svg></div>
+    <svg class="anno" id="rain8" data-s="8" data-x="290" data-y="440" width="380" height="200" viewBox="0 0 380 200"><g stroke="#9FD3FF" stroke-width="10"><path d="M30 0 L10 60 M110 20 L90 80 M190 0 L170 60 M270 20 L250 80 M350 0 L330 60 M70 100 L50 160 M150 110 L130 170 M230 100 L210 160 M310 110 L290 170"/></g></svg>
+    <div class="obj ck8" data-s="8" data-x="770" data-y="300" style="width:130px;height:130px"><svg viewBox="0 0 120 120"><use href="#check"/></svg></div>
+    <div class="obj ck8" data-s="8" data-x="800" data-y="470" style="width:130px;height:130px"><svg viewBox="0 0 120 120"><use href="#check"/></svg></div>
+    <div class="obj ck8" data-s="8" data-x="770" data-y="640" style="width:130px;height:130px"><svg viewBox="0 0 120 120"><use href="#check"/></svg></div>
+
+    <!-- S9 the lesson: old order vs Morita order -->
+    <div class="blob" data-s="9" data-x="90" data-y="150" style="width:900px;height:900px;background:#2B2A1E"></div>
+    <div class="obj" id="old9" data-s="9" data-x="140" data-y="140" style="width:800px;height:380px"><svg viewBox="0 0 800 380"><rect width="800" height="380" rx="30" fill="#F6F1E7"/><text x="400" y="80" text-anchor="middle" font-family="Anton" font-size="56" fill="#8A93A8">THE USUAL WAY</text><text x="60" y="200" font-family="Anton" font-size="84" fill="#0E1016">1. FEEL READY</text><text x="60" y="320" font-family="Anton" font-size="84" fill="#0E1016">2. THEN ACT</text></svg></div>
+    <svg class="anno" id="strike9" data-s="9" data-x="120" data-y="130" width="840" height="400" viewBox="0 0 840 400"><path d="M30 370 L810 30" stroke="#FF3B30" stroke-width="40"/></svg>
+    <div class="obj" id="new9" data-s="9" data-x="140" data-y="520" style="width:800px;height:430px"><svg viewBox="0 0 800 430"><rect width="800" height="430" rx="30" fill="#FFC23D"/><text x="400" y="80" text-anchor="middle" font-family="Anton" font-size="56" fill="#8A6A00">THE MORITA WAY</text><text x="170" y="210" font-family="Anton" font-size="96" fill="#0E1016">FEEL IT</text><text x="170" y="350" font-family="Anton" font-size="96" fill="#0E1016">DO IT ANYWAY</text>
+      <g class="ck9"><circle cx="95" cy="175" r="45" fill="#0E1016"/><path d="M72 177 L89 194 L120 158" stroke="#FFC23D" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g class="ck9"><circle cx="95" cy="315" r="45" fill="#0E1016"/><path d="M72 317 L89 334 L120 298" stroke="#FFC23D" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
+
+    <!-- S10 arugamama -->
+    <div class="blob" data-s="10" data-x="90" data-y="130" style="width:900px;height:900px;background:#F1E8D6"></div>
+    <svg class="anno" id="enso10" data-s="10" data-x="140" data-y="180" width="800" height="800" viewBox="0 0 800 800"><path id="ensoP" d="M470 80 C640 110 730 260 710 420 C690 590 540 720 380 715 C200 710 80 570 85 400 C90 230 220 95 400 85" stroke="#14161E" stroke-width="54" style="opacity:.92"/></svg>
+    <div class="kj" id="kj10" data-s="10" data-x="480" data-y="285" style="font-size:120px;color:var(--red);line-height:1">あるがまま</div>
+
+    <!-- S11 feelings are weather -->
+    <div class="blob" data-s="11" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#2F6BD8 0,#1B3C86 75%)"></div>
+    <div class="obj" id="sun11" data-s="11" data-x="700" data-y="200" style="width:220px;height:220px"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="70" fill="#FFC23D"/><g stroke="#FFC23D" stroke-width="14" stroke-linecap="round"><path d="M110 10 V25 M110 195 V210 M10 110 H25 M195 110 H210 M39 39 L50 50 M170 170 L181 181 M39 181 L50 170 M170 50 L181 39"/></g></svg></div>
+    <div class="obj" id="cloud11" data-s="11" data-x="140" data-y="200" style="width:420px;height:252px"><svg viewBox="0 0 400 240"><use href="#cloud"/></svg></div>
+    <svg class="anno" id="rain11" data-s="11" data-x="170" data-y="440" width="380" height="200" viewBox="0 0 380 200"><g stroke="#9FD3FF" stroke-width="10"><path d="M30 0 L10 60 M110 20 L90 80 M190 0 L170 60 M270 20 L250 80 M350 0 L330 60 M70 100 L50 160 M150 110 L130 170 M230 100 L210 160 M310 110 L290 170"/></g></svg>
+    <div class="obj" id="walk11" data-s="11" data-x="440" data-y="640" style="width:200px;height:378px"><svg viewBox="0 0 90 170"><use href="#guy"/></svg></div>
+    <div class="obj" id="steps11" data-s="11" data-x="140" data-y="1000" style="width:800px;height:40px"><svg viewBox="0 0 800 40"><g fill="#FFC23D"><rect x="0" y="10" width="80" height="20" rx="10"/><rect x="180" y="10" width="80" height="20" rx="10"/><rect x="360" y="10" width="80" height="20" rx="10"/><rect x="540" y="10" width="80" height="20" rx="10"/><rect x="720" y="10" width="80" height="20" rx="10"/></g></svg></div>
+
+    <!-- S12 feel it, do it anyway, that's Morita -->
+    <div class="blob" data-s="12" data-x="140" data-y="170" style="width:800px;height:800px;background:radial-gradient(circle,#F6F1E7 0,#E9DCC0 70%)"></div>
+    <div class="obj" id="cl12" data-s="12" data-x="130" data-y="380" style="width:380px;height:228px"><svg viewBox="0 0 400 240"><use href="#cloud"/></svg></div>
+    <div class="obj" id="ck12" data-s="12" data-x="640" data-y="330" style="width:300px;height:300px"><svg viewBox="0 0 120 120"><use href="#check"/></svg></div>
+    <div class="obj" id="seal12" data-s="12" data-x="315" data-y="380" style="width:450px;height:450px"><svg viewBox="0 0 300 300"><use href="#seal"/></svg></div>
+
+    <!-- S13 Upward Habits CTA -->
+    <div class="blob" id="sun" data-s="13" data-x="40" data-y="80" style="width:1000px;height:1000px;background:radial-gradient(circle,#FFD56B 0,#FFC23D 55%,#E39B00 100%);box-shadow:0 0 220px 60px rgba(255,194,61,.45)"></div>
+    <div class="obj" id="logo13" data-s="13" data-x="240" data-y="230" style="width:600px;height:600px"><svg viewBox="0 0 600 600"><path d="M60 540 H200 V420 H330 V300 H460 V180 H560 V560 H60Z" fill="#0E1016"/><path d="M120 400 L470 70" stroke="#FF3B30" stroke-width="44" stroke-linecap="round"/><path d="M360 60 H490 V190" stroke="#FF3B30" stroke-width="44" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+
+  <div id="hud">
+    <div id="hudShade"></div>
+    <div id="badge">OLD METHODS THAT STILL WORK <b>#1</b></div>
+    <div class="cap" id="c1a" style="left:50px;top:1160px">YOU DON'T NEED</div>
+    <div class="cap" id="c1b" style="left:50px;top:1320px;font-size:190px"><span class="hl"><i></i>MOTIVATION</span></div>
+    <div class="cap sm" id="c2a" style="left:50px;top:1180px">A JAPANESE <span class="hl"><i></i>PSYCHIATRIST</span></div>
+    <div class="cap" id="c2b" style="left:50px;top:1180px">PROVED IT</div>
+    <div class="cap sm" id="c2c" style="left:50px;top:1330px">OVER <span class="hl g"><i></i>100 YEARS</span> AGO</div>
+    <div class="cap" id="c3a" style="left:50px;top:1180px"><span class="hl g"><i></i>SHOMA MORITA</span></div>
+    <div class="cap sm" id="c3b" style="left:50px;top:1340px">TOKYO, <span class="hl"><i></i>1919</span></div>
+    <div class="cap sm" id="c4a" style="left:50px;top:1180px">HIS PATIENTS WERE</div>
+    <div class="cap" id="c4b" style="left:50px;top:1320px"><span class="hl m"><i></i>ANXIOUS</span></div>
+    <div class="cap" id="c4c" style="left:50px;top:1180px"><span class="hl"><i></i>STUCK</span></div>
+    <div class="cap sm" id="c4d" style="left:50px;top:1180px">ALWAYS WAITING</div>
+    <div class="cap sm" id="c4e" style="left:50px;top:1320px">TO <span class="hl g"><i></i>FEEL READY</span></div>
+    <div class="cap sm" id="c5a" style="left:50px;top:1180px">SO HE DID SOMETHING</div>
+    <div class="cap" id="c5b" style="left:50px;top:1320px"><span class="hl"><i></i>STRANGE</span></div>
+    <div class="cap sm" id="c5c" style="left:50px;top:1180px">BED FOR <span class="hl m"><i></i>A WEEK</span></div>
+    <div class="cap" id="c5d" style="left:50px;top:1180px">NO BOOKS.</div>
+    <div class="cap" id="c5e" style="left:50px;top:1180px">NO VISITORS.</div>
+    <div class="cap" id="c5f" style="left:50px;top:1180px;font-size:200px"><span class="hl"><i></i>NOTHING.</span></div>
+    <div class="cap sm" id="c6a" style="left:50px;top:1180px">SOON THEY WERE</div>
+    <div class="cap sm" id="c6b" style="left:50px;top:1320px"><span class="hl g"><i></i>BEGGING</span> TO DO SOMETHING</div>
+    <div class="cap" id="c6c" style="left:50px;top:1220px;font-size:210px"><span class="hl"><i></i>ANYTHING!</span></div>
+    <div class="cap sm" id="c7a" style="left:50px;top:1180px">SIMPLE <span class="hl t"><i></i>CHORES</span></div>
+    <div class="cap sm" id="c7b" style="left:50px;top:1180px">SWEEP THE <span class="hl g"><i></i>YARD</span></div>
+    <div class="cap sm" id="c7c" style="left:50px;top:1180px">PULL THE <span class="hl t"><i></i>WEEDS</span></div>
+    <div class="cap sm" id="c8a" style="left:50px;top:1180px">THEY NOTICED <span class="hl g"><i></i>SOMETHING</span></div>
+    <div class="cap sm" id="c8b" style="left:50px;top:1180px">THE WORRY WAS</div>
+    <div class="cap" id="c8c" style="left:50px;top:1320px"><span class="hl m"><i></i>STILL THERE</span></div>
+    <div class="cap sm" id="c8d" style="left:50px;top:1180px">BUT THEIR HANDS</div>
+    <div class="cap" id="c8e" style="left:50px;top:1320px"><span class="hl t"><i></i>KEPT WORKING</span></div>
+    <div class="cap sm" id="c9a" style="left:50px;top:1180px">THAT WAS <span class="hl g"><i></i>THE LESSON</span></div>
+    <div class="cap sm" id="c9b" style="left:50px;top:1180px">DON'T FIX YOUR</div>
+    <div class="cap sm" id="c9c" style="left:50px;top:1320px"><span class="hl"><i></i>FEELINGS</span> FIRST</div>
+    <div class="cap" id="c9d" style="left:50px;top:1180px">FEEL THEM</div>
+    <div class="cap sm" id="c9e" style="left:50px;top:1330px">AND <span class="hl g"><i></i>DO THE TASK</span> ANYWAY</div>
+    <div class="cap sm" id="c10a" style="left:50px;top:1180px">HE CALLED IT</div>
+    <div class="cap" id="c10b" style="left:50px;top:1320px"><span class="hl"><i></i>ARUGAMAMA</span></div>
+    <div class="cap sm" id="c10c" style="left:50px;top:1180px">ACCEPT THINGS</div>
+    <div class="cap sm" id="c10d" style="left:50px;top:1320px"><span class="hl g"><i></i>AS THEY ARE</span></div>
+    <div class="cap sm" id="c11a" style="left:50px;top:1180px">STOP WAITING TO</div>
+    <div class="cap" id="c11b" style="left:50px;top:1320px"><span class="hl"><i></i>FEEL LIKE IT</span></div>
+    <div class="cap sm" id="c11c" style="left:50px;top:1180px">FEELINGS ARE</div>
+    <div class="cap" id="c11d" style="left:50px;top:1320px"><span class="hl m"><i></i>WEATHER</span></div>
+    <div class="cap sm" id="c11e" style="left:50px;top:1180px">YOUR ACTIONS</div>
+    <div class="cap" id="c11f" style="left:50px;top:1320px"><span class="hl g"><i></i>ARE YOURS</span></div>
+    <div class="cap" id="c12a" style="left:50px;top:1180px">FEEL IT.</div>
+    <div class="cap" id="c12b" style="left:50px;top:1330px"><span class="hl"><i></i>DO IT ANYWAY.</span></div>
+    <div class="cap" id="c12c" style="left:50px;top:1220px">THAT'S <span class="hl"><i></i>MORITA</span></div>
+    <div class="cap sm" id="h1" style="left:50px;top:1100px">FOLLOW <span class="hl g"><i></i>UPWARD HABITS</span></div>
+    <div class="cap sm" id="h2" style="left:50px;top:1390px;font-size:92px">FOR MORE OLD METHODS THAT STILL WORK</div>
+  </div>
+  <div class="vig"></div>
+  <div id="flash"></div>
+</div>
+<div id="dbg"><button id="dPlay">Play</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+
+<script>__GSAP__</script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1080,H=1920,DUR=52.6;
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+const SFX=[];const sfx=(k,t,g=1)=>SFX.push([k,+t.toFixed(3),g]);
+const NS_=13;
+const S={};for(let n=1;n<=NS_;n++)S[n]=[(n-1)*1180,-(n-1)*760];
+const home_=n=>[S[n][0]+540,S[n][1]+960];
+const L=(n,x,y)=>[S[n][0]+x,S[n][1]+y];
+const LBL=['NO MOTIVATION','THE DOCTOR','TOKYO · 1919','THE PATIENTS','THE BED','DAY 7','THE CHORES','THE DISCOVERY','THE LESSON','ARUGAMAMA','THE WEATHER','DO IT ANYWAY','UPWARD HABITS'];
+(function(){const bg=$('#bgfx');
+  for(let n=1;n<=NS_;n++){const p=document.createElement('div');p.className='plat'+(n===NS_?' last':'');p.style.left=(S[n][0]-50)+'px';p.style.top=(S[n][1]+1560)+'px';
+    p.innerHTML=`<b>${LBL[n-1]}</b>`;bg.appendChild(p);}
+  for(let i=0;i<100;i++){const d=document.createElement('div');d.className='mote';const s=8+((i*7)%14);
+    d.style.cssText=`left:${-600+((i*733)%16000)}px;top:${-10400+((i*457)%12900)}px;width:${s}px;height:${s}px;background:${['#9FD3FF','#FF3B30','#FFC23D','#F6F1E7'][i%4]};transform:rotate(${i*31}deg)`;bg.prepend(d);}
+})();
+$$('[data-s]').forEach(el=>{const [ox,oy]=S[el.dataset.s];el.style.left=(ox+ +el.dataset.x)+'px';el.style.top=(oy+ +el.dataset.y)+'px';});
+(function(){const dv=$('#days5 svg');'1234567'.split('').forEach((c,i)=>dv.insertAdjacentHTML('beforeend',`<g class="day5" transform="translate(${i*82} 0)" style="opacity:0"><rect width="72" height="110" rx="12" fill="#F6F1E7"/><text x="36" y="52" text-anchor="middle" font-family="Anton" font-size="44" fill="#0E1016">${c}</text><path d="M18 76 L32 92 L56 62" stroke="#FF3B30" stroke-width="10" fill="none" stroke-linecap="round"/></g>`));})();
+/* directional motion blur */
+const defs=$('#filters defs');let fc=0;
+function makeBlur(){const id='mb'+(fc++),NS='http://www.w3.org/2000/svg';const f=document.createElementNS(NS,'filter');f.id=id;
+  f.setAttribute('x','-70%');f.setAttribute('y','-70%');f.setAttribute('width','240%');f.setAttribute('height','240%');
+  const g=document.createElementNS(NS,'feGaussianBlur');g.setAttribute('stdDeviation','0 0');f.appendChild(g);defs.appendChild(f);return {url:`url(#${id})`,node:g};}
+function blurTween(tl,targets,at,from,to,dur,{ease='power3.out',ax=1,ay=.08}={}){const b=makeBlur(),o={v:from};tl.set(targets,{filter:b.url},at);
+  tl.to(o,{v:to,duration:dur,ease,onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v*ax).toFixed(2)} ${(o.v*ay).toFixed(2)}`);}},at);tl.set(targets,{filter:'none'},at+dur);}
+const VERT={ax:.1,ay:1},HORZ={ax:1,ay:.1};
+
+/* split captions into words */
+$$('.cap').forEach(el=>{const out=[];el.childNodes.forEach(n=>{if(n.nodeType===3){n.textContent.split(/\s+/).filter(Boolean).forEach(w=>{const s=document.createElement('span');s.className='w';s.textContent=w;out.push(s);});}
+  else{const s=document.createElement('span');s.className='w';s.appendChild(n.cloneNode(true));out.push(s);}});el.textContent='';out.forEach(s=>el.appendChild(s));});
+
+const tl=gsap.timeline({paused:true});const rig=$('#world');
+const words=el=>$$('.w',el);
+const say=(sel,at,{dur=.42,st=.07,mode='pop'}={})=>{const el=$(sel),ws=words(el);tl.set(el,{opacity:1},at);
+  tl.fromTo(ws,{opacity:0,scale:1.6,yPercent:-20},{opacity:1,scale:1,yPercent:0,duration:dur,ease:'back.out(2.2)',stagger:st,immediateRender:false},at);
+  blurTween(tl,el,at,16,0,dur+st*ws.length,VERT);sfx('tick',at,.5);
+  $$('.hl i',el).forEach((h,i)=>{const t=at+st*ws.length+.05+i*.2;tl.fromTo(h,{scaleX:0},{scaleX:1,duration:.3,ease:'power3.out',immediateRender:false},t);sfx('swish',t,.5);});};
+const unsay=(sel,at,{dur=.22}={})=>{const el=$(sel),ws=words(el);tl.to(ws,{opacity:0,scale:.8,yPercent:30,duration:dur,ease:'power2.in',stagger:.015},at);tl.set(el,{opacity:0},at+dur+.15);};
+let fseed=0;
+const fly=(sel,at,{from={x:0,y:500,rotate:10,scale:.9},dur=.8,ease='back.out(1.4)',float=true,amp=18,snd='pop'}={})=>{const els=typeof sel==='string'?$$(sel):[sel];els.forEach(el=>{
+  tl.fromTo(el,{opacity:0,...from},{opacity:1,x:0,y:0,rotate:0,scale:1,duration:dur,ease,immediateRender:false},at);
+  blurTween(tl,el,at,30,0,dur*.6,Math.abs(from.x||0)>Math.abs(from.y||0)?HORZ:VERT);
+  if(float){const k=(fseed++%5);tl.to(el,{y:-amp,rotate:k%2?1.4:-1.4,duration:1.3+k*.11,ease:'sine.inOut',yoyo:true,repeat:-1},at+dur);}});
+  if(snd)sfx(snd,at+.05,.8);};
+const show=(sel,at,d=.35)=>tl.fromTo(sel,{opacity:0,y:20},{opacity:1,y:0,duration:d,ease:'power3.out',immediateRender:false},at);
+const hide=(sel,at,d=.25)=>tl.to(sel,{opacity:0,duration:d},at);
+const draw=(sel,at,dur=.5)=>{const p=$(sel);tl.set(p,{opacity:1},at);const o={v:0};tl.set(p,{clipPath:'inset(0 100% 0 0)'},0);
+  tl.to(o,{v:1,duration:dur,ease:'power2.inOut',onUpdate(){p.style.clipPath=`inset(-40px ${(1-o.v)*100}% -40px -40px)`;}},at);};
+const blob=(n,at)=>tl.fromTo(`.blob[data-s="${n}"]`,{opacity:0,scale:.2},{opacity:1,scale:1,duration:.9,ease:'back.out(1.3)',immediateRender:false},at);
+const count=(sel,at,dur,fn)=>{const el=$(sel),o={v:0};tl.to(o,{v:1,duration:dur,ease:'none',onUpdate(){el.textContent=fn(o.v);}},at);tl.call(()=>{el.textContent=fn(0)},null,0);};
+
+/* camera + shake (deterministic: sine of timeline time) */
+const C={x:540,y:960,z:1},K={a:0};
+function applyCam(){const t=tl.time(),sx=K.a*Math.sin(t*97),sy=K.a*Math.cos(t*83);
+  rig.style.transform=`translate(${540-C.x*C.z+sx}px,${960-C.y*C.z+sy}px) scale(${C.z})`;}
+const look=(at,x,y,z,dur=1.2,ease='sine.inOut')=>tl.to(C,{x,y,z,duration:dur,ease},at);
+const travel=(at,n,{dur=.7,z=1.05}={})=>{const [x,y]=home_(n);tl.to(C,{x,y,z,duration:dur,ease:'expo.inOut'},at);
+  const b=makeBlur();tl.set(rig,{filter:b.url},at);const o={v:0};
+  tl.to(o,{keyframes:[{v:24,duration:dur/2,ease:'power2.in'},{v:0,duration:dur/2,ease:'power2.out'}],onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v).toFixed(2)} ${(o.v*.64).toFixed(2)}`);}},at);
+  tl.set(rig,{filter:'none'},at+dur);sfx('whoosh',at+dur*.15,1);};
+const shake=(at,a=18,d=.45)=>{tl.set(K,{a},at);tl.to(K,{a:0,duration:d,ease:'power2.out'},at);};
+const breath=(a,b,z)=>tl.to(C,{z,duration:b-a,ease:'sine.inOut'},a);
+tl.eventCallback('onUpdate',applyCam);
+
+/* background life */
+tl.fromTo('#bgfx .mote',{y:0},{y:-900,rotate:'+=180',duration:DUR,ease:'none'},0);
+tl.to('#bgfx .grid',{x:-120,y:120,duration:DUR,ease:'none'},0);
+const badgeIn=at=>{tl.fromTo('#badge',{opacity:0,y:-80,scale:.7},{opacity:1,y:0,scale:1,duration:.45,ease:'back.out(2)',immediateRender:false},at);sfx('swoosh',at,.6);};
+
+/* ===== S1 0–1.55 · HOOK: you don't need motivation ===== */
+{const [x,y]=home_(1);tl.set(C,{x,y:y-120,z:1.35},0);}
+tl.fromTo('#bat1',{opacity:0,scale:3.4,rotate:-12},{opacity:1,scale:1,rotate:0,duration:.3,ease:'power4.in',immediateRender:false},0.0);
+blurTween(tl,'#bat1',0,30,0,.32,VERT);
+sfx('boom',0.28,1);shake(0.31,28,.6);
+tl.fromTo('#flash',{opacity:0},{opacity:.55,duration:.04,immediateRender:false},0.3);tl.to('#flash',{opacity:0,duration:.35},0.34);
+blob(1,0.31);
+say('#c1a',0.1,{st:.05});
+say('#c1b',0.62,{dur:.3});
+tl.fromTo('#lvl1',{attr:{width:620}},{attr:{width:40},duration:.45,ease:'power2.in',immediateRender:false},0.55);
+tl.to('#lvl1',{attr:{fill:'#FF3B30'},duration:.15},0.85);
+for(let i=0;i<4;i++)sfx('tick2',0.58+i*.1,.4);
+draw('#x1',1.02,.22);sfx('slash',1.0,1);sfx('impact',1.12,.9);shake(1.14,22,.4);
+tl.to('#bat1',{rotate:-6,duration:.08,yoyo:true,repeat:3},1.14);
+look(0.35,...home_(1),1.02,.9,'power2.inOut');
+unsay('#c1a',1.42);unsay('#c1b',1.42);
+badgeIn(1.5);
+
+/* ===== S2 1.55–5.45 · a Japanese psychiatrist proved it, 100+ years ago ===== */
+travel(1.45,2,{dur:.5,z:1.06});
+blob(2,1.6);
+say('#c2a',1.66);
+fly('#clip2',1.75,{from:{x:0,y:600,rotate:12,scale:.6},amp:10,snd:'page'});
+unsay('#c2a',3.0);
+say('#c2b',3.12,{dur:.3});
+tl.fromTo('#stamp2',{opacity:0,scale:3,rotate:-20},{opacity:1,scale:1,rotate:0,duration:.22,ease:'power4.in',immediateRender:false},3.22);
+sfx('impact',3.44,1);shake(3.46,20,.4);
+tl.fromTo('#flash',{opacity:0},{opacity:.3,duration:.04,immediateRender:false},3.44);tl.to('#flash',{opacity:0,duration:.25},3.48);
+look(3.1,...L(2,540,700),1.12,.5,'power3.out');
+say('#c2c',3.96);
+tl.to('#clip2',{opacity:.35,duration:.3},4.0);tl.to('#stamp2',{opacity:.35,duration:.3},4.0);
+tl.fromTo('#yr2',{opacity:0,scale:.5},{opacity:1,scale:1,duration:.3,ease:'back.out(2)',immediateRender:false},4.0);sfx('pop',4.0,.7);
+count('#yr2',4.1,1.0,v=>String(Math.round(2026-107*Math.pow(v,.7))));
+for(let i=0;i<8;i++)sfx('tick',4.1+i*.12,.35);
+tl.to('#yr2',{scale:1.25,color:'#FF3B30',duration:.15,yoyo:true,repeat:1},5.1);sfx('ding',5.1,.6);
+look(4.0,...L(2,540,760),1.04,1.0,'power2.inOut');
+
+/* ===== S3 5.45–8.95 · Shoma Morita, Tokyo 1919 ===== */
+unsay('#c2b',5.35);unsay('#c2c',5.35);
+travel(5.4,3,{dur:.5,z:1.06});
+blob(3,5.55);
+fly('#por3',5.6,{from:{x:-500,y:0,rotate:-15,scale:.6},amp:8,snd:'whoosh'});
+say('#c3a',6.12);
+tl.fromTo('#kj3',{opacity:0,y:-120},{opacity:1,y:0,duration:.6,ease:'power3.out',immediateRender:false},6.3);
+blurTween(tl,'#kj3',6.3,20,0,.5,VERT);sfx('brush',6.3,.9);
+fly('#pin3',7.28,{from:{x:0,y:-700,rotate:0,scale:.8},ease:'bounce.out',float:false,snd:null});sfx('impact',7.75,.7);
+say('#c3b',7.3);
+look(7.2,...L(3,600,900),1.0,1.0,'power2.inOut');
+
+/* ===== S4 8.95–13.3 · anxious, stuck, waiting to feel ready ===== */
+unsay('#c3a',8.85);unsay('#c3b',8.85);
+travel(8.9,4,{dur:.5,z:1.06});
+blob(4,9.05);
+$$('.pt4').forEach((el,i)=>fly(el,9.12+i*.1,{from:{x:0,y:500,rotate:0,scale:.5},amp:6,snd:i===1?'pop':null}));
+say('#c4a',9.15);
+say('#c4b',9.92);
+$$('.cl4').forEach((el,i)=>{fly(el,9.95+i*.08,{from:{x:0,y:-300,rotate:0,scale:.3},amp:8,snd:null});});sfx('whoosh',9.95,.6);
+tl.to('.pt4',{x:6,duration:.05,yoyo:true,repeat:9},10.1);
+unsay('#c4a',10.6);unsay('#c4b',10.6);
+say('#c4c',10.7,{dur:.25});sfx('impact',10.8,.8);shake(10.82,14,.3);
+tl.to('.pt4',{scaleY:.92,y:20,duration:.15,ease:'power3.out'},10.75);
+unsay('#c4c',11.35);
+say('#c4d',11.46);
+fly('#load4',11.4,{from:{x:0,y:-300,rotate:0,scale:.6},float:false,snd:'swoosh'});
+{const o={v:0},b=$('#bar4'),p=$('#pct4');tl.to(o,{v:1,duration:.7,ease:'power2.out',onUpdate(){b.setAttribute('width',(760*.12*o.v).toFixed(1));p.textContent=Math.round(12*o.v)+'%';}},11.7);
+ tl.call(()=>{b.setAttribute('width',0);p.textContent='0%';},null,0);}
+say('#c4e',12.25);
+tl.to('#pct4',{opacity:.2,duration:.12,yoyo:true,repeat:5},12.5);sfx('blip',12.5,.5);sfx('blip',12.75,.5);sfx('boing',12.95,.6);
+look(11.4,...L(4,540,880),1.0,1.0,'power2.inOut');
+
+/* ===== S5 13.3–19.3 · bed for a week, no books, no visitors, nothing ===== */
+unsay('#c4d',13.2);unsay('#c4e',13.2);
+travel(13.25,5,{dur:.5,z:1.06});
+blob(5,13.4);
+say('#c5a',13.46);
+fly('#bed5',13.55,{from:{x:0,y:500,rotate:0,scale:.7},float:false,snd:'impact'});
+say('#c5b',14.2);sfx('boing',14.35,.6);tl.to('#bed5',{rotate:-3,duration:.1,yoyo:true,repeat:3},14.35);
+unsay('#c5a',14.95);unsay('#c5b',14.95);
+say('#c5c',15.07);
+tl.set('#days5',{opacity:1},15.4);
+$$('.day5').forEach((el,i)=>{const at=15.5+i*.12;tl.fromTo(el,{opacity:0,y:40,scale:.4},{opacity:1,y:0,scale:1,duration:.22,ease:'back.out(3)',transformOrigin:'50% 50%',immediateRender:false},at);sfx('tick2',at,.45);});
+unsay('#c5c',16.55);
+say('#c5d',16.66);
+fly('#book5',16.66,{from:{x:-300,y:0,rotate:-20,scale:.5},amp:8,snd:'page'});
+tl.fromTo('#book5 .xo',{opacity:0,scale:2},{opacity:1,scale:1,duration:.2,ease:'power4.in',immediateRender:false},17.05);sfx('slash',17.05,.8);
+unsay('#c5d',17.45);
+say('#c5e',17.55);
+fly('#vis5',17.55,{from:{x:300,y:0,rotate:20,scale:.5},amp:8,snd:'pop'});
+tl.fromTo('#vis5 .xo',{opacity:0,scale:2},{opacity:1,scale:1,duration:.2,ease:'power4.in',immediateRender:false},17.95);sfx('slash',17.95,.8);
+unsay('#c5e',18.5);
+say('#c5f',18.6,{dur:.3});
+tl.to(['#book5','#vis5','#days5'],{opacity:0,y:200,duration:.35,ease:'power3.in'},18.62);
+tl.to('.blob[data-s="5"]',{opacity:.3,duration:.4},18.62);
+sfx('boom',18.65,.8);shake(18.68,16,.5);
+look(18.6,...L(5,540,900),1.12,.6,'power3.out');
+
+/* ===== S6 19.3–22.7 · begging to do something, anything ===== */
+unsay('#c5f',19.25);
+travel(19.3,6,{dur:.5,z:1.06});
+blob(6,19.45);
+fly('#bed6',19.5,{from:{x:0,y:400,rotate:0,scale:.8},float:false,snd:null});
+say('#c6a',19.5);
+say('#c6b',20.0);
+fly('#up6',20.3,{from:{x:0,y:400,rotate:0,scale:.4},amp:24,snd:'boing'});
+$$('.ex6').forEach((el,i)=>{const at=20.6+i*.18;tl.fromTo(el,{opacity:0,scale:0,rotate:-30},{opacity:1,scale:1,rotate:(i-1)*12,duration:.3,ease:'back.out(3)',immediateRender:false},at);sfx('pop',at,.6);});
+unsay('#c6a',21.75);unsay('#c6b',21.75);
+say('#c6c',21.88,{dur:.28});sfx('boom',21.95,.9);shake(21.98,26,.5);
+tl.fromTo('#flash',{opacity:0},{opacity:.35,duration:.04,immediateRender:false},21.96);tl.to('#flash',{opacity:0,duration:.3},22.0);
+tl.to('#up6',{y:-50,duration:.18,yoyo:true,repeat:3,ease:'power2.out'},21.95);
+tl.to('.ex6',{scale:1.3,duration:.12,yoyo:true,repeat:3},21.95);
+look(21.9,...L(6,540,1000),1.1,.5,'power3.out');
+
+/* ===== S7 22.7–26.75 · simple chores ===== */
+unsay('#c6c',22.62);
+travel(22.65,7,{dur:.5,z:1.06});
+blob(7,22.8);
+fly('#yard7',22.85,{from:{x:0,y:300,rotate:0,scale:1},float:false,snd:null});
+fly('#guy7',22.95,{from:{x:-400,y:0,rotate:0,scale:1},float:false,snd:'whoosh'});
+say('#c7a',22.9);
+fly('#broom7',23.4,{from:{x:0,y:-600,rotate:-60,scale:.6},float:false,snd:'impact'});
+unsay('#c7a',24.5);
+say('#c7b',24.64);
+tl.to('#broom7',{rotate:22,transformOrigin:'50% 20%',duration:.22,yoyo:true,repeat:5,ease:'sine.inOut'},24.6);
+for(let i=0;i<3;i++)sfx('brush',24.62+i*.44,.8);
+$$('.lf7').forEach((el,i)=>{tl.fromTo(el,{opacity:1,x:0,y:0,rotate:0},{x:300+i*80,y:-200-i*60,rotate:360,opacity:0,duration:.7,ease:'power2.out',immediateRender:false},24.8+i*.12);});
+tl.set('.lf7',{opacity:1},22.9);
+unsay('#c7b',25.55);
+say('#c7c',25.67);
+look(25.5,...L(7,610,900),1.06,.6,'power2.inOut');
+$$('.wd7').forEach((el,i)=>{tl.set(el,{opacity:1},22.9);const at=25.85+i*.22;tl.to(el,{y:-420,rotate:(i-1)*40,opacity:0,duration:.5,ease:'power2.in'},at);sfx('pop',at,.8);});
+
+/* ===== S8 26.75–31.3 · worry still there, hands kept working ===== */
+unsay('#c7c',26.65);
+travel(26.7,8,{dur:.5,z:1.06});
+blob(8,26.85);
+fly('#guy8',26.9,{from:{x:0,y:400,rotate:0,scale:.6},float:false,snd:'pop'});
+fly('#broom8',27.0,{from:{x:0,y:400,rotate:0,scale:.6},float:false,snd:null});
+say('#c8a',26.95);
+tl.to('#broom8',{rotate:18,transformOrigin:'50% 20%',duration:.3,yoyo:true,repeat:13,ease:'sine.inOut'},27.4);
+for(let i=0;i<7;i++)sfx('brush',27.45+i*.6,.45);
+unsay('#c8a',28.12);
+say('#c8b',28.23);
+fly('#cloud8',28.25,{from:{x:-700,y:0,rotate:0,scale:.8},amp:10,snd:'whoosh'});
+say('#c8c',28.78);sfx('impact',28.85,.6);
+tl.set('#rain8',{opacity:1},28.8);tl.fromTo('#rain8 g',{y:-40},{y:40,duration:.25,repeat:10,ease:'none',immediateRender:false},28.8);
+unsay('#c8b',29.45);unsay('#c8c',29.45);
+say('#c8d',29.54);
+say('#c8e',30.15);
+$$('.ck8').forEach((el,i)=>{const at=30.2+i*.22;tl.fromTo(el,{opacity:0,scale:0},{opacity:1,scale:1,duration:.3,ease:'back.out(3)',immediateRender:false},at);sfx('blip',at,.6);});
+tl.to('#rain8',{opacity:0,duration:.3},31.1);
+
+/* ===== S9 31.3–36.75 · the lesson ===== */
+unsay('#c8d',31.2);unsay('#c8e',31.2);
+travel(31.25,9,{dur:.5,z:1.06});
+blob(9,31.4);
+say('#c9a',31.47);
+fly('#old9',31.65,{from:{x:-600,y:0,rotate:-12,scale:.6},amp:8,snd:'page'});
+unsay('#c9a',32.42);
+say('#c9b',32.54);
+say('#c9c',33.3);
+draw('#strike9',33.65,.25);sfx('slash',33.65,1);shake(33.8,14,.3);
+tl.to('#old9',{opacity:.45,duration:.3},33.9);
+look(31.6,...L(9,540,560),1.06,1.0,'power2.inOut');
+unsay('#c9b',34.42);unsay('#c9c',34.42);
+say('#c9d',34.53);
+fly('#new9',34.55,{from:{x:600,y:0,rotate:12,scale:.6},amp:8,snd:'impact'});
+look(34.5,...L(9,540,760),1.06,.8,'power2.inOut');tl.to('#old9',{opacity:0,y:-200,duration:.4,ease:'power2.in'},34.45);tl.to('#strike9',{opacity:0,duration:.3},34.45);
+$$('.ck9').forEach((el,i)=>{const at=[34.9,35.55][i];tl.fromTo(el,{opacity:0,scale:0},{opacity:1,scale:1,transformOrigin:'50% 50%',duration:.25,ease:'back.out(3)',immediateRender:false},at);sfx('ding',at,.5);});
+say('#c9e',35.3);
+
+/* ===== S10 36.75–40.1 · arugamama ===== */
+unsay('#c9d',36.62);unsay('#c9e',36.62);
+travel(36.7,10,{dur:.5,z:1.06});
+blob(10,36.85);
+say('#c10a',36.93);
+{const p=$('#ensoP'),len=2100;p.style.strokeDasharray=len;p.style.strokeDashoffset=len;tl.set('#enso10',{opacity:1},37.0);const o={v:0};
+ tl.to(o,{v:1,duration:.8,ease:'power2.inOut',onUpdate(){p.style.strokeDashoffset=len*(1-o.v);}},37.0);}
+sfx('brush',37.0,1);
+say('#c10b',37.55);
+tl.fromTo('#kj10',{opacity:0,scale:1.6},{opacity:1,scale:1,duration:.35,ease:'power4.in',immediateRender:false},37.55);sfx('gong',37.8,.6);shake(37.9,10,.3);
+unsay('#c10a',38.3);unsay('#c10b',38.3);
+say('#c10c',38.4);
+say('#c10d',39.0);
+breath(37.0,40.0,1.14);
+
+/* ===== S11 40.1–44.85 · feelings are weather ===== */
+unsay('#c10c',39.95);unsay('#c10d',39.95);
+travel(40.0,11,{dur:.5,z:1.06});
+blob(11,40.15);
+fly('#walk11',40.2,{from:{x:0,y:400,rotate:0,scale:.6},float:false,snd:'pop'});
+say('#c11a',40.24);
+say('#c11b',40.9);
+unsay('#c11a',41.95);unsay('#c11b',41.95);
+say('#c11c',42.04);
+fly('#cloud11',42.1,{from:{x:-700,y:0,rotate:0,scale:.8},amp:10,snd:'whoosh'});
+tl.set('#rain11',{opacity:1},42.4);tl.fromTo('#rain11 g',{y:-40},{y:40,duration:.25,repeat:6,ease:'none',immediateRender:false},42.4);
+say('#c11d',42.55);sfx('impact',42.6,.6);
+tl.to(['#cloud11','#rain11'],{x:900,opacity:0,duration:.7,ease:'power2.in'},43.1);
+fly('#sun11',43.3,{from:{x:0,y:300,rotate:-90,scale:.3},amp:10,snd:'ding'});
+tl.to('#sun11',{rotate:'+=90',duration:1.5,ease:'none'},43.7);
+unsay('#c11c',43.15);unsay('#c11d',43.15);
+say('#c11e',43.24);
+say('#c11f',43.8);
+tl.to('#walk11',{y:-12,duration:.18,yoyo:true,repeat:23,ease:'sine.inOut'},40.6);
+fly('#steps11',43.85,{from:{x:-500,y:0,rotate:0,scale:1},float:false,snd:'swoosh'});
+look(43.2,...L(11,540,880),1.04,1.0,'power2.inOut');
+
+/* ===== S12 44.85–47.85 · feel it, do it anyway, that's Morita ===== */
+unsay('#c11e',44.75);unsay('#c11f',44.75);
+travel(44.8,12,{dur:.45,z:1.06});
+blob(12,44.95);
+say('#c12a',45.05,{dur:.3});fly('#cl12',45.1,{from:{x:-400,y:0,rotate:-10,scale:.5},amp:8,snd:'whoosh'});fly('#ck12',45.85,{from:{x:0,y:0,rotate:-90,scale:0},amp:8,snd:'ding'});tl.to(['#cl12','#ck12'],{opacity:0,scale:.5,duration:.2},46.45);sfx('impact',45.1,.6);
+say('#c12b',45.8,{dur:.3});sfx('impact',45.85,.8);shake(45.88,12,.3);
+unsay('#c12a',46.55);unsay('#c12b',46.55);
+tl.fromTo('#seal12',{opacity:0,scale:3.2,rotate:-25},{opacity:1,scale:1,rotate:-6,duration:.25,ease:'power4.in',immediateRender:false},46.45);
+sfx('boom',46.7,1);shake(46.72,26,.5);
+tl.fromTo('#flash',{opacity:0},{opacity:.45,duration:.04,immediateRender:false},46.7);tl.to('#flash',{opacity:0,duration:.3},46.74);
+say('#c12c',46.72,{dur:.3});
+breath(45.0,47.8,1.08);
+
+/* ===== S13 47.85–52.6 · Upward Habits CTA ===== */
+unsay('#c12c',47.75);
+tl.to('#badge',{opacity:0,y:-60,duration:.3},47.8);
+look(47.75,...L(11,700,500),.3,1.1,'power3.inOut');sfx('whooshbig',47.75,1);
+tl.to('#hudShade',{opacity:1,duration:.6},47.9);
+say('#h1',48.12);
+blob(13,48.3);
+fly('#logo13',48.6,{from:{x:0,y:-300,rotate:-10,scale:.3},amp:12,snd:'gong'});
+look(48.7,...L(13,540,640),.8,1.2,'power3.inOut');
+say('#h2',49.5,{st:.06});shake(50.4,10,.3);sfx('impact',50.45,.8);
+breath(50.6,52.55,.74);
+tl.to({},{duration:.01},DUR-.01);
+/* controls */
+const q=new URLSearchParams(location.search);
+function start(){tl.play(0);}
+tl.eventCallback('onComplete',()=>start());
+window.OPENER={W,H,DURATION:DUR,tl,SFX,ready:false,seek(t){tl.pause(t,false);applyCam();},play:start};
+addEventListener('keydown',e=>{if(/^[rR]$/.test(e.key))start();if(e.code==='Space'){e.preventDefault();tl.paused()?tl.play():tl.pause();}});
+if(q.has('debug')){const dbg=$('#dbg');dbg.style.display='flex';const sc=$('#dScrub'),ck=$('#dClock');let drag=false;
+  gsap.ticker.add(()=>{if(!drag)sc.value=String(tl.time()/DUR*1000);ck.textContent=tl.time().toFixed(2)+'s';$('#dPlay').textContent=tl.paused()?'Play':'Pause';});
+  sc.addEventListener('pointerdown',()=>{drag=true;tl.pause();});addEventListener('pointerup',()=>drag=false);
+  sc.addEventListener('input',()=>{tl.pause();tl.time(sc.value/1000*DUR);});$('#dPlay').onclick=()=>tl.paused()?tl.play():tl.pause();}
+document.fonts.ready.then(()=>{tl.pause(0,false);applyCam();window.OPENER.ready=true;if(q.has('clean'))return;start();});
+</script>
+</body></html>

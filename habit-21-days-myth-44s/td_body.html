@@ -1,0 +1,137 @@
+#badge{position:absolute;left:50%;top:120px;transform:translateX(-50%);padding:14px 34px 10px;border-radius:999px;background:var(--red);color:var(--paper);font-size:46px;letter-spacing:.05em;white-space:nowrap;opacity:0;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+#badge b{font-weight:400;color:var(--gold)}
+.plat{border-top-color:var(--red);box-shadow:0 -24px 60px rgba(255,59,48,.28)}
+.stamp{position:absolute;opacity:0;padding:10px 34px 4px;border:12px solid var(--red);border-radius:20px;color:var(--red);font-size:110px;letter-spacing:.06em;white-space:nowrap;background:rgba(14,16,22,.55)}
+.pp{position:absolute;opacity:0}
+.lbl{position:absolute;opacity:0;font-size:56px;color:var(--paper);white-space:nowrap}
+.big{position:absolute;opacity:0;text-align:center;white-space:nowrap;line-height:1}
+.mw{position:absolute;opacity:0;width:110px;height:100px;border-radius:30px;background:linear-gradient(#FFFFFF,#E9E4DA);box-shadow:inset 0 -12px 0 rgba(0,0,0,.08),0 8px 0 rgba(0,0,0,.3)}
+.kd{position:absolute;opacity:0;width:36px;height:68px}
+.bar{position:absolute;opacity:0;width:200px;bottom:auto;transform-origin:50% 100%;border-radius:16px 16px 0 0}
+.chip{position:absolute;opacity:0;padding:14px 26px 8px;border-radius:999px;background:#F6F1E7;color:#14161E;font-size:50px;white-space:nowrap}
+.dy{position:absolute;opacity:0;width:90px;height:110px;border-radius:14px;background:#F6F1E7;color:#14161E;font-size:50px;text-align:center;line-height:120px}
+</style>
+</head>
+<body>
+<svg id="filters" style="position:fixed;width:0;height:0"><defs></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="xx" viewBox="0 0 200 200"><path d="M20 20 L180 180 M180 20 L20 180" stroke="#FF3B30" stroke-width="30" stroke-linecap="round"/></symbol>
+  <symbol id="mini" viewBox="0 0 40 76"><circle cx="20" cy="12" r="11" fill="currentColor"/><path d="M20 24 V50 M20 30 L6 42 M20 30 L34 42 M20 50 L10 74 M20 50 L30 74" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></symbol>
+  <symbol id="kid" viewBox="0 0 90 140"><circle cx="45" cy="26" r="22" fill="currentColor"/><path d="M45 50 V95 M45 62 L18 86 M45 62 L72 80 M45 95 L26 135 M45 95 L66 135" stroke="currentColor" stroke-width="13" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<div id="stage">
+  <div id="world">
+    <div id="bgfx"><div class="grid"></div></div>
+
+    <!-- S1 hook: 21 days crossed -->
+    <div class="blob" data-s="1" data-x="140" data-y="170" style="width:800px;height:800px;background:radial-gradient(circle,#FF6B5E 0,#C4271D 72%)"></div>
+    <div class="obj" id="cp1" data-s="1" data-x="340" data-y="250" style="width:400px;height:440px"><svg viewBox="0 0 400 440"><rect x="10" y="40" width="380" height="390" rx="26" fill="#F6F1E7"/><rect x="10" y="40" width="380" height="110" rx="26" fill="#14161E"/><rect x="10" y="120" width="380" height="30" fill="#14161E"/><rect x="90" y="10" width="26" height="70" rx="12" fill="#8A93A8"/><rect x="284" y="10" width="26" height="70" rx="12" fill="#8A93A8"/><text x="200" y="125" text-anchor="middle" font-family="Anton" font-size="60" fill="#F6F1E7">DAYS</text><text x="200" y="370" text-anchor="middle" font-family="Anton" font-size="200" fill="#14161E">21</text></svg></div>
+    <div class="obj" id="x1" data-s="1" data-x="370" data-y="330" style="width:340px;height:340px"><svg viewBox="0 0 200 200"><use href="#xx"/></svg></div>
+    <div class="obj" id="sc1" data-s="1" data-x="600" data-y="640" style="width:320px;height:120px"><svg viewBox="0 0 320 120"><rect x="10" y="50" width="170" height="26" rx="13" fill="#8A93A8"/><path d="M180 40 H300 C310 40 312 60 300 72 L180 86Z" fill="#E9EEF5" stroke="#8A93A8" stroke-width="4"/></svg></div>
+
+    <!-- S2 1960 Maltz book -->
+    <div class="blob" data-s="2" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div class="obj" id="bk2" data-s="2" data-x="330" data-y="260" style="width:420px;height:560px"><svg viewBox="0 0 420 560"><rect width="420" height="560" rx="10" fill="#4D7CFE"/><rect x="20" y="20" width="380" height="520" fill="#2A4FB8"/><text x="210" y="150" text-anchor="middle" font-family="Anton" font-size="78" fill="#F6F1E7">PSYCHO-</text><text x="210" y="240" text-anchor="middle" font-family="Anton" font-size="66" fill="#FFC23D">CYBERNETICS</text><circle cx="210" cy="360" r="70" fill="none" stroke="#F6F1E7" stroke-width="12"/><path d="M210 290 V430 M140 360 H280" stroke="#F6F1E7" stroke-width="8"/><text x="210" y="510" text-anchor="middle" font-family="Anton" font-size="44" fill="#F6F1E7">MAXWELL MALTZ, M.D.</text></svg></div>
+
+    <!-- S3 new face -->
+    <div class="blob" data-s="3" data-x="90" data-y="150" style="width:900px;height:900px;background:#2A2235"></div>
+    <div class="obj" id="mr3" data-s="3" data-x="340" data-y="260" style="width:400px;height:560px"><svg viewBox="0 0 400 560"><ellipse cx="200" cy="260" rx="180" ry="240" fill="#C9A227"/><ellipse cx="200" cy="260" rx="150" ry="210" fill="#BFE3F2"/><rect x="185" y="490" width="30" height="50" fill="#C9A227"/><rect x="110" y="530" width="180" height="24" rx="10" fill="#C9A227"/><ellipse cx="200" cy="250" rx="80" ry="105" fill="#F1C9A0"/><path d="M125 200 H275 M125 240 H275" stroke="#F6F1E7" stroke-width="26"/><circle cx="170" cy="275" r="8" fill="#14161E"/><circle cx="230" cy="275" r="8" fill="#14161E"/><path d="M175 320 C190 330 210 330 225 320" stroke="#8A3A2E" stroke-width="6" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="big" id="d3" data-s="3" data-x="140" data-y="830" style="width:800px;font-size:80px;color:var(--gold)">~21 DAYS</div>
+
+    <!-- S4 minimum dropped -->
+    <div class="blob" data-s="4" data-x="90" data-y="150" style="width:900px;height:900px;background:#F1E5C8"></div>
+    <div class="big" id="w4a" data-s="4" data-x="140" data-y="360" style="width:800px;font-size:90px;color:#14161E">"A MINIMUM OF</div>
+    <div class="big" id="w4b" data-s="4" data-x="140" data-y="470" style="width:800px;font-size:90px;color:#14161E">ABOUT 21 DAYS"</div>
+    <div class="pp" id="st4" data-s="4" data-x="300" data-y="395" style="width:470px;height:22px;border-radius:11px;background:#D7261E;transform-origin:0 50%"></div>
+    <div class="big" id="w4c" data-s="4" data-x="140" data-y="640" style="width:800px;font-size:130px;color:#B71E16">"21 DAYS"</div>
+
+    <!-- S5 2009 UCL -->
+    <div class="blob" data-s="5" data-x="90" data-y="150" style="width:900px;height:900px;background:#141B33"></div>
+    <div class="big" id="y5" data-s="5" data-x="140" data-y="250" style="width:800px;font-size:150px;color:var(--gold)">2009</div>
+    <div class="obj" id="uc5" data-s="5" data-x="340" data-y="440" style="width:400px;height:300px"><svg viewBox="0 0 400 300"><path d="M200 20 C230 20 250 60 250 90 H150 C150 60 170 20 200 20Z" fill="#8A93A8"/><path d="M20 120 L200 60 L380 120Z" fill="#F6F1E7"/><rect x="40" y="120" width="320" height="18" fill="#F6F1E7"/><g fill="#F6F1E7"><rect x="60" y="145" width="30" height="110"/><rect x="125" y="145" width="30" height="110"/><rect x="185" y="145" width="30" height="110"/><rect x="245" y="145" width="30" height="110"/><rect x="310" y="145" width="30" height="110"/></g><rect x="30" y="260" width="340" height="28" fill="#F6F1E7"/></svg></div>
+    <div class="lbl" id="ul5" data-s="5" data-x="140" data-y="770" style="width:800px;text-align:center;color:#2EC4B6">UNIVERSITY COLLEGE LONDON</div>
+
+    <!-- S6 96 people -->
+    <div class="blob" data-s="6" data-x="90" data-y="150" style="width:900px;height:900px;background:#1F3A2E"></div>
+    <div class="big" id="n6" data-s="6" data-x="140" data-y="250" style="width:800px;font-size:150px;color:var(--gold)">0</div>
+    <div id="kw6" data-s="6" data-x="200" data-y="440" style="position:absolute;width:700px;height:260px"></div>
+    <div class="chip" id="h6a" data-s="6" data-x="160" data-y="740">FRUIT AT LUNCH</div>
+    <div class="chip" id="h6b" data-s="6" data-x="560" data-y="740">SHORT RUN</div>
+
+    <!-- S7 66 days, 18-254 -->
+    <div class="blob" data-s="7" data-x="90" data-y="150" style="width:900px;height:900px;background:#22304A"></div>
+    <div class="big" id="n7" data-s="7" data-x="140" data-y="270" style="width:800px;font-size:200px;color:var(--gold)">0</div>
+    <div class="lbl" id="dl7" data-s="7" data-x="140" data-y="480" style="width:800px;text-align:center;color:var(--paper);font-size:52px">DAYS, ON AVERAGE</div>
+    <div class="pp" id="rb7" data-s="7" data-x="180" data-y="640" style="width:720px;height:40px;border-radius:20px;background:linear-gradient(90deg,#2EC4B6,#FFC23D 30%,#FF3B30);transform-origin:0 50%"></div>
+    <div class="lbl" id="r7a" data-s="7" data-x="150" data-y="700" style="font-size:52px;color:#2EC4B6">18</div>
+    <div class="lbl" id="r7b" data-s="7" data-x="330" data-y="700" style="font-size:52px;color:var(--gold)">66</div>
+    <div class="lbl" id="r7c" data-s="7" data-x="830" data-y="700" style="font-size:52px;color:#FF3B30">254</div>
+
+    <!-- S8 missed day -->
+    <div class="blob" data-s="8" data-x="90" data-y="150" style="width:900px;height:900px;background:#173A2A"></div>
+    <div id="cw8" data-s="8" data-x="175" data-y="470" style="position:absolute;width:730px;height:200px"></div>
+
+    <!-- S9 day 22 on schedule -->
+    <div class="blob" data-s="9" data-x="90" data-y="150" style="width:900px;height:900px;background:radial-gradient(circle,#FFC23D 0,#E39B00 75%)"></div>
+    <div class="pp" id="tr9" data-s="9" data-x="180" data-y="560" style="width:720px;height:40px;border-radius:20px;background:#14161E"></div>
+    <div class="pp" id="tf9" data-s="9" data-x="180" data-y="560" style="width:240px;height:40px;border-radius:20px;background:#2EC4B6;transform-origin:0 50%"></div>
+    <div class="pp" id="k9" data-s="9" data-x="370" data-y="380" style="width:100px;height:156px;color:#14161E"><svg viewBox="0 0 90 140"><use href="#kid"/></svg></div>
+    <div class="lbl" id="l9a" data-s="9" data-x="370" data-y="630" style="font-size:48px;color:#14161E">DAY 22</div>
+    <div class="lbl" id="l9b" data-s="9" data-x="800" data-y="630" style="font-size:48px;color:#14161E">66</div>
+
+    <!-- S10 CTA -->
+    <div class="blob" id="sun" data-s="10" data-x="40" data-y="80" style="width:1000px;height:1000px;background:radial-gradient(circle,#FFD56B 0,#FFC23D 55%,#E39B00 100%);box-shadow:0 0 220px 60px rgba(255,194,61,.45)"></div>
+    <div class="obj" id="logo10" data-s="10" data-x="240" data-y="230" style="width:600px;height:600px"><svg viewBox="0 0 600 600"><path d="M60 540 H200 V420 H330 V300 H460 V180 H560 V560 H60Z" fill="#0E1016"/><path d="M120 400 L470 70" stroke="#FF3B30" stroke-width="44" stroke-linecap="round"/><path d="M360 60 H490 V190" stroke="#FF3B30" stroke-width="44" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+
+  <div id="hud">
+    <div id="hudShade"></div>
+    <div id="badge">SOLD A MYTH <b>#7</b></div>
+    <div class="cap sm" id="c1a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">IT DOESN'T TAKE <span class="hl"><i></i>21 DAYS</span></div>
+    <div class="cap sm" id="c1b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">TO BUILD A HABIT</div>
+    <div class="cap sm" id="c1c" style="left:50px;top:1180px;font-size:76px;white-space:nowrap">IT CAME FROM A <span class="hl g"><i></i>PLASTIC SURGEON</span></div>
+    <div class="cap sm" id="c2a" style="left:50px;top:1180px;font-size:88px;white-space:nowrap"><span class="hl t"><i></i>1960</span>: DR. MAXWELL MALTZ</div>
+    <div class="cap sm" id="c2b" style="left:50px;top:1320px;font-size:92px;white-space:nowrap"><span class="hl g"><i></i>PSYCHO-CYBERNETICS</span></div>
+    <div class="cap sm" id="c3a" style="left:50px;top:1180px;font-size:84px;white-space:nowrap">HIS PATIENTS TOOK <span class="hl g"><i></i>~21 DAYS</span></div>
+    <div class="cap sm" id="c3b" style="left:50px;top:1320px;font-size:84px;white-space:nowrap">TO GET USED TO <span class="hl t"><i></i>A NEW FACE</span></div>
+    <div class="cap sm" id="c4a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">HE WROTE <span class="hl g"><i></i>"A MINIMUM"</span></div>
+    <div class="cap sm" id="c4b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">OVER THE YEARS...</div>
+    <div class="cap sm" id="c4c" style="left:50px;top:1320px;font-size:84px;white-space:nowrap"><span class="hl"><i></i>"MINIMUM" GOT DROPPED</span></div>
+    <div class="cap sm" id="c5a" style="left:50px;top:1180px;font-size:92px;white-space:nowrap"><span class="hl t"><i></i>2009</span>: UCL RESEARCHERS</div>
+    <div class="cap sm" id="c5b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap"><span class="hl g"><i></i>ACTUALLY TESTED IT</span></div>
+    <div class="cap sm" id="c6a" style="left:50px;top:1180px;font-size:84px;white-space:nowrap"><span class="hl g"><i></i>96 PEOPLE</span>, ONE NEW HABIT</div>
+    <div class="cap sm" id="c6b" style="left:50px;top:1320px;font-size:84px;white-space:nowrap">FRUIT AT LUNCH. A SHORT RUN.</div>
+    <div class="cap sm" id="c7a" style="left:50px;top:1180px;font-size:96px;white-space:nowrap">AVERAGE: <span class="hl g"><i></i>66 DAYS</span></div>
+    <div class="cap sm" id="c7b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">RANGE: <span class="hl t"><i></i>18 TO 254</span></div>
+    <div class="cap sm" id="c8a" style="left:50px;top:1180px;font-size:92px;white-space:nowrap">MISSED ONE DAY? <span class="hl g"><i></i>FINE</span></div>
+    <div class="cap sm" id="c9a" style="left:50px;top:1180px;font-size:100px;white-space:nowrap">DAY 22 STILL HARD?</div>
+    <div class="cap sm" id="c9b" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">YOU'RE <span class="hl t"><i></i>NOT FAILING</span></div>
+    <div class="cap sm" id="c9c" style="left:50px;top:1320px;font-size:96px;white-space:nowrap">YOU'RE <span class="hl g"><i></i>ON SCHEDULE</span></div>
+    <div class="cap sm" id="h1" style="left:50px;top:1240px;font-size:100px;white-space:nowrap">FOLLOW <span class="hl g"><i></i>UPWARD HABITS</span></div>
+    <div class="cap sm" id="h2" style="left:50px;top:1390px;font-size:80px;white-space:nowrap">FOR MORE MYTHS YOU WERE SOLD</div>
+  </div>
+  <div class="vig"></div>
+  <div id="flash"></div>
+</div>
+<div id="dbg"><button id="dPlay">Play</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+
+<script>__GSAP__</script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1080,H=1920,DUR=50.17;
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+const SFX=[];const sfx=(k,t,g=1)=>SFX.push([k,+t.toFixed(3),g]);
+const NS_=10;
+const S={};for(let n=1;n<=NS_;n++)S[n]=[(n-1)*1180,-(n-1)*760];
+const home_=n=>[S[n][0]+540,S[n][1]+960];
+const L=(n,x,y)=>[S[n][0]+x,S[n][1]+y];
+const LBL=['THE CLAIM','1960','THE SOURCE','THE TWIST','2009','THE TEST','THE RESULT','MISSED DAYS','DAY 22','UPWARD HABITS'];
+(function(){const bg=$('#bgfx');
+  for(let n=1;n<=NS_;n++){const p=document.createElement('div');p.className='plat'+(n===NS_?' last':'');p.style.left=(S[n][0]-50)+'px';p.style.top=(S[n][1]+1560)+'px';
+    p.innerHTML=`<b>${LBL[n-1]}</b>`;bg.appendChild(p);}
+  for(let i=0;i<100;i++){const d=document.createElement('div');d.className='mote';const s=8+((i*7)%14);
+    d.style.cssText=`left:${-600+((i*733)%15000)}px;top:${-9600+((i*457)%12100)}px;width:${s}px;height:${s}px;background:${['#FFC23D','#FF3B30','#2EC4B6','#F6F1E7'][i%4]};transform:rotate(${i*31}deg)`;bg.prepend(d);}
+})();
+$$('[data-s]').forEach(el=>{const [ox,oy]=S[el.dataset.s];el.style.left=(ox+ +el.dataset.x)+'px';el.style.top=(oy+ +el.dataset.y)+'px';});

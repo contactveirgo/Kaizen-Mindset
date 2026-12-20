@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<!-- Made with the Bang Motion skill v1.19.0 by Bang Tutorial (https://youtube.com/bangtutorial) - MIT - https://github.com/bangtutorial/bang-motion -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why is the milk in the back?</title>
+<style>
+@font-face{font-family:"Anton";src:url(data:font/woff2;base64,__ANTON__) format("woff2")}
+:root{--bg:#0E1016;--ink:#0E1016;--paper:#F6F1E7;--red:#FF3B30;--gold:#FFC23D;--teal:#2EC4B6;--blue:#4D7CFE;--milk:#9FD3FF;--pink:#FF8FAB}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(120% 80% at 50% 30%,#1A1F2E 0,#0E1016 70%);font-family:"Anton",Impact,sans-serif;color:var(--paper)}
+#world{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0;will-change:transform}
+#bgfx{position:absolute;left:0;top:0}
+.grid{position:absolute;left:-3000px;top:-11000px;width:20000px;height:16000px;opacity:.10;background-image:linear-gradient(#8FA3C8 2px,transparent 2px),linear-gradient(90deg,#8FA3C8 2px,transparent 2px);background-size:120px 120px}
+.mote{position:absolute;width:14px;height:14px;border-radius:3px;background:var(--gold);opacity:.35}
+.plat{position:absolute;width:1180px;height:5200px;background:linear-gradient(#232A3D,#141824 30%);border-top:10px solid var(--milk);box-shadow:0 -24px 60px rgba(159,211,255,.3)}
+.plat.last{border-top-color:var(--red);box-shadow:0 -24px 60px rgba(255,59,48,.35)}
+.plat b{position:absolute;left:40px;top:28px;font-weight:400;font-size:84px;color:rgba(246,241,231,.18);letter-spacing:.02em}
+.blob{position:absolute;border-radius:50%;opacity:0}
+.obj{position:absolute;opacity:0;will-change:transform}
+.obj>svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+.cap{position:absolute;width:980px;text-align:center;font-size:150px;line-height:.98;text-transform:uppercase;color:var(--paper);opacity:0;text-shadow:0 10px 0 rgba(0,0,0,.35)}
+.cap.sm{font-size:118px}
+.w{display:inline-block;white-space:nowrap;margin:0 .07em;opacity:0;will-change:transform,opacity}
+.hl{position:relative;display:inline-block;padding:0 .12em;color:var(--ink);z-index:0;text-shadow:none}
+.hl i{position:absolute;inset:.06em 0 .0em 0;border-radius:.08em;transform:scaleX(0);transform-origin:0 50%;z-index:-1;background:var(--red)}
+.hl.g i{background:var(--gold)} .hl.t i{background:var(--teal)} .hl.m i{background:var(--milk)} .hl.r{color:var(--paper)}
+.lbl{position:absolute;font-size:64px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;opacity:0}
+.num{position:absolute;text-align:center;white-space:nowrap}
+.anno{position:absolute;overflow:visible;opacity:0}
+.anno *{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#hud{position:absolute;inset:0;pointer-events:none}
+#hudShade{position:absolute;inset:0;background:linear-gradient(rgba(14,16,22,0) 50%,rgba(14,16,22,.85) 68%,rgba(14,16,22,.9));opacity:0}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(85% 60% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#dbg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:none;gap:12px;align-items:center;padding:10px 16px;border-radius:14px;background:rgba(14,16,22,.9);color:#cfd5e3;font:13px system-ui;z-index:50}
+#dbg input{width:360px}#dbg span{font-variant-numeric:tabular-nums;min-width:6ch}
+</style>
+</head>
+<body>
+<svg id="filters" style="position:fixed;width:0;height:0"><defs></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="carton" viewBox="0 0 400 620"><path d="M40 170 L200 40 L360 170Z" fill="#4D7CFE"/><rect x="170" y="10" width="60" height="44" rx="6" fill="#3A62D6"/><rect x="40" y="170" width="320" height="440" rx="10" fill="#F6F1E7"/><rect x="40" y="170" width="320" height="70" fill="#4D7CFE"/><text x="200" y="400" text-anchor="middle" font-family="Anton" font-size="130" fill="#0E1016">MILK</text><path d="M200 450 C175 490 165 510 165 530 A35 35 0 0 0 235 530 C235 510 225 490 200 450Z" fill="#9FD3FF"/><text x="200" y="590" text-anchor="middle" font-family="Anton" font-size="34" fill="#8A93A8">1 GALLON · WHOLE</text></symbol>
+  <symbol id="jug" viewBox="0 0 300 380"><rect x="115" y="0" width="70" height="40" rx="8" fill="#FF3B30"/><path d="M110 40 H190 L210 90 C270 100 285 130 285 170 V350 C285 368 270 380 252 380 H48 C30 380 15 368 15 350 V170 C15 130 30 100 90 90Z" fill="#EAF4FF"/><path d="M200 110 C250 110 262 150 262 190 C262 230 240 240 215 240" stroke="#C9DDF2" stroke-width="22" fill="none"/><rect x="40" y="220" width="220" height="110" rx="10" fill="#4D7CFE"/><text x="150" y="300" text-anchor="middle" font-family="Anton" font-size="74" fill="#fff">MILK</text></symbol>
+  <symbol id="truck" viewBox="0 0 760 320"><rect x="0" y="20" width="520" height="220" rx="14" fill="#F6F1E7"/><rect x="0" y="200" width="520" height="40" fill="#4D7CFE"/><text x="260" y="150" text-anchor="middle" font-family="Anton" font-size="96" fill="#4D7CFE">FRESH MILK</text><path d="M535 70 H650 L730 160 V240 H535Z" fill="#FF3B30"/><path d="M560 92 H640 L695 158 H560Z" fill="#9FD3FF"/><rect x="700" y="200" width="40" height="24" rx="6" fill="#FFE18A"/><circle cx="120" cy="250" r="50" fill="#14161E"/><circle cx="120" cy="250" r="20" fill="#C9CED9"/><circle cx="400" cy="250" r="50" fill="#14161E"/><circle cx="400" cy="250" r="20" fill="#C9CED9"/><circle cx="640" cy="250" r="50" fill="#14161E"/><circle cx="640" cy="250" r="20" fill="#C9CED9"/></symbol>
+  <symbol id="flake" viewBox="-100 -100 200 200"><g stroke="#9FD3FF" stroke-width="12" stroke-linecap="round" fill="none"><g id="arm"><path d="M0 0 V-88 M0 -50 L-22 -70 M0 -50 L22 -70 M0 -24 L-16 -40 M0 -24 L16 -40"/></g><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/></g></symbol>
+  <symbol id="cart" viewBox="0 0 440 360"><path d="M10 30 H80 L130 250 H370" stroke="#C9CED9" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 70 H420 L380 210 H122Z" fill="#2EC4B6" fill-opacity=".25" stroke="#C9CED9" stroke-width="16" stroke-linejoin="round"/><path d="M150 75 L165 205 M215 75 L220 205 M280 75 L275 205 M345 75 L330 205 M105 140 H400" stroke="#C9CED9" stroke-width="8"/><circle cx="160" cy="310" r="34" fill="#14161E" stroke="#C9CED9" stroke-width="10"/><circle cx="340" cy="310" r="34" fill="#14161E" stroke="#C9CED9" stroke-width="10"/></symbol>
+  <symbol id="bread" viewBox="0 0 260 200"><path d="M20 90 C20 30 70 10 130 10 C190 10 240 30 240 90 C240 110 225 118 215 120 V190 H45 V120 C35 118 20 110 20 90Z" fill="#E3A25B"/><path d="M45 120 C35 118 20 110 20 90 C20 30 70 10 130 10 C190 10 240 30 240 90 C240 110 225 118 215 120" stroke="#A8662A" stroke-width="10" fill="none"/><path d="M80 50 L100 80 M125 40 L140 75 M170 50 L180 82" stroke="#F6D29B" stroke-width="10" stroke-linecap="round"/></symbol>
+  <symbol id="chips" viewBox="0 0 220 280"><path d="M20 20 L200 20 L185 60 L200 260 L20 260 L35 60Z" fill="#FFC23D"/><path d="M20 20 L200 20 L195 40 L25 40Z" fill="#E39B00"/><path d="M20 260 L200 260 L195 240 L25 240Z" fill="#E39B00"/><circle cx="110" cy="140" r="56" fill="#FF3B30"/><text x="110" y="162" text-anchor="middle" font-family="Anton" font-size="56" fill="#fff">CHIPS</text></symbol>
+  <symbol id="cookie" viewBox="0 0 240 240"><circle cx="120" cy="120" r="110" fill="#C98B4B"/><circle cx="120" cy="120" r="110" fill="none" stroke="#A86B33" stroke-width="10"/><circle cx="80" cy="80" r="16" fill="#4A2C17"/><circle cx="150" cy="70" r="13" fill="#4A2C17"/><circle cx="160" cy="140" r="17" fill="#4A2C17"/><circle cx="95" cy="155" r="14" fill="#4A2C17"/><circle cx="125" cy="110" r="10" fill="#4A2C17"/><circle cx="60" cy="130" r="9" fill="#4A2C17"/></symbol>
+  <symbol id="sale" viewBox="-130 -130 260 260"><path id="burst" fill="#FF3B30"/><text x="0" y="22" text-anchor="middle" font-family="Anton" font-size="72" fill="#fff">SALE</text><text x="0" y="66" text-anchor="middle" font-family="Anton" font-size="34" fill="#FFE18A">2 FOR $5</text></symbol>
+  <symbol id="guy" viewBox="0 0 90 170"><circle cx="45" cy="28" r="24" fill="#F6F1E7"/><path d="M45 55 V115 M45 70 L15 100 M45 70 L75 95 M45 115 L22 165 M45 115 L70 165" stroke="#F6F1E7" stroke-width="14" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<div id="stage">
+  <div id="world">
+    <div id="bgfx"><div class="grid"></div></div>
+
+    <!-- S1 hook: carton slam -> floor plan -->
+    <div class="blob" data-s="1" data-x="140" data-y="200" style="width:800px;height:800px;background:radial-gradient(circle,#4D7CFE 0,#2B4BB0 70%)"></div>
+    <svg class="anno" id="plan1" data-s="1" data-x="130" data-y="150" width="820" height="900" viewBox="0 0 820 900">
+      <rect x="10" y="10" width="800" height="880" rx="20" stroke="#5B6684" stroke-width="14" style="fill:#161B28"/>
+      <rect x="30" y="30" width="760" height="110" rx="12" style="fill:#9FD3FF;opacity:.25" stroke="none"/>
+      <text x="410" y="108" text-anchor="middle" font-family="Anton" font-size="64" style="fill:#9FD3FF;stroke:none">DAIRY</text>
+      <g style="fill:#2A3146" stroke="none"><rect x="120" y="220" width="70" height="460" rx="8" style="fill:#2A3146"/><rect x="260" y="220" width="70" height="460" rx="8" style="fill:#2A3146"/><rect x="400" y="220" width="70" height="460" rx="8" style="fill:#2A3146"/><rect x="540" y="220" width="70" height="460" rx="8" style="fill:#2A3146"/><rect x="680" y="220" width="70" height="460" rx="8" style="fill:#2A3146"/></g>
+      <rect x="320" y="850" width="180" height="40" style="fill:#FF3B30" stroke="none"/>
+      <text x="410" y="830" text-anchor="middle" font-family="Anton" font-size="50" style="fill:#F6F1E7;stroke:none">ENTRANCE</text>
+      <path id="path1" d="M410 780 V720 H90 V190 H230 V720 H370 V190 H510 V720 H650 V170" stroke="#FF3B30" stroke-width="18"/>
+    </svg>
+    <div class="obj" id="carton1" data-s="1" data-x="340" data-y="200" style="width:400px;height:620px"><svg viewBox="0 0 400 620"><use href="#carton"/></svg></div>
+
+    <!-- S2 a trick? -> two things -->
+    <div class="blob" data-s="2" data-x="190" data-y="200" style="width:700px;height:700px;background:#3A2050"></div>
+    <div class="obj" id="hat2" data-s="2" data-x="290" data-y="260" style="width:500px;height:560px"><svg viewBox="0 0 500 560"><ellipse cx="250" cy="470" rx="240" ry="60" fill="#14161E"/><rect x="100" y="140" width="300" height="330" rx="20" fill="#1C1F2B"/><rect x="100" y="380" width="300" height="60" fill="#FF3B30"/><path d="M380 60 L470 -40" stroke="#F6F1E7" stroke-width="22" stroke-linecap="round"/><path d="M455 -20 L485 -55" stroke="#14161E" stroke-width="22" stroke-linecap="round"/><text x="250" y="320" text-anchor="middle" font-family="Anton" font-size="190" fill="#FFC23D">?</text></svg></div>
+    <div class="obj" id="card2a" data-s="2" data-x="120" data-y="260" style="width:390px;height:540px"><svg viewBox="0 0 390 540"><rect width="390" height="540" rx="30" fill="#F6F1E7"/><text x="195" y="170" text-anchor="middle" font-family="Anton" font-size="170" fill="#4D7CFE">1</text><g transform="translate(195 360) scale(1.1)"><use href="#flake" x="-100" y="-100" width="200" height="200"/></g></svg></div>
+    <div class="obj" id="card2b" data-s="2" data-x="570" data-y="260" style="width:390px;height:540px"><svg viewBox="0 0 390 540"><rect width="390" height="540" rx="30" fill="#F6F1E7"/><text x="195" y="170" text-anchor="middle" font-family="Anton" font-size="170" fill="#FF3B30">2</text><g transform="translate(55 230) scale(.65)"><use href="#cart" width="440" height="360"/></g></svg></div>
+
+    <!-- S3 the cold -->
+    <div class="blob" data-s="3" data-x="140" data-y="170" style="width:800px;height:800px;background:radial-gradient(circle,#2F6BD8 0,#1B3C86 75%)"></div>
+    <div class="obj" id="flake3" data-s="3" data-x="170" data-y="250" style="width:520px;height:520px"><svg viewBox="-100 -100 200 200"><use href="#flake" x="-100" y="-100" width="200" height="200"/></svg></div>
+    <div class="obj" id="thermo3" data-s="3" data-x="740" data-y="200" style="width:170px;height:640px"><svg viewBox="0 0 170 640"><rect x="45" y="10" width="80" height="520" rx="40" fill="#F6F1E7"/><circle cx="85" cy="560" r="72" fill="#F6F1E7"/><rect id="merc3" x="63" y="60" width="44" height="490" rx="22" fill="#FF3B30"/><circle id="bulb3" cx="85" cy="560" r="52" fill="#FF3B30"/></svg></div>
+    <div class="num" id="deg3" data-s="3" data-x="0" data-y="830" style="width:1080px;font-size:170px;color:var(--milk);opacity:0;text-shadow:0 12px 0 rgba(0,0,0,.4)">38°F</div>
+
+    <!-- S4 truck to the loading dock -->
+    <div class="blob" data-s="4" data-x="90" data-y="160" style="width:900px;height:900px;background:#20304A"></div>
+    <div class="obj" id="dock4" data-s="4" data-x="560" data-y="250" style="width:480px;height:620px"><svg viewBox="0 0 480 620"><rect x="0" y="40" width="480" height="580" fill="#3A4560"/><rect x="0" y="0" width="480" height="70" fill="#FF3B30"/><text x="240" y="54" text-anchor="middle" font-family="Anton" font-size="52" fill="#fff">LOADING DOCK</text><rect x="70" y="150" width="340" height="380" fill="#0E1016"/><rect x="200" y="300" width="80" height="120" rx="6" fill="#4D7CFE"/><rect x="290" y="330" width="70" height="90" rx="6" fill="#F6F1E7"/><rect x="110" y="330" width="70" height="90" rx="6" fill="#F6F1E7"/><clipPath id="dc4"><rect x="70" y="150" width="340" height="380"/></clipPath><g clip-path="url(#dc4)"><g id="door4"><rect x="70" y="150" width="340" height="380" fill="#8FA3C8"/><path d="M70 200 H410 M70 250 H410 M70 300 H410 M70 350 H410 M70 400 H410 M70 450 H410 M70 500 H410" stroke="#5B6684" stroke-width="8"/></g></g><rect x="0" y="530" width="480" height="90" fill="#2A3146"/></svg></div>
+    <div class="obj" id="truck4" data-s="4" data-x="20" data-y="560" style="width:600px;height:253px"><svg viewBox="0 0 760 320"><use href="#truck"/></svg></div>
+    <div class="obj" id="days4" data-s="4" data-x="140" data-y="150" style="width:460px;height:120px"><svg viewBox="0 0 460 120"></svg></div>
+    <div class="num" id="back4" data-s="4" data-x="560" data-y="110" style="width:480px;font-size:110px;color:var(--gold);opacity:0;text-shadow:0 10px 0 rgba(0,0,0,.4)">← BACK</div>
+
+    <!-- S5 walk-in cooler, stocked from behind -->
+    <div class="blob" data-s="5" data-x="90" data-y="160" style="width:900px;height:900px;background:#1E3550"></div>
+    <div class="obj" id="cool5" data-s="5" data-x="70" data-y="210" style="width:940px;height:800px"><svg viewBox="0 0 940 800">
+      <rect x="0" y="0" width="940" height="800" rx="24" fill="#2A3D5C"/>
+      <rect x="30" y="80" width="560" height="690" rx="10" fill="#9FD3FF" fill-opacity=".18"/>
+      <text x="310" y="58" text-anchor="middle" font-family="Anton" font-size="50" fill="#9FD3FF">WALK-IN COOLER</text>
+      <text x="780" y="58" text-anchor="middle" font-family="Anton" font-size="50" fill="#F6F1E7">STORE SIDE</text>
+      <rect x="610" y="80" width="300" height="690" rx="10" fill="#9FD3FF" fill-opacity=".35" stroke="#F6F1E7" stroke-width="10"/>
+      <path d="M30 330 H910 M30 560 H910 M30 770 H910" stroke="#8FA3C8" stroke-width="12"/>
+      <path d="M640 110 L700 170 M640 160 L680 200" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".6"/>
+    </svg><div id="jugs5" style="position:absolute;left:0;top:0"></div></div>
+    <svg class="anno" id="arr5" data-s="5" data-x="120" data-y="80" width="840" height="140" viewBox="0 0 840 140"><path d="M20 70 H780 M700 20 L790 70 L700 120" stroke="#FFC23D" stroke-width="26"/></svg>
+
+    <!-- S6 for decades, cheapest way -->
+    <div class="blob" data-s="6" data-x="90" data-y="160" style="width:900px;height:900px;background:#2B2A1E"></div>
+    <div class="num" id="yr6" data-s="6" data-x="0" data-y="200" style="width:1080px;font-size:280px;color:var(--paper);opacity:0;text-shadow:0 14px 0 rgba(0,0,0,.35)">1950</div>
+    <div class="obj" id="ct6" data-s="6" data-x="420" data-y="520" style="width:240px;height:372px"><svg viewBox="0 0 400 620"><use href="#carton"/></svg></div>
+    <div class="obj" id="tag6" data-s="6" data-x="200" data-y="460" style="width:680px;height:460px"><svg viewBox="0 0 680 460"><path d="M120 0 H640 C662 0 680 18 680 40 V420 C680 442 662 460 640 460 H120 L0 230Z" fill="#FFC23D"/><circle cx="100" cy="230" r="30" fill="#2B2A1E"/><text x="410" y="280" text-anchor="middle" font-family="Anton" font-size="210" fill="#0E1016">$</text><text x="410" y="400" text-anchor="middle" font-family="Anton" font-size="70" fill="#0E1016">CHEAPEST</text><text x="410" y="110" text-anchor="middle" font-family="Anton" font-size="56" fill="#8A6A00">TO KEEP COLD</text></svg></div>
+    <div class="obj" id="flake6" data-s="6" data-x="690" data-y="380" style="width:220px;height:220px"><svg viewBox="-100 -100 200 200"><use href="#flake" x="-100" y="-100" width="200" height="200"/></svg></div>
+
+    <!-- S7 reason two: you -->
+    <div class="blob" data-s="7" data-x="140" data-y="170" style="width:800px;height:800px;background:radial-gradient(circle,#FF3B30 0,#C8231A 75%)"></div>
+    <div class="obj" id="you7" data-s="7" data-x="390" data-y="230" style="width:300px;height:567px"><svg viewBox="0 0 90 170"><use href="#guy"/></svg></div>
+    <svg class="anno" id="ring7" data-s="7" data-x="250" data-y="150" width="580" height="740" viewBox="0 0 580 740"><ellipse cx="290" cy="370" rx="260" ry="340" stroke="#FFC23D" stroke-width="18"/></svg>
+
+    <!-- S8 the walk past everything -->
+    <div class="blob" data-s="8" data-x="40" data-y="160" style="width:1000px;height:900px;background:#24304F;border-radius:46%"></div>
+    <div class="obj" id="shelf8" data-s="8" data-x="-560" data-y="450" style="width:2200px;height:60px"><svg viewBox="0 0 2200 60"><rect width="2200" height="40" rx="10" fill="#5B6684"/><rect y="40" width="2200" height="20" fill="#2A3146"/></svg></div>
+    <div class="obj it8" id="bread8" data-s="8" data-x="-450" data-y="219" style="width:300px;height:231px"><svg viewBox="0 0 260 200"><use href="#bread"/></svg></div>
+    <div class="obj it8" id="chips8" data-s="8" data-x="-90" data-y="157" style="width:230px;height:293px"><svg viewBox="0 0 220 280"><use href="#chips"/></svg></div>
+    <div class="obj it8" id="cookie8" data-s="8" data-x="230" data-y="200" style="width:250px;height:250px"><svg viewBox="0 0 240 240"><use href="#cookie"/></svg></div>
+    <div class="obj it8" id="sale8" data-s="8" data-x="540" data-y="130" style="width:320px;height:320px"><svg viewBox="-130 -130 260 260"><use href="#sale" x="-130" y="-130" width="260" height="260"/></svg></div>
+    <div class="obj" id="milk8" data-s="8" data-x="1260" data-y="100" style="width:230px;height:357px"><svg viewBox="0 0 400 620"><use href="#carton"/></svg></div>
+    <div class="obj" id="guy8" data-s="8" data-x="-700" data-y="560" style="width:560px;height:308px"><svg viewBox="0 0 400 220"><g transform="translate(0 30) scale(1.1)"><use href="#guy" width="90" height="170"/></g><g transform="translate(110 70) scale(.42)"><use href="#cart" width="440" height="360"/></g></svg></div>
+
+    <!-- S9 came for milk, left with $40 -->
+    <div class="blob" data-s="9" data-x="90" data-y="160" style="width:900px;height:900px;background:#1F3A3A"></div>
+    <div class="obj" id="cart9" data-s="9" data-x="110" data-y="280" style="width:620px;height:507px"><svg viewBox="0 0 440 360"><use href="#cart"/></svg></div>
+    <div class="obj" id="gal9" data-s="9" data-x="340" data-y="240" style="width:150px;height:190px"><svg viewBox="0 0 300 380"><use href="#jug"/></svg></div>
+    <div id="rain9"></div>
+    <div class="obj" id="rcpt9" data-s="9" data-x="700" data-y="120" style="width:320px;height:480px"><svg viewBox="0 0 320 480"><path d="M0 0 H320 V450 L290 480 L260 450 L230 480 L200 450 L170 480 L140 450 L110 480 L80 450 L50 480 L20 450 L0 470Z" fill="#F6F1E7"/><text x="160" y="70" text-anchor="middle" font-family="Anton" font-size="48" fill="#0E1016">RECEIPT</text><path d="M30 120 H290 M30 170 H250 M30 220 H270 M30 270 H230 M30 320 H290" stroke="#C9C0AF" stroke-width="12" stroke-linecap="round"/><path d="M30 360 H290" stroke="#0E1016" stroke-width="6" stroke-dasharray="12 10"/></svg><div class="num" id="tot9" style="left:0;top:368px;width:320px;font-size:72px;color:#FF3B30">$3.99</div></div>
+
+    <!-- S10 the store is happy -->
+    <div class="blob" data-s="10" data-x="90" data-y="160" style="width:900px;height:900px;background:#3A2030"></div>
+    <div class="obj" id="store10" data-s="10" data-x="140" data-y="260" style="width:800px;height:640px"><svg viewBox="0 0 800 640"><rect x="40" y="200" width="720" height="440" fill="#F6F1E7"/><rect x="20" y="60" width="760" height="150" rx="14" fill="#FF3B30"/><text x="400" y="170" text-anchor="middle" font-family="Anton" font-size="110" fill="#fff">GROCERY</text><path d="M20 210 H780 L760 270 H40Z" fill="#fff"/><path d="M40 210 L80 270 M140 210 L150 270 M240 210 L240 270" stroke="#FF3B30" stroke-width="0"/><g id="awn10"><path d="M30 210 h76 l-8 60 h-60z M182 210 h76 l-8 60 h-60z M334 210 h76 l-8 60 h-60z M486 210 h76 l-8 60 h-60z M638 210 h76 l-8 60 h-60z" fill="#FF3B30"/></g><rect x="90" y="320" width="250" height="200" rx="10" fill="#9FD3FF"/><rect x="460" y="320" width="250" height="200" rx="10" fill="#9FD3FF"/><circle cx="170" cy="400" r="24" fill="#0E1016"/><g id="eye10b"><circle cx="630" cy="400" r="24" fill="#0E1016"/></g><path d="M280 560 Q400 640 520 560" stroke="#0E1016" stroke-width="26" fill="none" stroke-linecap="round"/></svg></div>
+    <div id="coins10"></div>
+
+    <!-- S11 list, milk, out -->
+    <div class="blob" data-s="11" data-x="90" data-y="160" style="width:900px;height:900px;background:#1E2A44"></div>
+    <div class="obj" id="list11" data-s="11" data-x="150" data-y="190" style="width:560px;height:760px"><svg viewBox="0 0 560 760"><rect width="560" height="760" rx="24" fill="#F6F1E7"/><rect width="560" height="110" rx="24" fill="#FFC23D"/><rect y="80" width="560" height="30" fill="#FFC23D"/><text x="280" y="82" text-anchor="middle" font-family="Anton" font-size="70" fill="#0E1016">MY LIST</text>
+      <rect x="50" y="190" width="110" height="110" rx="14" fill="none" stroke="#0E1016" stroke-width="10"/><text x="200" y="285" font-family="Anton" font-size="96" fill="#0E1016">LIST</text>
+      <rect x="50" y="380" width="110" height="110" rx="14" fill="none" stroke="#0E1016" stroke-width="10"/><text x="200" y="475" font-family="Anton" font-size="96" fill="#0E1016">MILK</text>
+      <rect x="50" y="570" width="110" height="110" rx="14" fill="none" stroke="#0E1016" stroke-width="10"/><text x="200" y="665" font-family="Anton" font-size="96" fill="#0E1016">EXIT</text>
+      <path class="ck11" d="M70 245 L100 275 L150 205" stroke="#2EC4B6" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="ck11" d="M70 435 L100 465 L150 395" stroke="#2EC4B6" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="ck11" d="M70 625 L100 655 L150 585" stroke="#2EC4B6" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="obj" id="door11" data-s="11" data-x="760" data-y="330" style="width:250px;height:560px"><svg viewBox="0 0 250 560"><rect width="250" height="560" rx="10" fill="#2EC4B6"/><rect x="20" y="20" width="210" height="520" rx="6" fill="#0E1016"/><rect x="20" y="20" width="210" height="520" rx="6" fill="#9FD3FF" fill-opacity=".25"/><text x="125" y="-20" text-anchor="middle" font-family="Anton" font-size="70" fill="#2EC4B6">EXIT</text></svg></div>
+    <div class="obj" id="guy11" data-s="11" data-x="590" data-y="610" style="width:150px;height:283px"><svg viewBox="0 0 90 170"><use href="#guy"/></svg></div>
+
+    <!-- S12 back wall finale -->
+    <div class="blob" id="sun" data-s="12" data-x="40" data-y="100" style="width:1000px;height:1000px;background:radial-gradient(circle,#6E95FF 0,#4D7CFE 55%,#2B4BB0 100%);box-shadow:0 0 220px 60px rgba(77,124,254,.45)"></div>
+    <div class="obj" id="carton12" data-s="12" data-x="340" data-y="240" style="width:400px;height:620px"><svg viewBox="0 0 400 620"><use href="#carton"/></svg></div>
+  </div>
+
+  <div id="hud">
+    <div id="hudShade"></div>
+    <div class="cap" id="c1a" style="left:50px;top:1180px">WHY IS THE MILK</div>
+    <div class="cap sm" id="c1b" style="left:50px;top:1330px">ALWAYS IN THE <span class="hl"><i></i>BACK?</span></div>
+    <div class="cap sm" id="c2a" style="left:50px;top:1180px">MOST PEOPLE THINK</div>
+    <div class="cap" id="c2b" style="left:50px;top:1320px">IT'S A <span class="hl g"><i></i>TRICK</span></div>
+    <div class="cap sm" id="c2c" style="left:50px;top:1180px">IT'S ACTUALLY <span class="hl t"><i></i>TWO THINGS</span></div>
+    <div class="cap" id="c3a" style="left:50px;top:1180px">REASON #1</div>
+    <div class="cap" id="c3b" style="left:50px;top:1340px">THE <span class="hl m"><i></i>COLD</span></div>
+    <div class="cap sm" id="c4a" style="left:50px;top:1180px">MILK COMES BY <span class="hl"><i></i>TRUCK</span></div>
+    <div class="cap" id="c4b" style="left:50px;top:1180px"><span class="hl g"><i></i>EVERY DAY</span></div>
+    <div class="cap sm" id="c4c" style="left:50px;top:1180px">TO THE <span class="hl m"><i></i>LOADING DOCK</span></div>
+    <div class="cap" id="c4d" style="left:50px;top:1180px">IN THE <span class="hl"><i></i>BACK</span></div>
+    <div class="cap sm" id="c5a" style="left:50px;top:1180px">A GIANT <span class="hl m"><i></i>WALK-IN COOLER</span></div>
+    <div class="cap sm" id="c5b" style="left:50px;top:1180px">STOCKED FROM <span class="hl g"><i></i>BEHIND</span></div>
+    <div class="cap" id="c6a" style="left:50px;top:1180px">FOR <span class="hl g"><i></i>DECADES</span></div>
+    <div class="cap sm" id="c6b" style="left:50px;top:1180px">MILK IN THE BACK WAS</div>
+    <div class="cap" id="c6c" style="left:50px;top:1180px">THE <span class="hl g"><i></i>CHEAPEST</span> WAY</div>
+    <div class="cap" id="c6d" style="left:50px;top:1180px">TO KEEP IT <span class="hl m"><i></i>COLD</span></div>
+    <div class="cap" id="c7a" style="left:50px;top:1180px">REASON #2</div>
+    <div class="cap" id="c7b" style="left:50px;top:1330px;font-size:220px"><span class="hl"><i></i>YOU.</span></div>
+    <div class="cap sm" id="c8a" style="left:50px;top:1180px">IT'S WHAT EVERYBODY <span class="hl m"><i></i>RUNS IN FOR</span></div>
+    <div class="cap" id="c8b" style="left:50px;top:1180px">SO YOU WALK PAST</div>
+    <div class="cap" id="c8c" style="left:50px;top:1180px">BREAD. CHIPS. COOKIES.</div>
+    <div class="cap sm" id="c8d" style="left:50px;top:1180px">A <span class="hl"><i></i>SALE</span> ON EVERY AISLE</div>
+    <div class="cap sm" id="c9a" style="left:50px;top:1180px">YOU CAME FOR <span class="hl m"><i></i>MILK</span></div>
+    <div class="cap sm" id="c9b" style="left:50px;top:1180px">YOU WALK OUT WITH</div>
+    <div class="cap" id="c9c" style="left:50px;top:1320px"><span class="hl"><i></i>$40</span> OF STUFF</div>
+    <div class="cap sm" id="c10a" style="left:50px;top:1180px">THE STORE IS <span class="hl g"><i></i>HAPPY</span></div>
+    <div class="cap sm" id="c10b" style="left:50px;top:1180px">TO KEEP IT <span class="hl"><i></i>THAT WAY</span></div>
+    <div class="cap" id="c11a" style="left:50px;top:1180px">MAKE A <span class="hl g"><i></i>LIST</span></div>
+    <div class="cap" id="c11b" style="left:50px;top:1180px">GRAB THE <span class="hl m"><i></i>MILK</span></div>
+    <div class="cap sm" id="c11c" style="left:50px;top:1180px">WALK <span class="hl t"><i></i>STRAIGHT OUT</span></div>
+    <div class="cap sm" id="h1" style="left:50px;top:1150px">FOLLOW FOR MORE</div>
+    <div class="cap sm" id="h2" style="left:50px;top:1290px">STUFF THEY <span class="hl"><i></i>DON'T TELL YOU</span></div>
+  </div>
+  <div class="vig"></div>
+  <div id="flash"></div>
+</div>
+<div id="dbg"><button id="dPlay">Play</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+
+<script>__GSAP__</script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1080,H=1920,DUR=47.0;
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+const SFX=[];const sfx=(k,t,g=1)=>SFX.push([k,+t.toFixed(3),g]);
+const NS_=12;
+const S={};for(let n=1;n<=NS_;n++)S[n]=[(n-1)*1180,-(n-1)*760];
+const home_=n=>[S[n][0]+540,S[n][1]+960];
+const L=(n,x,y)=>[S[n][0]+x,S[n][1]+y];
+(function(){const bg=$('#bgfx');
+  for(let n=1;n<=NS_;n++){const p=document.createElement('div');p.className='plat'+(n===NS_?' last':'');p.style.left=(S[n][0]-50)+'px';p.style.top=(S[n][1]+1560)+'px';
+    p.innerHTML=`<b>${n<NS_?'AISLE '+n:'DAIRY · BACK WALL'}</b>`;bg.appendChild(p);}
+  for(let i=0;i<100;i++){const d=document.createElement('div');d.className='mote';const s=8+((i*7)%14);
+    d.style.cssText=`left:${-600+((i*733)%14800)}px;top:${-9600+((i*457)%12100)}px;width:${s}px;height:${s}px;background:${['#9FD3FF','#FF3B30','#FFC23D','#F6F1E7'][i%4]};transform:rotate(${i*31}deg)`;bg.prepend(d);}
+})();
+$$('[data-s]').forEach(el=>{const [ox,oy]=S[el.dataset.s];el.style.left=(ox+ +el.dataset.x)+'px';el.style.top=(oy+ +el.dataset.y)+'px';});
+/* generated bits */
+(function(){
+  let d='';const P=14;for(let i=0;i<P*2;i++){const r=i%2?96:128,a=i/(P*2)*Math.PI*2;d+=(i?'L':'M')+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r).toFixed(1);}$('#burst').setAttribute('d',d+'Z');
+  const dv=$('#days4 svg');'SMTWTFS'.split('').forEach((c,i)=>dv.insertAdjacentHTML('beforeend',`<g class="day4" transform="translate(${i*66} 0)" style="opacity:0"><rect width="58" height="110" rx="10" fill="#F6F1E7"/><text x="29" y="50" text-anchor="middle" font-family="Anton" font-size="40" fill="#0E1016">${c}</text><path d="M14 74 L26 88 L46 62" stroke="#2EC4B6" stroke-width="9" fill="none" stroke-linecap="round"/></g>`));
+  const j5=$('#jugs5');for(let i=0;i<6;i++){const r=Math.floor(i/3),c=i%3;j5.insertAdjacentHTML('beforeend',`<div class="obj jg5" data-r="${r}" data-c="${c}" style="left:${60+c*100}px;top:${(r?560:330)-114}px;width:90px;height:114px;opacity:1"><svg viewBox="0 0 300 380"><use href="#jug"/></svg></div>`);}
+  const r9=$('#rain9'),k=['bread','chips','cookie','bread','sale','chips','cookie','chips'],vb={bread:'0 0 260 200',chips:'0 0 220 280',cookie:'0 0 240 240',sale:'-130 -130 260 260'};
+  k.forEach((s,i)=>{const [x,y]=L(9,250+(i%4)*110,310-Math.floor(i/4)*80);const sz=s==='sale'?140:120;r9.insertAdjacentHTML('beforeend',`<div class="obj r9" style="left:${x}px;top:${y}px;width:${sz}px;height:${sz}px"><svg viewBox="${vb[s]}"><use href="#${s}" ${s==='sale'?'x="-130" y="-130" width="260" height="260"':''}/></svg></div>`);});
+  const c10=$('#coins10');for(let i=0;i<10;i++){const [x,y]=L(10,120+i*90,200+((i*53)%120));c10.insertAdjacentHTML('beforeend',`<div class="obj c10" style="left:${x}px;top:${y}px;width:90px;height:90px"><svg viewBox="0 0 90 90"><circle cx="45" cy="45" r="42" fill="#FFC23D"/><circle cx="45" cy="45" r="32" fill="none" stroke="#E39B00" stroke-width="6"/><text x="45" y="62" text-anchor="middle" font-family="Anton" font-size="46" fill="#8A6A00">$</text></svg></div>`);}
+})();
+/* directional motion blur */
+const defs=$('#filters defs');let fc=0;
+function makeBlur(){const id='mb'+(fc++),NS='http://www.w3.org/2000/svg';const f=document.createElementNS(NS,'filter');f.id=id;
+  f.setAttribute('x','-70%');f.setAttribute('y','-70%');f.setAttribute('width','240%');f.setAttribute('height','240%');
+  const g=document.createElementNS(NS,'feGaussianBlur');g.setAttribute('stdDeviation','0 0');f.appendChild(g);defs.appendChild(f);return {url:`url(#${id})`,node:g};}
+function blurTween(tl,targets,at,from,to,dur,{ease='power3.out',ax=1,ay=.08}={}){const b=makeBlur(),o={v:from};tl.set(targets,{filter:b.url},at);
+  tl.to(o,{v:to,duration:dur,ease,onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v*ax).toFixed(2)} ${(o.v*ay).toFixed(2)}`);}},at);tl.set(targets,{filter:'none'},at+dur);}
+const VERT={ax:.1,ay:1},HORZ={ax:1,ay:.1};
+
+/* split captions into words */
+$$('.cap').forEach(el=>{const out=[];el.childNodes.forEach(n=>{if(n.nodeType===3){n.textContent.split(/\s+/).filter(Boolean).forEach(w=>{const s=document.createElement('span');s.className='w';s.textContent=w;out.push(s);});}
+  else{const s=document.createElement('span');s.className='w';s.appendChild(n.cloneNode(true));out.push(s);}});el.textContent='';out.forEach(s=>el.appendChild(s));});
+
+const tl=gsap.timeline({paused:true});const rig=$('#world');
+const words=el=>$$('.w',el);
+const say=(sel,at,{dur=.42,st=.07,mode='pop'}={})=>{const el=$(sel),ws=words(el);tl.set(el,{opacity:1},at);
+  tl.fromTo(ws,{opacity:0,scale:1.6,yPercent:-20},{opacity:1,scale:1,yPercent:0,duration:dur,ease:'back.out(2.2)',stagger:st,immediateRender:false},at);
+  blurTween(tl,el,at,16,0,dur+st*ws.length,VERT);sfx('tick',at,.5);
+  $$('.hl i',el).forEach((h,i)=>{const t=at+st*ws.length+.05+i*.2;tl.fromTo(h,{scaleX:0},{scaleX:1,duration:.3,ease:'power3.out',immediateRender:false},t);sfx('swish',t,.5);});};
+const unsay=(sel,at,{dur=.22}={})=>{const el=$(sel),ws=words(el);tl.to(ws,{opacity:0,scale:.8,yPercent:30,duration:dur,ease:'power2.in',stagger:.015},at);tl.set(el,{opacity:0},at+dur+.15);};
+let fseed=0;
+const fly=(sel,at,{from={x:0,y:500,rotate:10,scale:.9},dur=.8,ease='back.out(1.4)',float=true,amp=18,snd='pop'}={})=>{const els=typeof sel==='string'?$$(sel):[sel];els.forEach(el=>{
+  tl.fromTo(el,{opacity:0,...from},{opacity:1,x:0,y:0,rotate:0,scale:1,duration:dur,ease,immediateRender:false},at);
+  blurTween(tl,el,at,30,0,dur*.6,Math.abs(from.x||0)>Math.abs(from.y||0)?HORZ:VERT);
+  if(float){const k=(fseed++%5);tl.to(el,{y:-amp,rotate:k%2?1.4:-1.4,duration:1.3+k*.11,ease:'sine.inOut',yoyo:true,repeat:-1},at+dur);}});
+  if(snd)sfx(snd,at+.05,.8);};
+const show=(sel,at,d=.35)=>tl.fromTo(sel,{opacity:0,y:20},{opacity:1,y:0,duration:d,ease:'power3.out',immediateRender:false},at);
+const hide=(sel,at,d=.25)=>tl.to(sel,{opacity:0,duration:d},at);
+const draw=(sel,at,dur=.5)=>{const p=$(sel);tl.set(p,{opacity:1},at);const o={v:0};tl.set(p,{clipPath:'inset(0 100% 0 0)'},0);
+  tl.to(o,{v:1,duration:dur,ease:'power2.inOut',onUpdate(){p.style.clipPath=`inset(-40px ${(1-o.v)*100}% -40px -40px)`;}},at);};
+const blob=(n,at)=>tl.fromTo(`.blob[data-s="${n}"]`,{opacity:0,scale:.2},{opacity:1,scale:1,duration:.9,ease:'back.out(1.3)',immediateRender:false},at);
+const count=(sel,at,dur,fn)=>{const el=$(sel),o={v:0};tl.to(o,{v:1,duration:dur,ease:'none',onUpdate(){el.textContent=fn(o.v);}},at);tl.call(()=>{el.textContent=fn(0)},null,0);};
+
+/* camera + shake (deterministic: sine of timeline time) */
+const C={x:540,y:960,z:1},K={a:0};
+function applyCam(){const t=tl.time(),sx=K.a*Math.sin(t*97),sy=K.a*Math.cos(t*83);
+  rig.style.transform=`translate(${540-C.x*C.z+sx}px,${960-C.y*C.z+sy}px) scale(${C.z})`;}
+const look=(at,x,y,z,dur=1.2,ease='sine.inOut')=>tl.to(C,{x,y,z,duration:dur,ease},at);
+const travel=(at,n,{dur=.7,z=1.05}={})=>{const [x,y]=home_(n);tl.to(C,{x,y,z,duration:dur,ease:'expo.inOut'},at);
+  const b=makeBlur();tl.set(rig,{filter:b.url},at);const o={v:0};
+  tl.to(o,{keyframes:[{v:24,duration:dur/2,ease:'power2.in'},{v:0,duration:dur/2,ease:'power2.out'}],onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v).toFixed(2)} ${(o.v*.64).toFixed(2)}`);}},at);
+  tl.set(rig,{filter:'none'},at+dur);sfx('whoosh',at+dur*.15,1);};
+const shake=(at,a=18,d=.45)=>{tl.set(K,{a},at);tl.to(K,{a:0,duration:d,ease:'power2.out'},at);};
+const breath=(a,b,z)=>tl.to(C,{z,duration:b-a,ease:'sine.inOut'},a);
+tl.eventCallback('onUpdate',applyCam);
+
+/* background life */
+tl.fromTo('#bgfx .mote',{y:0},{y:-900,rotate:'+=180',duration:DUR,ease:'none'},0);
+tl.to('#bgfx .grid',{x:-120,y:120,duration:DUR,ease:'none'},0);
+
+/* ===== S1 0–2.7 · HOOK: why is the milk in the back? ===== */
+{const [x,y]=home_(1);tl.set(C,{x,y:y-120,z:1.35},0);}
+tl.fromTo('#carton1',{opacity:0,scale:3.4,rotate:-12},{opacity:1,scale:1,rotate:0,duration:.32,ease:'power4.in',immediateRender:false},0.02);
+blurTween(tl,'#carton1',0.02,30,0,.34,VERT);
+sfx('boom',0.3,1);shake(0.34,28,.6);
+tl.fromTo('#flash',{opacity:0},{opacity:.55,duration:.04},0.33);tl.to('#flash',{opacity:0,duration:.35},0.37);
+blob(1,0.34);
+tl.to('#carton1',{rotate:4,duration:.25,yoyo:true,repeat:1,ease:'sine.inOut'},0.62);
+say('#c1a',0.12);
+say('#c1b',0.95);
+look(0.4,...home_(1),1.0,1.0,'power2.inOut');
+/* floor plan: carton flies to the back wall, path snakes from the door */
+tl.to('.blob[data-s="1"]',{opacity:.35,scale:1.15,duration:.5},1.2);
+tl.fromTo('#plan1',{opacity:0,scale:.85},{opacity:1,scale:1,duration:.35,ease:'back.out(1.6)',immediateRender:false},1.2);sfx('swoosh',1.2,.7);
+tl.to('#carton1',{y:-300,x:110,scale:.22,rotate:0,duration:.5,ease:'power3.inOut'},1.25);
+tl.to('#carton1',{y:-305,duration:.2,yoyo:true,repeat:3},1.75);
+{const p=$('#path1'),len=4200;p.style.strokeDasharray=len;p.style.strokeDashoffset=len;const o={v:0};
+ tl.to(o,{v:1,duration:1.0,ease:'power1.inOut',onUpdate(){p.style.strokeDashoffset=len*(1-o.v);}},1.5);}
+sfx('riser',1.4,.6);sfx('pop',2.5,.8);
+unsay('#c1a',2.55);unsay('#c1b',2.55);
+
+/* ===== S2 2.7–6.1 · a trick? actually two things ===== */
+travel(2.62,2,{dur:.55,z:1.06});
+blob(2,2.75);
+fly('#hat2',2.8,{from:{x:0,y:-700,rotate:-14,scale:.6},amp:10,snd:'boing'});
+say('#c2a',2.8);
+say('#c2b',3.62);
+tl.to('#hat2',{rotate:-8,duration:.12,yoyo:true,repeat:3},4.0);sfx('ding',4.0,.5);
+unsay('#c2a',4.25);unsay('#c2b',4.25);
+tl.to('#hat2',{opacity:0,scale:.3,rotate:30,duration:.3,ease:'power3.in'},4.3);sfx('swish',4.3,.7);
+say('#c2c',4.36);
+fly('#card2a',5.12,{from:{x:-600,y:0,rotate:-30,scale:.6},amp:12,snd:'impact'});
+fly('#card2b',5.36,{from:{x:600,y:0,rotate:30,scale:.6},amp:12,snd:'impact'});
+shake(5.2,10,.3);shake(5.44,10,.3);
+breath(3.0,6.0,1.12);
+
+/* ===== S3 6.1–7.95 · reason one: the cold ===== */
+unsay('#c2c',5.95);
+travel(6.0,3,{dur:.55,z:1.08});
+blob(3,6.15);
+say('#c3a',6.28);
+fly('#flake3',6.3,{from:{x:0,y:0,rotate:-180,scale:.1},float:false,ease:'back.out(1.8)',snd:'swoosh'});
+tl.to('#flake3',{rotate:'+=200',duration:2.2,ease:'none'},6.9);
+fly('#thermo3',6.6,{from:{x:300,y:0,rotate:10,scale:.8},float:false,snd:null});
+say('#c3b',7.0);
+tl.fromTo('#merc3',{attr:{y:60,height:490}},{attr:{y:380,height:170},duration:.6,ease:'power2.inOut',immediateRender:false},7.05);
+tl.to(['#merc3','#bulb3'],{attr:{fill:'#4D7CFE'},duration:.4},7.15);
+tl.fromTo('#deg3',{opacity:0,scale:2},{opacity:1,scale:1,duration:.28,ease:'back.out(2)',immediateRender:false},7.3);sfx('impact',7.35,.8);shake(7.38,10,.3);
+unsay('#c3a',7.85);unsay('#c3b',7.85);
+
+/* ===== S4 7.95–12.45 · truck, every day, loading dock, in the back ===== */
+travel(7.9,4,{dur:.55,z:1.06});
+blob(4,8.05);
+fly('#dock4',8.1,{from:{x:300,y:0,rotate:0,scale:.9},float:false,snd:null});
+say('#c4a',8.07);
+tl.fromTo('#truck4',{opacity:0,x:-900},{opacity:1,x:0,duration:1.0,ease:'power3.out',immediateRender:false},8.6);sfx('whoosh',8.65,.8);
+tl.to('#truck4',{y:-6,duration:.16,yoyo:true,repeat:11,ease:'sine.inOut'},9.6);
+unsay('#c4a',9.6);
+say('#c4b',9.7);
+$$('.day4').forEach((el,i)=>{const at=9.75+i*.07;tl.fromTo(el,{opacity:0,y:40,scale:.4},{opacity:1,y:0,scale:1,duration:.2,ease:'back.out(3)',transformOrigin:'50% 50%',immediateRender:false},at);sfx('tick2',at,.45);});
+tl.set('#days4',{opacity:1},9.7);
+unsay('#c4b',10.25);
+say('#c4c',10.33);
+tl.fromTo('#door4',{y:0},{y:-380,duration:.6,ease:'power2.inOut',immediateRender:false},10.6);sfx('crumble',10.6,.5);
+look(10.4,...L(4,600,700),1.14,.9,'power2.inOut');
+unsay('#c4c',11.35);
+say('#c4d',11.45);
+tl.fromTo('#back4',{opacity:0,scale:2.4},{opacity:1,scale:1,duration:.26,ease:'power4.in',immediateRender:false},11.5);sfx('impact',11.76,1);shake(11.78,18,.45);
+tl.to('#truck4',{x:120,duration:.5,ease:'power2.in'},11.6);
+look(11.5,...home_(4),1.04,.8,'power2.inOut');
+
+/* ===== S5 12.45–17.45 · walk-in cooler, stocked from behind ===== */
+unsay('#c4d',12.35);
+travel(12.4,5,{dur:.55,z:1.06});
+blob(5,12.55);
+say('#c5a',12.6);
+fly('#cool5',12.6,{from:{x:0,y:600,rotate:0,scale:.8},float:false,snd:'impact'});
+tl.fromTo('.jg5',{opacity:0,scale:0},{opacity:1,scale:1,duration:.25,ease:'back.out(3)',stagger:.08,immediateRender:false},13.4);
+for(let i=0;i<6;i++)if(i%2===0)sfx('pop',13.4+i*.08,.5);
+tl.to('#cool5',{scale:1.02,duration:.6,yoyo:true,repeat:1,ease:'sine.inOut'},13.9);
+unsay('#c5a',15.0);
+say('#c5b',15.1);
+draw('#arr5',15.2,.5);sfx('swoosh',15.2,.8);
+$$('.jg5').forEach((el,i)=>{const c=+el.dataset.c,at=15.5+i*.12;tl.to(el,{x:560,duration:.45,ease:'power3.inOut'},at);if(i%2===0)sfx('whoosh',at,.35);});
+tl.to('.jg5',{y:-12,duration:.15,yoyo:true,repeat:1,stagger:.05},16.6);sfx('ding',16.7,.5);
+look(15.1,...L(5,560,900),1.0,1.4,'power2.inOut');
+
+/* ===== S6 17.45–22.45 · for decades, cheapest way to keep it cold ===== */
+unsay('#c5b',17.3);
+travel(17.35,6,{dur:.55,z:1.06});
+blob(6,17.5);
+say('#c6a',17.57);
+tl.fromTo('#yr6',{opacity:0,scale:.6},{opacity:1,scale:1,duration:.35,ease:'back.out(2)',immediateRender:false},17.7);sfx('pop',17.7,.7);
+count('#yr6',17.85,2.0,v=>String(Math.round(1950+75*Math.pow(v,.8))));
+for(let i=0;i<10;i++)sfx('tick',17.85+i*.2,.35);
+unsay('#c6a',18.55);
+say('#c6b',18.66);
+fly('#ct6',18.75,{from:{x:0,y:400,rotate:10,scale:.5},amp:10,snd:'pop'});
+tl.to('#ct6',{opacity:0,scale:.4,duration:.25},20.1);
+unsay('#c6b',20.2);
+tl.to('#yr6',{scale:.6,y:-60,opacity:.5,duration:.4,ease:'power2.inOut'},20.0);
+fly('#tag6',20.25,{from:{x:0,y:-500,rotate:-20,scale:.5},amp:10,snd:'impact'});shake(20.4,12,.3);
+say('#c6c',20.3);
+unsay('#c6c',21.1);
+say('#c6d',21.2);
+fly('#flake6',21.4,{from:{x:200,y:0,rotate:-180,scale:.2},amp:10,snd:'swish'});
+tl.to('#flake6',{rotate:'+=180',duration:1,ease:'none'},21.8);
+
+/* ===== S7 22.45–24.1 · reason two: YOU ===== */
+unsay('#c6d',22.35);
+travel(22.4,7,{dur:.5,z:1.04});
+blob(7,22.5);
+say('#c7a',22.58);
+fly('#you7',22.7,{from:{x:0,y:500,rotate:0,scale:.5},amp:8,snd:'boing'});
+say('#c7b',23.38,{dur:.3});
+draw('#ring7',23.45,.35);sfx('slash',23.45,.8);sfx('boom',23.5,.8);shake(23.5,20,.45);
+tl.fromTo('#flash',{opacity:0},{opacity:.4,duration:.04,immediateRender:false},23.48);tl.to('#flash',{opacity:0,duration:.3},23.52);
+look(23.4,...home_(7),1.18,.6,'power3.out');
+
+/* ===== S8 24.1–32.1 · the long walk past everything ===== */
+unsay('#c7a',23.98);unsay('#c7b',23.98);
+travel(24.0,8,{dur:.55,z:1.0});
+blob(8,24.15);hide(['.blob[data-s="7"]','#ring7','#you7'],24.0,.4);
+fly('#shelf8',24.2,{from:{x:0,y:200,rotate:0,scale:1},float:false,snd:null});
+fly('#milk8',24.3,{from:{x:0,y:-400,rotate:10,scale:.5},amp:12,snd:'ding'});
+say('#c8a',24.3);
+look(24.4,...L(8,1100,600),.95,1.4,'power2.inOut');
+fly('#guy8',25.6,{from:{x:-300,y:0,rotate:0,scale:1},float:false,snd:'whoosh'});
+unsay('#c8a',26.5);
+say('#c8b',26.64);
+look(26.4,...L(8,-250,680),1.15,1.0,'power3.inOut');sfx('swoosh',26.4,.6);
+/* guy walks right, camera follows; items pop on cue */
+tl.to('#guy8',{x:1700,duration:5.2,ease:'none'},26.8);
+tl.to('#guy8',{y:-10,duration:.14,yoyo:true,repeat:35,ease:'sine.inOut'},26.8);
+look(27.4,...L(8,1150,680),1.15,4.6,'sine.inOut');
+unsay('#c8b',28.35);
+say('#c8c',28.45,{st:.64});
+[['#bread8',28.4],['#chips8',29.05],['#cookie8',29.7],['#sale8',30.55]].forEach(([s,t],i)=>{tl.fromTo(s,{opacity:0,y:-300,scale:.3,rotate:-20},{opacity:1,y:0,scale:1,rotate:0,duration:.4,ease:'back.out(2.2)',immediateRender:false},t);sfx(i===3?'impact':'pop',t+.05,.8);});
+tl.to('#sale8',{scale:1.15,duration:.15,yoyo:true,repeat:5},30.95);
+unsay('#c8c',30.2);
+say('#c8d',30.3);
+tl.to('#milk8',{scale:1.2,duration:.2,yoyo:true,repeat:1},31.4);sfx('ding',31.4,.5);
+
+/* ===== S9 32.1–36.5 · came for milk, $40 later ===== */
+unsay('#c8d',31.95);
+travel(32.0,9,{dur:.55,z:1.06});
+blob(9,32.15);hide(['#milk8','#shelf8','#guy8','.it8'],32.0,.3);
+fly('#cart9',32.2,{from:{x:-500,y:0,rotate:0,scale:.8},float:false,snd:'whoosh'});
+say('#c9a',32.29);
+tl.fromTo('#gal9',{opacity:0,y:-700},{opacity:1,y:0,duration:.5,ease:'bounce.out',immediateRender:false},33.2);sfx('pop',33.5,.9);
+unsay('#c9a',33.95);
+say('#c9b',34.09);
+fly('#rcpt9',34.2,{from:{x:300,y:0,rotate:12,scale:.6},amp:8,snd:'page'});
+$$('.r9').forEach((el,i)=>{const at=34.4+i*.16;tl.fromTo(el,{opacity:0,y:-800,rotate:-40},{opacity:1,y:0,rotate:((i*29)%40)-20,duration:.4,ease:'bounce.out',immediateRender:false},at);sfx('pop',at+.3,.45);});
+{const el=$('#tot9'),o={v:0};tl.to(o,{v:1,duration:1.3,ease:'power2.in',onUpdate(){el.textContent='$'+(3.99+(40-3.99)*o.v).toFixed(2);}},34.5);tl.call(()=>{el.textContent='$3.99'},null,0);}
+sfx('riser',34.3,.6);
+say('#c9c',35.0);
+tl.to('#rcpt9',{scale:1.15,duration:.12,yoyo:true,repeat:1},35.8);sfx('ding',35.8,.9);sfx('impact',35.82,.8);shake(35.85,14,.4);
+look(34.2,...L(9,600,620),1.08,1.4,'power2.inOut');
+
+/* ===== S10 36.5–39.65 · the store is happy ===== */
+unsay('#c9b',36.4);unsay('#c9c',36.4);
+travel(36.45,10,{dur:.55,z:1.06});
+blob(10,36.6);
+fly('#store10',36.6,{from:{x:0,y:500,rotate:0,scale:.7},float:false,snd:'impact'});
+say('#c10a',36.6);
+$$('.c10').forEach((el,i)=>{const at=37.6+i*.07;tl.fromTo(el,{opacity:0,y:300,scale:0},{opacity:1,y:-60,scale:1,duration:.4,ease:'back.out(2)',immediateRender:false},at);if(i%2===0)sfx('blip',at,.5);});
+tl.to('.c10',{y:-90,duration:.8,yoyo:true,repeat:1,ease:'sine.inOut',stagger:.04},38.3);
+unsay('#c10a',38.2);
+say('#c10b',38.3);
+tl.to('#eye10b',{scaleY:.15,svgOrigin:'630 400',duration:.1,yoyo:true,repeat:1},38.9);sfx('click',38.9,.7);
+breath(36.8,39.5,1.12);
+
+/* ===== S11 39.65–43.5 · list, milk, straight out ===== */
+unsay('#c10b',39.55);
+travel(39.6,11,{dur:.55,z:1.06});
+blob(11,39.75);look(40.15,...L(11,560,760),.95,.8,'power2.inOut');
+fly('#list11',39.75,{from:{x:-400,y:0,rotate:-12,scale:.7},amp:8,snd:'page'});
+fly('#door11',39.9,{from:{x:300,y:0,rotate:0,scale:.8},float:false,snd:null});
+tl.fromTo('#guy11',{opacity:0},{opacity:1,duration:.2,immediateRender:false},40.0);
+say('#c11a',40.45);
+$$('.ck11').forEach((p,i)=>{const at=[40.85,41.65,42.45][i];const len=200;tl.set(p,{strokeDasharray:len,strokeDashoffset:len},0);tl.to(p,{strokeDashoffset:0,duration:.25,ease:'power2.out'},at);sfx('tick2',at,.8);sfx('pop',at+.1,.5);});
+unsay('#c11a',41.1);
+say('#c11b',41.19);
+unsay('#c11b',41.9);
+say('#c11c',42.0);
+tl.to('#guy11',{x:250,y:-20,duration:.55,ease:'power2.in'},42.5);tl.to('#guy11',{opacity:0,duration:.15},42.95);sfx('whoosh',42.55,.9);
+tl.to('#door11',{scaleX:.92,duration:.1,yoyo:true,repeat:1},43.0);sfx('click',43.0,.6);
+
+/* ===== S12 43.5–47 · pull back to the back wall, CTA ===== */
+unsay('#c11c',43.45);
+look(43.35,...L(10,700,500),.3,1.2,'power3.inOut');sfx('whooshbig',43.35,1);
+tl.to('#hudShade',{opacity:1,duration:.6},43.5);
+say('#h1',43.8);
+blob(12,43.9);
+fly('#carton12',44.4,{from:{x:0,y:-300,rotate:-10,scale:.3},amp:12,snd:'gong'});
+look(44.3,...L(12,540,660),.8,1.2,'power3.inOut');
+say('#h2',44.52,{st:.1});shake(45.3,10,.3);sfx('impact',45.35,.8);
+breath(45.6,46.95,.74);
+tl.to({},{duration:.01},DUR-.01);
+/* controls */
+const q=new URLSearchParams(location.search);
+function start(){tl.play(0);}
+tl.eventCallback('onComplete',()=>start());
+window.OPENER={W,H,DURATION:DUR,tl,SFX,ready:false,seek(t){tl.pause(t,false);applyCam();},play:start};
+addEventListener('keydown',e=>{if(/^[rR]$/.test(e.key))start();if(e.code==='Space'){e.preventDefault();tl.paused()?tl.play():tl.pause();}});
+if(q.has('debug')){const dbg=$('#dbg');dbg.style.display='flex';const sc=$('#dScrub'),ck=$('#dClock');let drag=false;
+  gsap.ticker.add(()=>{if(!drag)sc.value=String(tl.time()/DUR*1000);ck.textContent=tl.time().toFixed(2)+'s';$('#dPlay').textContent=tl.paused()?'Play':'Pause';});
+  sc.addEventListener('pointerdown',()=>{drag=true;tl.pause();});addEventListener('pointerup',()=>drag=false);
+  sc.addEventListener('input',()=>{tl.pause();tl.time(sc.value/1000*DUR);});$('#dPlay').onclick=()=>tl.paused()?tl.play():tl.pause();}
+document.fonts.ready.then(()=>{tl.pause(0,false);applyCam();window.OPENER.ready=true;if(q.has('clean'))return;start();});
+</script>
+</body></html>
