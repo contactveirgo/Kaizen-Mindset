@@ -1,0 +1,12 @@
+L=["One percent better, every day.",
+"In one year, that makes you thirty-seven times better.",
+"That's not motivation. It's math.",
+"It's called Kaizen. A Japanese idea that means, change for the better.",
+"Toyota built its factories on it. Every worker could suggest one small fix.",
+"Thousands of tiny fixes, added up to one of the biggest carmakers on Earth.",
+"Here's the trick. Forget giant goals. Take steps so small, they feel almost silly.",
+"Want to read more? Read one page. Want to get fit? Do one push-up.",
+"Tiny steps don't scare your brain. So you actually start. And starting is everything.",
+"Then, every single day, ask one question. What can I do a little better today?",
+"Tiny steps. Every day. That's Kaizen.",
+"So, what's your one percent today?"]
