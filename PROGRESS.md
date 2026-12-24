@@ -48,8 +48,12 @@ Resume a fresh machine: unpack pipeline/workdir/workdir-small.tgz into /home/use
 | Sat Jan 2 noon | One-off Midlife crisis | midlife-crisis-43s |
 | Sat Jan 2 7 PM | Old Methods #12 Takuan | takuan-unfettered-mind-37s |
 | Sun Jan 3 noon | Borrowed Words #6 Gaman | gaman-42s |
+| New, no slot yet | Old Methods #13 Pointing and calling (Phonon voice) | point-and-call-44s |
+| New, no slot yet | Dead Mentors #7 Hokusai (Phonon voice) | hokusai-wave-48s |
 
 ## Status (2026-12-12 11:15 UTC)
 EVERY content-plan video is made and delivered to PC Desktop\Upward Habits\Contents\Not Posted (two-part .uh0/.uh1 + MAKE-<short>-video.bat each).
 Not made on purpose: the three 7-Day Experiment "results" slots (Dec 20, Dec 27, Jan 3 7 PM). They need real viewer comments first.
 Note: split_for_pc.sh now writes an empty .uh1 when the MP4 is under 19 MB (Nemawashi was the first).
+
+2026-12-24: videos beyond the plan are made with the Phonon voice (Delia) and pipeline/phonon-kit.
